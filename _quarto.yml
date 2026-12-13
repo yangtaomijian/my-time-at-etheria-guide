@@ -3,6 +3,7 @@ project:
   output-dir: _site
   render:
     - index.qmd
+    - updates.qmd
     - journey.qmd
     - quests.qmd
     - exploration.qmd
@@ -36,6 +37,8 @@ website:
         href: memories.qmd
       - text: 版本与 Q66
         href: gm-differences.qmd
+      - text: 更新记录
+        href: updates.qmd
   page-footer:
     left: |
       <div class="kt-publication-footer"><p>非官方玩家攻略 · My Time at Etheria</p><div class="kt-publication-footer-links"><span class="kt-publication-attribution">由 <a class="kt-carambi-link" href="https://carambi.com/zh/">Carambi</a> 维护</span><button class="kt-back-to-top" type="button">↑ 返回顶部</button></div></div>
@@ -57,6 +60,7 @@ format:
       - assets/shared/kt-mobile-header.css
       - assets/reading-shell.css
       - assets/architecture.css
+      - assets/et-reading.css
     toc: true
     toc-title: 本页目录
     toc-depth: 3

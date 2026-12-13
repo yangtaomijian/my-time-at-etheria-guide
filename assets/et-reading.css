@@ -1,0 +1,409 @@
+/* My Time at Etheria · Reading surfaces. Keep the footer and service controls on their own tokens. */
+body[data-etheria-reading-shell] {
+  --et-read-roman: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "STSong", serif;
+  --et-read-sans: -apple-system, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --et-read-fixed: "SFMono-Regular", Menlo, Consolas, monospace;
+  --et-read-narrow: "Avenir Next Condensed", "Arial Narrow", var(--et-read-sans);
+  --et-read-paper: #faf9f6;
+  --et-read-ink: #2d2a27;
+  --et-read-ink2: #57544e;
+  --et-read-deep: #201f1c;
+  --et-read-fine: #d1cfc7;
+  --et-read-rule: #8e8c84;
+  --et-read-wash: #f1f0ea;
+  --et-read-mark: #45647a;
+  --et-read-link: #2e536c;
+  --et-read-pencil: #567991;
+  background: var(--et-read-paper) !important;
+  color: var(--et-read-ink) !important;
+}
+body[data-etheria-reading-shell].quarto-dark {
+  --et-read-paper: #1c1c1d;
+  --et-read-ink: #e4e2dc;
+  --et-read-deep: #f7f5ec;
+  --et-read-ink2: #bdbab0;
+  --et-read-fine: #43433f;
+  --et-read-rule: #87877f;
+  --et-read-wash: #242422;
+  --et-read-mark: #a1bbce;
+  --et-read-link: #a9cde5;
+  --et-read-pencil: #8cb7ce;
+}
+body[data-etheria-reading-shell] :is(#quarto-header, #quarto-sidebar, #quarto-margin-sidebar, #kt-page-toc-panel, #quarto-document-content) {
+  --kt-bg: var(--et-read-paper);
+  --kt-surface: var(--et-read-paper);
+  --kt-surface-muted: var(--et-read-wash);
+  --kt-heading: var(--et-read-deep);
+  --kt-text: var(--et-read-ink);
+  --kt-text-muted: var(--et-read-ink2);
+  --kt-border: var(--et-read-fine);
+  --kt-accent: var(--et-read-link);
+}
+body[data-etheria-reading-shell] :is(#quarto-header .navbar, #kt-page-toc-panel, #quarto-sidebar, #quarto-margin-sidebar) {
+  background: var(--et-read-paper) !important;
+  border-color: var(--et-read-fine) !important;
+}
+body[data-etheria-reading-shell] #quarto-header .navbar :is(.navbar-brand, .navbar-title, .nav-link.active) { color: var(--et-read-deep) !important; }
+body[data-etheria-reading-shell] :is(#kt-page-toc-panel, #quarto-sidebar, #quarto-margin-sidebar) #TOC a.active {
+  color: var(--et-read-deep) !important;
+  border-left-color: var(--et-read-mark) !important;
+  background: transparent !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* Article headings, links and tables. */
+body[data-etheria-reading-shell] #quarto-document-content { color: var(--et-read-ink); }
+body[data-etheria-reading-shell] #quarto-document-content :is(h1, h2, h3, h4) {
+  color: var(--et-read-deep) !important;
+  text-shadow: none !important;
+  letter-spacing: .01em;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+body[data-etheria-reading-shell] #quarto-document-content h1 {
+  font: 650 clamp(1.65rem, 3vw, 2.22rem)/1.3 var(--et-read-roman) !important;
+  letter-spacing: .005em;
+}
+body[data-etheria-reading-shell] #quarto-document-content :is(p, li, td) > a[href]:not([class*=btn], [class*=stage], .anchorjs-link) {
+  color: var(--et-read-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+body[data-etheria-reading-shell] #quarto-document-content :is(.subtitle, .description, .kt-page-breadcrumb, figcaption) {
+  color: var(--et-read-ink2) !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content .level2 > h2 {
+  font-size: 1.44rem !important;
+  padding: .42em 0 .28em !important;
+  margin: 1.7em 0 .72em !important;
+  border: 0 !important;
+  border-top: 1px solid var(--et-read-rule) !important;
+  position: relative;
+  background: none !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content .level2 > h2::before, body[data-etheria-reading-shell] #quarto-document-content .level3 > h3::before {
+  content: none !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content .level3 > h3 {
+  font-weight: 670 !important;
+  padding: 0 !important;
+  position: relative;
+  padding-left: 1.04em !important;
+  font-size: 1.1rem !important;
+  cursor: text;
+  margin: 1.43em 0 .62em !important;
+  line-height: 1.5 !important;
+  letter-spacing: .016em;
+}
+body[data-etheria-reading-shell] #quarto-document-content :is(.level2, .level3) > p { line-height: 1.78; margin-bottom: .86em !important; }
+body[data-etheria-reading-shell] #quarto-document-content :is(.callout-note, .callout-header, .preview-note, .kt-read-answer) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  border-color: var(--et-read-rule) !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content .kt-read-answer {
+  padding: .58em 1em !important;
+  border: 0 !important;
+  border-left: 2px solid var(--et-read-rule) !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content table.table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-color: var(--et-read-ink);
+  font-variant-numeric: tabular-nums;
+}
+body[data-etheria-reading-shell] #quarto-document-content table.table :is(th, td) {
+  color: var(--et-read-ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: var(--et-read-fine) !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content table.table th {
+  background: var(--et-read-wash) !important;
+  font-weight: 640 !important;
+  color: var(--et-read-deep) !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content table.table tbody tr:hover td { background: var(--et-read-wash) !important; }
+body[data-etheria-reading-shell] #quarto-document-content a:focus-visible, body[data-etheria-reading-shell] #quarto-document-content summary:focus-visible {
+  outline: 2px solid var(--et-read-link);
+  outline-offset: 4px;
+}
+body[data-etheria-reading-shell] #quarto-document-content :is(.journey-stage-card, .journey-stage-group, .journey-stage-group summary, .journey-stage-grid, .journey-stage-number, .section-label, .section-description) {
+  background: transparent !important;
+  color: var(--et-read-ink) !important;
+  box-shadow: none !important;
+  border-color: var(--et-read-fine) !important;
+  border-radius: 0 !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content .level2 > h2, body[data-etheria-reading-shell] #quarto-document-content .level3 > h3 {
+  font-kerning: normal;
+  text-wrap: pretty;
+  scroll-margin-top: 8rem;
+}
+body[data-etheria-reading-shell] #quarto-document-content :is(h2, h3) > .anchorjs-link {
+  position: absolute !important;
+  right: 0 !important;
+  top: .3em;
+  float: none !important;
+  margin: 0 !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content :is(h2, h3).anchored { position: relative; padding-right: 1.05rem !important; }
+body[data-etheria-reading-shell] #quarto-document-content :is(td, th) { font-variant-numeric: tabular-nums; }
+body[data-etheria-reading-shell] #quarto-document-content :is(summary, a, button):focus-visible { outline-offset: 3px; }
+body[data-etheria-reading-shell] #quarto-document-content .reading-label {
+  display: inline-block !important;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  text-indent: 0;
+}
+
+/* Stage references and static crystal headings. */
+body[data-etheria-reading-shell] #quarto-document-content section.level2 > h2 {
+  border-block: 1px solid var(--et-read-deep) !important;
+  padding: .36em 1.05rem .36em 0 !important;
+  display: flex;
+  font: 640 clamp(1.24rem, 2.45vw, 1.5rem)/1.42 var(--et-read-sans) !important;
+  font-size: clamp(1.17rem, 2vw, 1.38rem) !important;
+  border-block-width: 1px !important;
+  gap: .9rem;
+  align-items: center;
+  line-height: 1.48 !important;
+  font-weight: 660 !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content .section-num {
+  display: inline-grid !important;
+  place-items: center;
+  flex: 0 0 2.34rem;
+  width: 2.34rem !important;
+  height: 2.34rem;
+  position: relative;
+  font: 570 .83rem/1 var(--et-read-fixed) !important;
+  color: var(--et-read-deep) !important;
+  text-align: center;
+}
+body[data-etheria-reading-shell] #quarto-document-content .section-num:before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: .32rem;
+  transform: rotate(45deg);
+  border: 1.2px solid var(--et-read-pencil);
+  border-right: 3px double var(--et-read-pencil);
+  border-bottom: 3px double var(--et-read-pencil);
+  background: none !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content .preview-note {
+  border: 0 !important;
+  border-block: 1px solid var(--et-read-fine) !important;
+  padding: .9em 0 !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content .section-entry {
+  grid-template-columns: 2.4rem 1fr 1rem !important;
+  align-items: center !important;
+  gap: 1.1em !important;
+  padding-block: 1em !important;
+  position: relative;
+}
+body[data-etheria-reading-shell] #quarto-document-content .section-entry .section-label { font-weight: 670 !important; letter-spacing: .05em; }
+body[data-etheria-reading-shell] #quarto-document-content .section-description { font-size: .89rem !important; }
+body[data-etheria-reading-shell] #quarto-document-content .journey-stage-number { font-family: var(--et-read-fixed); font-size: .8rem; }
+body[data-etheria-reading-shell] #quarto-document-content .journey-stage-card {
+  border: 0 !important;
+  border-left: 1px solid var(--et-read-rule) !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content .journey-stage-group summary { border-bottom: 1px solid var(--et-read-fine) !important; }
+body[data-etheria-reading-shell] #quarto-document-content .journey-stage-grid { gap: 1.1em .4em !important; }
+body[data-etheria-reading-shell] #quarto-document-content .section-entry:hover, body[data-etheria-reading-shell] #quarto-document-content .journey-stage-card:hover {
+  background: var(--et-read-wash) !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content .etheria-table > table th {
+  font-size: .92em;
+  background: none !important;
+  border-bottom: 1px solid var(--et-read-ink) !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content #where-am-i td+td { padding-left: .7em !important; }
+body[data-etheria-reading-shell] #quarto-document-content .level2 h2 .task-reference {
+  display: block !important;
+  order: -1;
+  margin: 0;
+  position: relative;
+  white-space: normal;
+  max-width: 10em;
+  color: var(--et-read-link);
+  padding: 0 0 0 1.38em;
+  font: 580 .82rem/1.4 var(--et-read-fixed);
+  letter-spacing: .005em;
+  flex: 0 0 auto;
+}
+body[data-etheria-reading-shell] #quarto-document-content .level2 h2 .task-reference:before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: .05em;
+  transform: rotate(45deg);
+  box-sizing: border-box;
+  top: 50%;
+  margin-top: -.4em;
+  width: .8em;
+  height: .8em;
+  border: 1px solid var(--et-read-pencil);
+  border-bottom: 3px double var(--et-read-pencil);
+}
+body[data-etheria-reading-shell] #quarto-document-content #where-am-i tr td:first-child { font-weight: 500; }
+body[data-etheria-reading-shell] #quarto-document-content .level3 > h3:before {
+  content: "" !important;
+  position: absolute;
+  top: .75em;
+  left: .07em;
+  width: .36em;
+  height: .36em;
+  box-sizing: border-box;
+  transform: translateY(-50%) rotate(45deg);
+  border: 0 !important;
+  background: var(--et-read-mark) !important;
+  pointer-events: none;
+}
+body[data-etheria-reading-shell] #quarto-document-content .level3 > h3 a.anchorjs-link { font-size: .75em; top: .5em; }
+body[data-etheria-reading-shell] #quarto-document-content .journey-stage-group > summary { cursor: pointer; }
+body[data-etheria-reading-shell] #quarto-document-content .journey-stage-card[aria-current=location] {
+  border-left: 3px solid var(--et-read-link) !important;
+}
+body[data-etheria-reading-shell] #quarto-document-content .etheria-table td:first-child { font-weight: 540; }
+body[data-etheria-reading-shell] #quarto-document-content .section-entry .section-num:before { inset: .37rem !important; }
+body[data-etheria-reading-shell] #quarto-document-content .section-entry .section-num { font-size: .78rem !important; }
+
+/* Homepage and main journey only. */
+body[data-etheria-reading-shell] #quarto-document-content:has(.section-entry, .journey-stage-picker) section.level1 > h1 {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 6.8rem;
+  margin-block: 1.4rem .96rem;
+  padding: .85em 24% .85em 0;
+  line-height: 1.22 !important;
+  border-block: 1px solid var(--et-read-fine) !important;
+  letter-spacing: 0;
+}
+body[data-etheria-reading-shell] #quarto-document-content:has(.section-entry, .journey-stage-picker) section.level1 > h1:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 56%;
+  background: url(etheria-crystals.svg) right center/auto 95% no-repeat;
+  filter: brightness(.56) saturate(.63);
+  opacity: .88;
+  mask-image: linear-gradient(90deg, transparent, #000 57%);
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  body[data-etheria-reading-shell] #quarto-document-content:has(.section-entry, .journey-stage-picker) section.level1 > h1 {
+    font-size: 1.65rem !important;
+    min-height: 5.7rem;
+  }
+  body[data-etheria-reading-shell] #quarto-document-content:has(.section-entry, .journey-stage-picker) section.level1 > h1:after {
+    width: 42%;
+    background-position: 72% center;
+    background-size: auto 87%;
+  }
+}
+body[data-etheria-reading-shell].quarto-dark #quarto-document-content section.level1 > h1:after { filter: saturate(.72); opacity: .9; }
+@media (max-width: 520px) {
+  body[data-etheria-reading-shell] #quarto-document-content:has(.section-entry) section.level1 > h1 {
+    font-size: clamp(1.22rem, 6.21vw, 1.65rem) !important;
+    line-height: 1.38 !important;
+    padding-right: 26%;
+    min-height: 5.3rem;
+  }
+  body[data-etheria-reading-shell] #quarto-document-content:has(.section-entry) section.level1 > h1:after {
+    width: 39%;
+    background-size: auto 76%;
+    background-position: 69% center;
+  }
+}
+
+/* Existing paths in the Chinese progression tables. */
+body #quarto-document-content .step-rail {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .12rem .91rem;
+  text-align: left;
+  margin: .16rem 0 .71rem;
+  line-height: 1.5;
+}
+.step-rail > a {
+  padding: .52rem 0 .47rem;
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+  font-size: .95rem;
+  white-space: nowrap;
+}
+body .step-rail > a { color: var(--et-read-link); }
+@media (max-width: 480px) {
+  body #quarto-document-content .step-rail {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .12rem .25rem;
+  }
+  body #quarto-document-content .step-rail > a {
+    font-size: clamp(.88rem, 4.1vw, .95rem);
+    white-space: normal;
+    line-height: 1.52;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    padding-block: .26rem;
+    text-wrap: balance;
+  }
+}
+body #quarto-document-content .cart-refs {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 1.04em;
+  max-width: 100%;
+  margin-right: .64em;
+  white-space: normal;
+}
+body #quarto-document-content .cart-refs a {
+  font-size: .95em;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+  display: inline-block;
+  padding-block: .13rem;
+}
+
+/* Search panel. */
+body .etheria-query-tip {
+  font-size: .9rem !important;
+  font-weight: 400 !important;
+  line-height: 1.68 !important;
+  margin: 0 1.2rem 1rem !important;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  max-width: 36em;
+}
+body .aa-DetachedContainer .etheria-query-tip {
+  color: inherit;
+  text-align: left;
+  margin: .18rem 0 .5rem !important;
+  padding: .2rem .4rem .5rem !important;
+  line-height: 1.7 !important;
+}
+body .aa-DetachedContainer .aa-SourceNoResults:has(> .etheria-query-tip) {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+body .aa-DetachedContainer .quarto-search-no-results:has(+.etheria-query-tip) { margin: 0 !important; padding: .62rem .4rem .3rem !important; }

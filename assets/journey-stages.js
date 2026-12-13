@@ -12,6 +12,50 @@
     return {id, card, section, group, mount: group?.querySelector('.journey-stage-panels')};
   });
   if (!entries.length || entries.some(e => !e.section || !e.mount)) return;
+  // Reuse the authored card labels without changing the headings, anchors or TOC.
+  for (const {card, section} of entries) {
+    const label = card.querySelector('small')?.textContent.trim();
+    const heading = section.querySelector(':scope > h2');
+    if (!label || !heading) continue;
+    const ref = document.createElement('span');
+    ref.className = 'reading-label task-reference';
+    ref.setAttribute('aria-hidden', 'true');
+    ref.textContent = /^Q/i.test(label) ? label.split('·')[0].trim() : label;
+    heading.append(ref);
+  }
+
+  // These two long progress tables already own all six destinations.
+  // Only show a complete set. A changed or missing target must not send a reader
+  // looking for the second cart to the first one.
+  function shortcuts(parent, source, links) {
+    if (!source) return false;
+    for (const [id, text] of links) {
+      const target = source.querySelector('a[href="#' + id + '"]');
+      if (!target || !document.getElementById(id)) return false;
+      const link = document.createElement('a');
+      link.href = target.hash;
+      link.textContent = text;
+      parent.append(link);
+    }
+    return true;
+  }
+  const progress = document.getElementById('where-am-i');
+  const steps = document.createElement('nav');
+  steps.className = 'step-rail';
+  steps.setAttribute('aria-label', '新家阶段常用位置');
+  if (shortcuts(steps, progress, [
+    ['help-omega-households', '住户清单'], ['visit-new-home', '试炼前置'],
+    ['lex-torches', '火把解法'], ['trial-after-torches', '祭坛之后']
+  ])) progress.querySelector(':scope > h3')?.after(steps);
+
+  const mine = [...document.querySelectorAll('#femura > p strong')]
+    .find(emphasis => emphasis.textContent.includes('两批各四个车轮'));
+  const carts = document.createElement('span');
+  carts.className = 'cart-refs';
+  if (mine && shortcuts(carts, document.getElementById('femura-progress'), [
+    ['four-wheels-cart', '第一辆的地标'], ['second-cart', '第二辆的地标']
+  ])) mine.after(carts);
+
   let selected = null;
   const toc = document.getElementById('TOC');
   const tocLinks = [...(toc?.querySelectorAll('a[href]') || [])];

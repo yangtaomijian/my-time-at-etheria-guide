@@ -8,7 +8,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index", "journey", "quests", "exploration", "equipment", "memories", "gm-differences")
+PAGES = ("index", "journey", "quests", "exploration", "equipment", "memories", "gm-differences", "updates")
 
 
 def display_len(s):

@@ -10,7 +10,7 @@ import struct
 
 public = Path("public")
 files = sorted(list(public.glob('*.html')) + list((public/'en').glob('*.html')))
-assert len(files) == 13, 'Expected the curated 7+6 pages'
+assert len(files) == 15, 'Expected the curated 8+7 pages'
 index = [public/'search.json',public/'en'/'search.json']
 for p in index:
     assert p.is_file(),p
@@ -85,7 +85,7 @@ for page in files:
     et.SubElement(et.SubElement(sitemap,namespace+"url"),namespace+"loc").text=canonical
 et.ElementTree(sitemap).write(public/"sitemap.xml",encoding="utf-8",xml_declaration=True)
 (public/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {origin}/sitemap.xml\n")
-assert len(set(urls))==13
+assert len(set(urls))==15
 tree = et.parse(public/"sitemap.xml")
 assert [loc.text for loc in tree.findall('.//'+namespace+'loc')]==urls
 for page,c in zip(files,urls):

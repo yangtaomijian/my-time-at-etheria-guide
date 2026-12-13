@@ -3,6 +3,7 @@ project:
   output-dir: _site
   render:
     - index.qmd
+    - updates.qmd
     - journey.qmd
     - quests.qmd
     - exploration.qmd
@@ -35,6 +36,8 @@ website:
         href: equipment.qmd
       - text: Memories
         href: memories.qmd
+      - text: Updates
+        href: updates.qmd
   page-footer:
     left: |
       <div class="kt-publication-footer"><p>Unofficial player guide · My Time at Etheria</p><div class="kt-publication-footer-links"><span class="kt-publication-attribution">Maintained by <a class="kt-carambi-link" href="https://carambi.com/">Carambi</a></span><button class="kt-back-to-top" type="button">↑ Back to top</button></div></div>
@@ -56,6 +59,7 @@ format:
       - assets/shared/kt-mobile-header.css
       - assets/reading-shell.css
       - assets/architecture.css
+      - assets/et-reading.css
     toc: true
     toc-title: On this page
     toc-depth: 3

@@ -8,7 +8,7 @@ import json
 import os
 
 ROOT = Path.cwd()
-CN = set('index journey quests exploration equipment memories gm-differences'.split())
+CN = set('index journey quests exploration equipment memories gm-differences updates'.split())
 EN = CN - {'gm-differences'}
 PUBLIC_ASSETS = {'.js', '.css', '.svg', '.woff2', '.woff', '.txt'}
 RUNTIME = {'.js', '.css', '.html', '.svg', '.woff2', '.woff', '.txt', '.png', '.gif'}
@@ -33,7 +33,7 @@ def export(src, dest, pages):
             dst.parent.mkdir(parents=True, exist_ok=True)
             copy2(f, dst)
     search = json.loads((dest / 'search.json').read_text())
-    assert {e['href'].split('#')[0] for e in search} == {n+'.html' for n in pages}, dest
+    assert {e['href'].split('#')[0] for e in search} == {n+'.html' for n in pages if n != 'updates'}, dest
     print(f'{dest.name}: {len(pages)} pages; {len(search)} search results')
 
 class HTML(HTMLParser):

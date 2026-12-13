@@ -12,6 +12,18 @@
     return {id, card, section, group, mount: group?.querySelector('.journey-stage-panels')};
   });
   if (!entries.length || entries.some(e => !e.section || !e.mount)) return;
+  // Reuse the authored card labels without changing the headings, anchors or TOC.
+  for (const {card, section} of entries) {
+    const label = card.querySelector('small')?.textContent.trim();
+    const heading = section.querySelector(':scope > h2');
+    if (!label || !heading) continue;
+    const ref = document.createElement('span');
+    ref.className = 'reading-label task-reference';
+    ref.setAttribute('aria-hidden', 'true');
+    ref.textContent = /^Q/i.test(label) ? label.split('·')[0].trim() : label;
+    heading.append(ref);
+  }
+
   let selected = null;
   const toc = document.getElementById('TOC');
   const tocLinks = [...(toc?.querySelectorAll('a[href]') || [])];

@@ -62,3 +62,9 @@ body .aa-DetachedCancelButton:focus-visible, body .aa-Item a:focus-visible { out
 /* Normal prose tables opt into the existing measured record layout on phones. */
 #quarto-document-content .etheria-table { min-width: 0; max-width: 100%; }
 #quarto-document-content .etheria-table .kt-record-label { color: var(--kt-text-muted); }
+
+@media (min-width: 992px) and (max-width: 1099.98px) {
+  #quarto-header #navbarCollapse .navbar-nav.me-auto > .nav-item > .nav-link {
+    padding-inline: .35rem;
+  }
+}
