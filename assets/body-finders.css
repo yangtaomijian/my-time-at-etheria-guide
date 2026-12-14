@@ -71,3 +71,71 @@
   .etheria-finder-field { flex-basis: 100%; }
   .etheria-finder-jumps a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* The chooser sits above the original rows. Leave the compact layouts intact. */
+@media (min-width: 768px) {
+  #quarto-document-content .etheria-body-finder {
+    padding: .48rem 0 .92rem;
+    border: 0;
+    border-bottom: 1px solid var(--et-read-rule);
+    border-radius: 0;
+    background: none;
+    & .etheria-finder-title { font: 700 1.04rem/1.5 var(--et-read-sans); }
+    & .etheria-finder-status { font-variant-numeric: tabular-nums; }
+    & .etheria-finder-controls :is(input, select, button) {
+      min-height: 44px;
+      border: 1px solid var(--et-read-rule);
+      border-radius: 2px;
+      background: var(--et-read-paper);
+    }
+    & .etheria-finder-controls button { background: var(--et-read-wash); color: var(--et-read-link); }
+    & .etheria-stage-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: 0;
+      border-top: 1px solid var(--et-read-fine);
+    }
+    & .etheria-stage-card {
+      position: relative;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: .38rem .76rem;
+      min-height: 48px;
+      padding: .6rem .6rem .6rem 1.16rem;
+      border: 0;
+      border-radius: 1px;
+      background: transparent;
+      box-shadow: inset 0 -1px var(--et-read-fine);
+      line-height: 1.5;
+    }
+    & .etheria-stage-card:is(:hover, :focus-visible, [aria-pressed="true"]) {
+      color: var(--et-read-link);
+      background: var(--et-read-wash);
+    }
+    & .etheria-stage-card:focus-visible { outline: 2px solid var(--et-read-link); outline-offset: -2px; }
+    & .etheria-stage-card:not([aria-pressed="true"]):hover { text-decoration: underline; }
+    &.etheria-exploration-cards .etheria-stage-card[aria-pressed="true"]::before {
+      content: "";
+      position: absolute;
+      left: .38rem;
+      top: calc(50% - .19rem);
+      width: .36rem;
+      height: .36rem;
+      transform: rotate(45deg);
+      background: var(--et-read-link);
+      pointer-events: none;
+    }
+  }
+  #etheria-equipment-finder .etheria-finder-status {
+    margin: .68rem 0 0;
+    color: var(--et-read-ink2);
+    text-align: start;
+    line-height: 1.55;
+  }
+  #etheria-equipment-finder .etheria-finder-jumps:not([hidden]) {
+    margin: .54rem 0 .22rem;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+}

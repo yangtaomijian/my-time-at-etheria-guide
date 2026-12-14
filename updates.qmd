@@ -3,27 +3,37 @@ title: "更新记录"
 description: "《我的艾瑟瑞尔时光》全汉化版中文攻略的主要更新，含主线、支线、解谜和《女王驾到》。"
 toc: false
 search: false
+include-after-body:
+  - assets/update-log.html
 ---
 
 这里记录《我的艾瑟瑞尔时光》中文攻略的主要更新。攻略对应超级小黑发布的**全汉化版**。
 
-## 主线攻略与站内搜索 {#guide-layout}
+## 界面与排版 {#layout-updates .update-group}
 
-**攻略更新于 2026 年 12 月 14 日。**
+### <time datetime="2026-12-15">2026 年 12 月 15 日</time> {#equipment-and-links}
+
+- 按主线进度查[支线任务](quests.qmd#by-stage)时，宽屏上每行排三个阶段，选中的阶段左边有一道蓝线。[探索与竞技场](exploration.qmd)里用小菱形标出当前查看的主题。
+- 在[装备与合成](equipment.qmd#weapon-index)里输入材料名，筛选框下方会显示符合条件的合成记录数。再点装备类别，就能跳到对应的配方。
+- 首页和正文里的蓝色链接都换上了同色的下划线。
+
+### <time datetime="2026-12-14">2026 年 12 月 14 日</time> {#guide-layout}
 
 - 主线各段的标题旁标出了任务编号。查[新家与三项住户任务](journey.qmd#where-am-i)时，可以从「我到哪一步了？」直接跳到住户清单、试炼前置、火把解法或祭坛之后的步骤。
 - [费穆拉矿井](journey.qmd#femura)开头新增两个链接，可分别核对第一辆和第二辆矿车的车轮位置。
 - 输入较长的问题却没搜到结果时，会提示你试搜物品名，保留序号、版本和否定词。
 
-## 攻略讨论与剧透提醒 {#discussions}
+## 版本更新 {#guide-versions .update-group .major-update}
 
-- **2026 年 11 月 25 日**，首页的[剧情与回忆](memories.qmd)入口补上了后期剧情和解锁条件的剧透提醒。
-- **2026 年 11 月 24 日**，中文攻略开放讨论。可以在各篇攻略下留言，也可以从首页查看最近的讨论。
-
-## 全汉化版 · 攻略首版 {#first-edition}
+### 全汉化版 · 攻略首版 {#first-edition}
 
 **2026 年 11 月 23 日，中文攻略首次上线。**
 
 - [主线与解谜](journey.qmd)从榆树村写到结局，涵盖 Q1–17。[支线任务](quests.qmd#by-stage)按剧情进度列出沿途能接的任务。
 - [版本与 Q66](gm-differences.qmd#gm-queen)单独整理了《女王驾到》中淋淋的四站和装备奖励。
 - 首页提供全汉化版专用的 [Quest Assist](journey.qmd#quest-assist)（Beta 3）下载。安装后可按 H 看提示，按 N 开关导航。
+
+## 攻略讨论与剧透提醒 {#discussions .update-group}
+
+- **2026 年 11 月 25 日**，首页的[剧情与回忆](memories.qmd)入口补上了后期剧情和解锁条件的剧透提醒。
+- **2026 年 11 月 24 日**，中文攻略开放讨论。可以在各篇攻略下留言，也可以从首页查看最近的讨论。

@@ -3,26 +3,35 @@ title: "Updates"
 description: "Major updates to the My Time at Etheria walkthrough for Official FINAL, including main quests, side quests and puzzles."
 toc: false
 search: false
+include-after-body:
+  - ../assets/update-log.html
 ---
 
 This page tracks changes to the *My Time at Etheria* walkthrough for **Official FINAL**.
 
-## Walkthrough layout and search {#guide-layout}
+## Layout and navigation {#layout-updates .update-group}
 
-**Guide updated on 14 December 2026.**
+### <time datetime="2026-12-15">15 December 2026</time> {#equipment-and-links}
+
+- When you search [Equipment & Crafting](equipment.qmd#weapon-index) by name or ingredient, the number of matches appears just below the filters. Choose a category underneath to jump to its recipes.
+- Blue links on the home page and in the walkthrough now have matching blue underlines.
+
+### <time datetime="2026-12-14">14 December 2026</time> {#guide-layout}
 
 - Main quest numbers now appear beside the stage headings. For example, [Our New Home and the three household requests](journey.qmd#home) covers Q7–10.
 - If a longer search finds nothing, the guide suggests trying the item name and keeping any number, version or “not” that matters.
 
-## Discussions and spoiler warnings {#discussions}
+## Guide releases {#guide-versions .update-group .major-update}
 
-- **25 November 2026**. The home page now flags late-game spoilers and unlock requirements before you open [Story & Memories](memories.qmd).
-- **24 November 2026**. Discussions opened on the English guide. You can comment below a walkthrough or browse recent discussions from the home page.
-
-## Official FINAL · First guide edition {#first-edition}
+### Official FINAL · First guide edition {#first-edition}
 
 **Guide published on 23 November 2026.**
 
 - The [walkthrough](journey.qmd) covers Q1–17 from Elm Village through the ending. See [Side Quests](quests.qmd#by-stage) for what you can pick up at each stage.
 - [Story & Memories](memories.qmd) explains how to continue after the ending and unlock all three memories.
 - [Quest Assist](journey.qmd#quest-assist) for Official FINAL (English Beta 2) is available from the home page. With it installed, press H for hints or N to toggle navigation.
+
+## Discussions and spoiler warnings {#discussions .update-group}
+
+- **25 November 2026**. The home page now flags late-game spoilers and unlock requirements before you open [Story & Memories](memories.qmd).
+- **24 November 2026**. Discussions opened on the English guide. You can comment below a walkthrough or browse recent discussions from the home page.

@@ -96,14 +96,12 @@ main.content h3 {
 
 #quarto-document-content a[href]:not(.anchorjs-link) {
   color: var(--kt-link);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--kt-link) 65%, transparent);
+  text-decoration: underline currentColor;
   text-underline-offset: .17em;
 }
 
 #quarto-document-content a[href]:not(.anchorjs-link):hover {
   color: var(--kt-link-hover);
-  text-decoration-color: currentColor;
 }
 
 /* Quarto hard-codes bright blue for active/hover page links. */

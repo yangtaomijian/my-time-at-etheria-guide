@@ -37,7 +37,13 @@
     button.className = 'etheria-stage-card';
     button.setAttribute('aria-controls', resultId);
     const title = document.createElement('span');
-    title.textContent = stage.title;
+    // Prefer breaks between destinations without changing the source label.
+    for (const phrase of stage.title.split(/(?<=、)|(?=[与至])/u)) {
+      const part = document.createElement('span');
+      part.className = 'etheria-stage-phrase';
+      part.textContent = phrase;
+      title.append(part);
+    }
     button.append(title);
     if (stage.suffix) {
       const code = document.createElement('span');
