@@ -1,5 +1,7 @@
 """Install the production Etheria discussion consumer after publication metadata."""
+from hashlib import sha256
 from pathlib import Path
+from shutil import copyfile
 import re
 import os
 
@@ -11,6 +13,26 @@ if not re.fullmatch(r"0x[A-Za-z0-9]{18,60}", sitekey) or sitekey.startswith(("0x
     raise SystemExit("Etheria discussions require the approved Etheria Turnstile public sitekey.")
 config = f'<meta name="etheria-discussion-sitekey" content="{sitekey}">\n'
 
+# Serve identical bilingual controls under each locale's own assets directory.
+for filename in ('feedback.js', 'feedback.css'):
+    copyfile(Path('public/assets/discussion') / filename, Path('public/en/assets/discussion') / filename)
+
+
+def install(html, root, scripts):
+    assert html.count('class="kt-back-to-top"') == 1
+    assert 'etheria-discussion-sitekey' not in html
+    assets = root / 'assets/discussion'
+
+    def versioned(name):
+        digest = sha256((assets / name).read_bytes()).hexdigest()[:12]
+        return f'./assets/discussion/{name}?v={digest}'
+
+    head = config + f'<link rel="stylesheet" href="{versioned("feedback.css")}">\n'
+    boot = ''.join(f'<script src="{versioned(name + ".js")}"></script>\n'
+                   for name in ('transport', 'runtime', *scripts, 'feedback'))
+    return html.replace('</head>', head + '</head>').replace('</body>', boot + '</body>')
+
+
 checked = 0
 for locale, root in [('zh-CN', Path('public')), ('en', Path('public/en'))]:
     names = ['journey', 'quests', 'exploration', 'equipment', 'memories']
@@ -21,11 +43,8 @@ for locale, root in [('zh-CN', Path('public')), ('en', Path('public/en'))]:
         html = page.read_text()
         assert html.count('</head>') == html.count('</body>') == 1
         assert '<meta name="etheria-discussion-sitekey"' not in html
-        head = config
-        head += '<link rel="stylesheet" href="./assets/discussion/style.css">\n'
-        footer = ''.join(f'<script src="./assets/discussion/{name}.js"></script>\n'
-                         for name in ('transport','runtime','ui'))
-        page.write_text(html.replace('</head>', head + '</head>').replace('</body>',footer + '</body>'))
+        html = html.replace('</head>', '<link rel="stylesheet" href="./assets/discussion/style.css">\n</head>')
+        page.write_text(install(html, root, ['ui']))
         checked += 1
     assert not any('etheria-discussion-sitekey' in p.read_text() for p in root.glob('*.html') if p.stem not in names)
 assert checked == 11
@@ -40,9 +59,10 @@ for language, root in [('zh-Hans', Path('public')), ('en', Path('public/en'))]:
     homepage = root / 'index.html'
     home = homepage.read_text()
     assert home.count('</main>') == home.count('</body>') == 1
-    hub_boot = '<script src="./assets/discussion/transport.js"></script>\n<script src="./assets/discussion/hub.js"></script>\n'
-    homepage.write_text(home.replace('</head>', config + '</head>').replace('</main>', f'<p data-etheria-hub-link hidden><a href="./discussions.html">{entry}</a> · {invitation}</p>\n</main>')
-                            .replace('</body>', hub_boot + '</body>'))
+    link = f'<p data-etheria-hub-link hidden><a href="./discussions.html">{entry}</a> · {invitation}</p>\n'
+    homepage.write_text(install(home.replace('</main>', link + '</main>'), root, ['hub']))
+    updates = root / 'updates.html'
+    updates.write_text(install(updates.read_text(), root, []))
     # Use the same full reading shell as the home page, without its article or SEO
     # metadata. Keeping it outside Quarto's render set excludes the hub from search.
     lead = f'''<section class="level1 kt-ordinary-page etheria-discussion-hub" data-etheria-hub>
@@ -58,8 +78,20 @@ for language, root in [('zh-Hans', Path('public')), ('en', Path('public/en'))]:
     hub = hub.replace('<a class="nav-link active" href="./index.html" aria-current="page">', '<a class="nav-link" href="./index.html">')
     hub = re.sub(r'<title>.*?</title>', f'<title>{title} | My Time at Etheria</title>', hub, count=1)
     hub = re.sub(r'(?m)^<(?:link rel="canonical"|meta (?:property="og:[^"]+"|name="(?:description|twitter:[^"]+)"))[^>]*>\n', '', hub)
-    hub = hub.replace('</head>', config + '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="./assets/discussion/hub.css">\n</head>')
-    hub = hub.replace('</body>', hub_boot + '</body>')
+    hub = hub.replace('</head>', '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="./assets/discussion/hub.css">\n</head>')
+    hub = install(hub, root, ['hub'])
     assert '<link rel="canonical"' not in hub and 'og:title' not in hub
     (root / 'discussions.html').write_text(hub)
 print('Etheria discussion hubs: Chinese and English, production HTTPS only, no search indexing.')
+
+for root, count in [(Path('public'), 9), (Path('public/en'), 8)]:
+    pages = list(root.glob('*.html'))
+    assert len(pages) == count
+    for page in pages:
+        text = page.read_text()
+        assert text.count('etheria-discussion-sitekey') == 1
+        for asset in ('transport.js', 'runtime.js', 'feedback.js', 'feedback.css'):
+            assert text.count(f'./assets/discussion/{asset}?v=') == 1
+        thread = page.stem not in ('index', 'updates', 'discussions')
+        assert text.count('./assets/discussion/ui.js?v=') == int(thread)
+print('Private feedback installed on 9 Chinese and 8 English pages.')

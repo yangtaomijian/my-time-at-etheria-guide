@@ -692,7 +692,6 @@
   privateRetry.addEventListener('click', () => { if (subscriptionJob) void subscriptionAction(subscriptionJob); });
   privateCheck.addEventListener('click', () => { if (subscriptionJob) void subscriptionAction(subscriptionJob, true); });
 
-  let turnstileScript = null;
   let widgetId = null;
   let token = null;
   let widgetGeneration = 0;
@@ -728,24 +727,6 @@
     verifySlot.replaceChildren();
     updateSubmit();
   }
-  function ensureTurnstile() {
-    if (window.turnstile) return Promise.resolve(window.turnstile);
-    if (turnstileScript) return turnstileScript;
-    turnstileScript = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      const timeout = setTimeout(() => { script.remove(); reject(Error('TURNSTILE_UNAVAILABLE')); }, 10_000);
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-      script.async = true;
-      script.onload = () => {
-        clearTimeout(timeout);
-        if (window.turnstile) resolve(window.turnstile);
-        else { script.remove(); reject(Error('TURNSTILE_UNAVAILABLE')); }
-      };
-      script.onerror = () => { clearTimeout(timeout); script.remove(); reject(Error('TURNSTILE_UNAVAILABLE')); };
-      document.head.append(script);
-    }).catch(error => { turnstileScript = null; throw error; });
-    return turnstileScript;
-  }
   async function renderChallenge(messageText = words.verifyWait) {
     clearWidget();
     if (!state.activeTarget || !writeEnabled) return;
@@ -756,7 +737,7 @@
     formStatus.textContent = messageText;
     verifyRetry.hidden = true;
     try {
-      const turnstile = await ensureTurnstile();
+      const turnstile = await runtime.ensureTurnstile();
       if (generation !== widgetGeneration || !state.activeTarget) return;
       const compactTurnstile = verifySlot.getBoundingClientRect().width < 300;
       widgetId = turnstile.render(verifySlot, {

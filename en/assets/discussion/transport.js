@@ -82,6 +82,29 @@
       }
       return { ok: true, reaction: data.reaction };
     },
+    async sendFeedback(input) {
+      const payload = {
+        schemaVersion: 1, category: input.category, message: input.message, contact: input.contact,
+        guideVersion: input.guideVersion, locale: input.locale, pagePath: input.pagePath,
+        pageHash: input.pageHash, viewportClass: input.viewportClass,
+        turnstileToken: input.turnstileToken, honeypot: input.honeypot,
+      };
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15_000);
+      try {
+        const response = await fetch('https://discussion.carambi.com/v1/feedback', {
+          signal: controller.signal, method: 'POST', mode: 'cors', credentials: 'omit', redirect: 'error',
+          referrerPolicy: 'no-referrer', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await response.json().catch(() => null);
+        if (response.status === 202 && data?.ok === true) return;
+        const error = Error('FEEDBACK_SEND_FAILED');
+        error.code = data?.code;
+        error.outcomeUnknown = response.status === 202 || (response.status >= 500 && !data?.code);
+        throw error;
+      } finally { clearTimeout(timer); }
+    },
     async postComment(input) {
       const payload = {
         schemaVersion: 1, pageKey: input.pageKey, locale: input.locale,
