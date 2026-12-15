@@ -40,7 +40,7 @@ website:
         href: updates.qmd
   page-footer:
     left: |
-      <div class="kt-publication-footer"><p>Unofficial player guide · My Time at Etheria</p><div class="kt-publication-footer-links"><span class="kt-publication-attribution">Maintained by <a class="kt-carambi-link" href="https://carambi.com/">Carambi</a></span><button class="kt-back-to-top" type="button">↑ Back to top</button></div></div>
+      <div class="kt-publication-footer"><p>Unofficial player guide · My Time at Etheria</p><div class="kt-publication-footer-links"><span class="kt-publication-attribution">Maintained by <a class="kt-carambi-link" href="https://carambi.com/">Carambi</a></span><button id="cursor-style" type="button" role="switch" aria-checked="true" hidden>Themed cursor<span aria-hidden="true"></span></button><button class="kt-back-to-top" type="button">↑ Back to top</button></div></div>
 lang: en
 language:
   search-text-placeholder: Search the guide
@@ -70,6 +70,8 @@ format:
       gutter-width: 22px
     smooth-scroll: false
     respect-user-color-scheme: true
+    include-in-header:
+      - ../assets/et-cursor.html
     include-after-body:
       - assets/appearance.html
       - assets/shared/kt-production-shell.html

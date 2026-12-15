@@ -32,6 +32,14 @@ def export(src, dest, pages):
             dst = dest / f.relative_to(src)
             dst.parent.mkdir(parents=True, exist_ok=True)
             copy2(f, dst)
+    # Keep both locales self-contained and publish only the selected cursor images.
+    cursor_dir = dest / 'assets/cursors'
+    cursor_dir.mkdir(exist_ok=True)
+    copy2(ROOT / 'assets/et-cursor.css', dest / 'assets/et-cursor.css')
+    for shape in ('crystal', 'glove', 'glove-down'):
+        for scale in ('', '@2x'):
+            name = f'{shape}{scale}.png'
+            copy2(ROOT / 'assets/cursors' / name, cursor_dir / name)
     search = json.loads((dest / 'search.json').read_text())
     assert {e['href'].split('#')[0] for e in search} == {n+'.html' for n in pages if n != 'updates'}, dest
     print(f'{dest.name}: {len(pages)} pages; {len(search)} search results')

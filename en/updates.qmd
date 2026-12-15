@@ -15,6 +15,7 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 
 - When you search [Equipment & Crafting](equipment.qmd#weapon-index) by name or ingredient, the number of matches appears just below the filters. Choose a category underneath to jump to its recipes.
 - Blue links on the home page and in the walkthrough now have matching blue underlines.
+- The blue crystal cursor turns into a white glove with a crystal cuff over links and drop-downs. To use your system cursor, turn off “Themed cursor” in the footer. Your browser remembers the setting for both languages.
 
 ### <time datetime="2026-12-14">14 December 2026</time> {#guide-layout}
 
