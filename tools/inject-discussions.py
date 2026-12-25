@@ -14,6 +14,8 @@ if not re.fullmatch(r"0x[A-Za-z0-9]{18,60}", sitekey) or sitekey.startswith(("0x
 config = f'<meta name="etheria-discussion-sitekey" content="{sitekey}">\n'
 
 # Serve identical bilingual controls under each locale's own assets directory.
+for filename in ('ui.js', 'style.css'):
+    assert (Path('public/assets/discussion') / filename).read_bytes() == (Path('public/en/assets/discussion') / filename).read_bytes(), filename
 for filename in ('feedback.js', 'feedback.css'):
     copyfile(Path('public/assets/discussion') / filename, Path('public/en/assets/discussion') / filename)
 
@@ -28,6 +30,8 @@ def install(html, root, scripts):
         return f'./assets/discussion/{name}?v={digest}'
 
     head = config + f'<link rel="stylesheet" href="{versioned("feedback.css")}">\n'
+    if 'ui' in scripts:
+        head += f'<link rel="stylesheet" href="{versioned("style.css")}">\n'
     boot = ''.join(f'<script src="{versioned(name + ".js")}"></script>\n'
                    for name in ('transport', 'runtime', *scripts, 'feedback'))
     return html.replace('</head>', head + '</head>').replace('</body>', boot + '</body>')
@@ -43,7 +47,6 @@ for locale, root in [('zh-CN', Path('public')), ('en', Path('public/en'))]:
         html = page.read_text()
         assert html.count('</head>') == html.count('</body>') == 1
         assert '<meta name="etheria-discussion-sitekey"' not in html
-        html = html.replace('</head>', '<link rel="stylesheet" href="./assets/discussion/style.css">\n</head>')
         page.write_text(install(html, root, ['ui']))
         checked += 1
     assert not any('etheria-discussion-sitekey' in p.read_text() for p in root.glob('*.html') if p.stem not in names)
@@ -94,4 +97,5 @@ for root, count in [(Path('public'), 9), (Path('public/en'), 8)]:
             assert text.count(f'./assets/discussion/{asset}?v=') == 1
         thread = page.stem not in ('index', 'updates', 'discussions')
         assert text.count('./assets/discussion/ui.js?v=') == int(thread)
+        assert text.count('./assets/discussion/style.css?v=') == int(thread)
 print('Private feedback installed on 9 Chinese and 8 English pages.')
