@@ -38,6 +38,8 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 
 ## Discussions and spoiler warnings {#discussions .update-group}
 
+- **27 December 2026**. Choose a topic when you start a discussion. You can filter for open questions and mark your own question as solved in the browser you used to post it. Mark story or ending spoilers before posting. Replies inherit the warning, so readers can choose when to reveal them.
+  - Guest numbers and a label for the thread starter make replies easier to follow. Long threads show two replies first. Load up to ten more at a time. You can withdraw a post in the same browser within 15 minutes. Replies from other readers stay visible.
 - **27 December 2026**. Comments load as you scroll near the discussion. Direct links take you to the post. If the list takes longer than 8 seconds, you can retry. Share a page, a section with a share button, or an individual comment or reply. Only the link is shared. Insert several emoji or emoticons in a row. This browser saves only the text of your draft for 7 days.
 - **25 November 2026**. The home page now flags late-game spoilers and unlock requirements before you open [Story & Memories](memories.qmd).
 - **24 November 2026**. Discussions opened on the English guide. You can comment below a walkthrough or browse recent discussions from the home page.

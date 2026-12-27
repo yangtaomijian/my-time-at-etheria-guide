@@ -148,15 +148,19 @@
   mount.append(section);
   mount.hidden = false;
 
+  const community = window.etheriaCommunity;
   const writeEnabled = typeof runtime.transport.postComment === 'function';
   const reportEnabled = false;
   const subscriptionEnabled = false;
   const state = { activeVersion: context.guideVersion, pages: new Map(), pending: false,
     uncertainTargets: new Set(), drafts: new Map(), activeTarget: null, activeReply: null, opener: null, posting: false, threadLocked: false };
   // Reactions are an independent, optional transport capability. No comment state is reused.
-  const reactionProtocol = runtime.transport.reactionVersion === 2 ? { reactionVersion: 2 } : {};
-  const reactionTypes = ['like', 'heart', 'smile', 'celebrate', 'thinking', ...(reactionProtocol.reactionVersion === 2 ? ['sad'] : [])];
-  const reactionEmoji = { like: '👍', heart: '❤️', smile: '😄', celebrate: '🎉', thinking: '🤔', sad: '😢' };
+  const reactionProtocol = { reactionVersion: runtime.transport.reactionVersion };
+  if (community) Object.assign(words.reactionNames, {
+    surprised: community.t('惊讶','Surprised'), thanks: community.t('谢谢','Thank you')
+  });
+  const reactionTypes = ['like', 'heart', 'smile', 'celebrate', 'thinking', ...(reactionProtocol.reactionVersion >= 2 ? ['sad'] : []), ...(community ? ['surprised','thanks'] : [])];
+  const reactionEmoji = { like: '👍', heart: '❤️', smile: '😄', celebrate: '🎉', thinking: '🤔', sad: '😢', surprised: '😮', thanks: '🙏' };
   const reactionEnabled = typeof runtime.transport.readReactions === 'function';
   const reactionWriteEnabled = reactionEnabled && typeof runtime.transport.setReaction === 'function';
   const reactionVisitorKey = 'carambi:etheria:emoji-visitor:v1';
@@ -411,13 +415,16 @@
   // Older records can omit edition metadata. Never render a response
   // explicitly belonging to the other game edition.
   const wrongEdition = row => (row.pageKey != null && row.pageKey !== context.pageKey) ||
-    (['zh-CN', 'en'].includes(row.publicationLocale) && row.publicationLocale !== context.locale);
-  const read = async (guideVersion, cursor, section = 'current') => {
-    const response = await runtime.transport.readDiscussion(requestFor(guideVersion, cursor, section));
+    (row.publicationLocale != null && row.publicationLocale !== context.locale) ||
+    (row.locale != null && row.locale !== context.locale) ||
+    (row.guideVersion != null && row.guideVersion !== context.guideVersion) ||
+    (row.discussionScope != null && row.discussionScope !== 'versioned');
+  const read = async (guideVersion, cursor, target = null, afterReply = null) => {
+    const response = await runtime.transport.readDiscussion({...requestFor(guideVersion, cursor), target, afterReply});
     if (response?.ok !== true || !response.thread || !Array.isArray(response.currentVersion?.comments) ||
         response.currentVersion.guideVersion !== guideVersion || !Array.isArray(response.earlierVersions) ||
         wrongEdition(response.thread) || response.currentVersion.comments.some(root =>
-          wrongEdition(root) || root.replies?.some(wrongEdition))) {
+          wrongEdition(root) || (community && !community.validRoot(root)) || root.replies?.some(wrongEdition))) {
       throw Error('INVALID_DISCUSSION_RESPONSE');
     }
     return response;
@@ -455,7 +462,9 @@
   // Keep raw pages/seen IDs/cursors intact; project only the public display tree.
   function projectRoots(roots) {
     return roots.flatMap(root => {
-      // Root pagination returns the complete flat reply list for each tree.
+      // A paged thread can have visible replies beyond its initial window.
+      if (community) return root.status === 'published' || root.publishedReplies > 0 ? [root] : [];
+      // Legacy root pagination returns the complete flat reply list.
       // Keep anonymous context only when this tree still has published content.
       if (root.status !== 'published' && !(root.replies ?? []).some(reply => reply.status === 'published')) return [];
       const referenced = new Set((root.replies ?? []).filter(reply => reply.status === 'published').map(reply => reply.replyToCommentId).filter(Boolean));
@@ -478,14 +487,19 @@
     return !!found && !state.threadLocked && found.root.status === 'published' &&
       found.root.canReply === true && found.comment.status === 'published' && found.comment.canReply === true;
   }
+  function author(comment) {
+    return community ? community.author(comment, words.guest) : comment.displayName || words.guest;
+  }
   function replyLabel(comment) {
-    if (comment?.status === 'published') return words.replyTo(comment.displayName || words.guest);
+    if (community && comment?.status === 'withdrawn') return community.t('回复已撤回的留言','Reply to a withdrawn comment');
+    if (comment?.status === 'published') return words.replyTo(author(comment));
     if (comment?.status === 'hidden') return words.replyHidden;
     if (comment?.status === 'deleted') return words.replyDeleted;
     return words.replyUnavailable;
   }
   function replyUrl(id) {
     const url = new URL(location.href);
+    if (community) url.search = '';
     url.searchParams.delete('discussionVersion'); url.searchParams.delete('discussionScope');
     url.hash = `etheria-comment-${id}`;
     return url.href;
@@ -560,7 +574,9 @@
   }
   // END SHARED COMMENT BODY DISCLOSURE
   const bodyDisclosure = createCommentBodyDisclosure({ make, prefix: 'kt', locale: context.locale });
-  function renderComment(comment, isRoot, root = comment) {
+  const pendingReplies = new WeakSet();
+  function renderComment(comment, isRoot, root = comment, byId = null) {
+    if (community && isRoot) byId = community.protect(root);
     const article = make('article', isRoot ? 'kt-discussion-comment' : 'kt-discussion-reply');
     article.dataset.commentId = comment.id;
     article.id = `etheria-comment-${comment.id}`;
@@ -568,19 +584,28 @@
     const published = comment.status === 'published';
     if (published) {
       const meta = make('div', 'kt-discussion-meta');
-      meta.append(make('strong', 'kt-discussion-author', comment.displayName || words.guest));
+      if (community && isRoot) {
+        for (const label of community.labels(comment)) meta.append(make('span','et-topic',label));
+      }
+      meta.append(make('strong', 'kt-discussion-author', author(comment)));
+      if (community && (isRoot || (root.status === 'published' && comment.isStarter)))
+        meta.append(make('span','kt-discussion-tag et-starter',community.t('楼主','OP')));
       if (comment.authorKind === 'maintainer') meta.append(make('span', 'kt-discussion-tag', words.maintainer));
       if (isRoot && comment.authorKind === 'maintainer' && comment.pinnedAt)
         meta.append(make('span', 'kt-discussion-tag', words.pinned));
       meta.append(dateTime(comment.createdAt));
       article.append(meta);
       if (!isRoot && comment.replyToCommentId) {
-        const target = comment.replyTo;
-        const knownTarget = ['published', 'hidden', 'deleted'].includes(target?.status);
-        const reference = make(knownTarget ? 'a' : 'span', 'kt-discussion-reply-reference', replyLabel(target));
+        const target = community && (!community.uuid(comment.replyToCommentId) || comment.replyTo?.id !== comment.replyToCommentId)
+          ? null : comment.replyTo;
+        const original = target && byId?.get(target.id);
+        const knownTarget = ['published', 'hidden', 'deleted', 'withdrawn'].includes(target?.status);
+        const label = replyLabel(target?.status === 'published' && original ? original : target);
+        const reference = make(knownTarget ? 'a' : 'span', 'kt-discussion-reply-reference', label);
+        community?.quote(reference, original, target, make);
         reference.dataset.replyToCommentId = comment.replyToCommentId;
         if (knownTarget) {
-          reference.href = replyUrl(comment.replyToCommentId, root);
+          reference.href = replyUrl(comment.replyToCommentId);
           reference.addEventListener('click', event => {
             if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             event.preventDefault(); history.pushState(null, '', reference.href); followLocation();
@@ -588,7 +613,8 @@
         }
         article.append(reference);
       }
-      bodyDisclosure.render(article, comment);
+      if (community) community.body(article, comment, make, bodyDisclosure);
+      else bodyDisclosure.render(article, comment);
       const actions = make('div', 'kt-discussion-actions');
       if (reactionEnabled && root.status === 'published') actions.append(makeReactionPanel(comment.id));
       if (isRoot && typeof comment.pageHash === 'string' && /^#[^?#]{1,255}$/.test(comment.pageHash)) {
@@ -604,6 +630,7 @@
         replyAction.addEventListener('click', () => openComposer(`reply:${comment.id}`, replyAction));
         actions.append(replyAction);
       }
+      if (community) ownerActions(actions, comment, isRoot);
       if (reportEnabled) {
         const reportAction = make('button', 'kt-discussion-action kt-discussion-report-action', words.report);
         reportAction.type = 'button';
@@ -613,20 +640,157 @@
       if (actions.childElementCount) article.append(actions);
     } else {
       article.append(make('p', 'kt-discussion-tombstone',
-        comment.status === 'hidden' ? words.hidden : words.deleted));
+        community && comment.status === 'withdrawn' ? community.t('这条留言已由作者撤回。','Withdrawn by the author.')
+          : comment.status === 'hidden' ? words.hidden : words.deleted));
       article.append(dateTime(comment.createdAt));
     }
     if (isRoot && Array.isArray(comment.replies) && comment.replies.length) {
       const replies = make('div', 'kt-discussion-replies');
       replies.setAttribute('aria-label', words.replies);
-      comment.replies.forEach(reply => replies.append(renderComment(reply, false, root)));
+      for (const reply of comment.replies) {
+        if (root.extras?.has(reply.id)) replies.append(make('p','et-reply-gap',community.t('链接指向的回复','Linked reply')));
+        replies.append(renderComment(reply, false, root, byId));
+      }
       article.append(replies);
+    }
+    if (community && isRoot && root.nextReply) {
+      const next = make('button', 'kt-discussion-action et-reply-more',
+        community.t('加载更多回复', 'Load more replies') + ' · ' + root.replies.length + '/' + root.replyCount);
+      next.type = 'button';
+      if (pendingReplies.has(root)) {
+        next.disabled = true;
+        next.textContent = words.loading;
+      }
+      next.onclick = () => moreReplies(root, next);
+      article.append(next);
     }
     return article;
   }
+  async function addTarget(page, id) {
+    if (page.comments.some(root => root.id === id || root.replies.some(row => row.id === id))) return true;
+    const response = await read(context.guideVersion, null, id);
+    const [slice] = response.currentVersion.comments;
+    if (!slice || (slice.id !== id && !slice.replies.some(row => row.id === id))) return false;
+    const root = page.comments.find(row => row.id === slice.id);
+    if (root) community.merge(root, slice, id);
+    else {
+      if (slice.replies.findIndex(row => row.id === id) >= 2) slice.extras = new Set([id]);
+      slice.linked = true;
+      page.comments.unshift(slice);
+      page.seen.add(slice.id);
+    }
+    page.status = response.thread.status;
+    return true;
+  }
+  async function appendWindow(root, current = () => true) {
+    const cursor = root.nextReply;
+    const response = await read(context.guideVersion, null, root.id, cursor);
+    const [slice] = response.currentVersion.comments;
+    if (!slice || slice.id !== root.id || !slice.replies.length || slice.nextReply === cursor ||
+        (slice.nextReply && root.replies.some(r => r.id === slice.nextReply && !root.extras?.has(r.id))))
+      throw Error('INVALID_REPLY_WINDOW');
+    if (root.nextReply !== cursor || !current()) return;
+    community.merge(root, slice);
+    return response.thread.status;
+  }
+  async function moreReplies(root, button) {
+    if (state.pending || state.posting || pendingReplies.has(root) || !root.nextReply) return;
+    const page = state.pages.get(state.activeVersion);
+    const start = root.replies.length - (root.extras?.size || 0);
+    pendingReplies.add(root);
+    button.disabled = true;
+    button.textContent = words.loading;
+    // Other roots can load independently. A full refresh replaces their objects.
+    const current = () => page === state.pages.get(state.activeVersion) && page.comments.includes(root);
+    const mounted = () => document.getElementById('etheria-comment-' + root.id)?.querySelector('.et-reply-more');
+    let retry = true;
+    try {
+      const status = await appendWindow(root, () => current() && !state.pending && !state.posting);
+      if (!status) return;
+      page.status = status;
+      const top = mounted()?.getBoundingClientRect().top;
+      const focused = document.activeElement === button;
+      pendingReplies.delete(root);
+      retry = false;
+      renderPage();
+      const first = document.getElementById('etheria-comment-' + root.replies[start]?.id);
+      if (first && top >= 0 && top < innerHeight) {
+        if (focused) first.focus({preventScroll:true});
+        scrollBy({top:first.getBoundingClientRect().top - top, behavior:'instant'});
+      }
+    } catch {
+      retry = true;
+    } finally {
+      pendingReplies.delete(root);
+      const next = retry && current() && mounted();
+      if (next) {
+        next.disabled = false;
+        next.textContent = community.t('回复加载失败，重试','Could not load replies. Retry');
+      }
+    }
+  }
+
+  const expiryTimers = new Set();
+  function ownerActions(actions, comment, isRoot) {
+    const own = runtime.transport.control(comment.id);
+    if (!own || comment.authorKind !== 'guest') return;
+    const {t} = community;
+    function action(kind, label) {
+      const button = make('button','kt-discussion-action et-owner',label);
+      button.type = 'button';
+      button.dataset.action = kind;
+      button.onclick = async () => {
+        if (state.pending || state.posting) return;
+        const withdraw = kind === 'withdraw';
+        if (withdraw && !confirm(t('撤回这条留言？撤回后无法恢复，其他人的回复会保留。',
+            'Withdraw this comment? This cannot be undone. Replies will remain.'))) return;
+        const found = findReply(comment.id);
+        if (!found) return;
+        busy(true); button.disabled = true;
+        try {
+          await runtime.transport.change(comment.id, kind, !comment.resolved);
+          if (withdraw) {
+            Object.assign(found.comment, {status:'withdrawn', body:null, displayName:null, canReply:false, pageHash:null});
+            if (!isRoot) found.root.publishedReplies = Math.max(0, found.root.publishedReplies - 1);
+            for (const row of found.root.replies) {
+              if (row.replyToCommentId === comment.id) row.replyTo = {id:comment.id, status:'withdrawn'};
+            }
+          } else found.root.resolved = !comment.resolved;
+          renderPage();
+          postNotice.textContent = withdraw ? t('留言已撤回。','Comment withdrawn.') :
+            found.root.resolved ? t('已标记为已解决。','Marked as solved.') : t('已恢复为待解答。','Marked as unresolved.');
+          const target = document.getElementById('etheria-comment-' + comment.id) || postNotice;
+          target.focus({preventScroll:true});
+          target.scrollIntoView({block:'nearest'});
+        } catch {
+          button.disabled = false;
+          let note = actions.querySelector('.et-control-error');
+          if (!note) {
+            note = make('span','et-control-error');
+            note.setAttribute('role','alert');
+            actions.append(note);
+          }
+          note.textContent = t('无法确认操作结果，请先刷新核对。','Could not confirm this change. Refresh to check.');
+        } finally { busy(false); }
+      };
+      actions.append(button);
+      return button;
+    }
+    if (isRoot && comment.category === 'help')
+      action('resolve', comment.resolved ? t('取消已解决','Reopen') : t('标记已解决','Mark as solved'));
+    const left = own.until - Date.now();
+    if (left > 0) {
+      const button = action('withdraw', t('撤回','Withdraw'));
+      button.title = t('发表后 15 分钟内可撤回','Available for 15 minutes after posting');
+      expiryTimers.add(setTimeout(() => button.remove(), left));
+    }
+  }
+
   function renderPage() {
     const page = state.pages.get(state.activeVersion);
     if (!page) return;
+    for (const timer of expiryTimers) clearTimeout(timer);
+    expiryTimers.clear();
     reactionViewGeneration++;
     state.threadLocked = page.status === 'locked';
     lockedNotice.hidden = page.status !== 'locked';
@@ -695,6 +859,7 @@
   form.append(composerTarget, identity, nameLabel, nameInput, nameError, bodyLabel, bodyInput, bodyError,
     subscriptionOptions, honeypot, verifySlot, formStatus, verifyRetry, actions);
   if (writeEnabled) composerHost.append(form);
+  const fields = community?.editor(make, bodyLabel, saveDraft);
   const writing = writeEnabled ? window.createEtheriaComposer?.({
     context, edition: runtime.getFeedbackContext()?.guideVersion, state, words, make, bodyInput, bodyError, fieldError
   }) : null;
@@ -781,7 +946,7 @@
   const points = value => Array.from(value).length;
   function saveDraft() {
     if (state.activeTarget) state.drafts.set(state.activeTarget,
-      { name: nameInput.value, body: bodyInput.value, optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
+      { name: nameInput.value, body: bodyInput.value, ...fields?.values(), optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
   }
   function fieldError(input, messageNode, messageText) {
     messageNode.textContent = messageText || '';
@@ -793,6 +958,7 @@
     fieldError(bodyInput, bodyError, '');
   }
   function updateSubmit() {
+    fields?.lock(state.posting);
     const uncertain = state.uncertainTargets.has(state.activeTarget);
     submit.disabled = state.posting || state.pending || uncertain || !token || !state.activeTarget ||
       (state.activeTarget.startsWith('reply:') && !replyAllowed(findReply(state.activeTarget.slice(6))));
@@ -875,6 +1041,7 @@
       composerTarget.hidden = false;
       composerTarget.dataset.replyToCommentId = targetId;
       const allowed = replyAllowed(found);
+      fields?.inherit(found?.comment.spoiler);
       composerTarget.textContent = found?.comment.status === 'published' && !allowed ? words.replyUnavailable : replyLabel(found?.comment);
       if (!found && state.activeReply?.section === 'current' && state.activeReply.guideVersion !== state.activeVersion) { closeComposer(false); return; }
       if (action && allowed) {
@@ -900,6 +1067,7 @@
     state.activeTarget = target; state.activeReply = found ? { rootId: found.root.id, guideVersion: found.root.guideVersion, section: found.section } : null; state.opener = opener;
     const draft = writing?.restore(target) ?? state.drafts.get(target);
     nameInput.value = draft?.name ?? ''; bodyInput.value = draft?.body ?? '';
+    fields?.open(found, draft);
     optIn.checked = draft?.optIn === true; draftEmail.value = draft?.email ?? ''; draftEmailWrap.hidden = !optIn.checked;
     honeypot.value = '';
     clearFieldErrors(); postNotice.textContent = '';
@@ -925,22 +1093,34 @@
     if (!valid) (nameInput.hasAttribute('aria-invalid') ? nameInput : bodyInput).focus();
     return valid;
   }
-  async function refreshDiscussion() {
+  async function refreshDiscussion(postedId = null) {
     saveDraft();
     const selectedVersion = state.activeVersion;
     const activeReplyId = state.activeTarget?.startsWith('reply:') ? state.activeTarget.slice(6) : null;
     const activeRootId = activeReplyId ? state.activeReply?.rootId : null;
-    const expected = state.pages.get(selectedVersion)?.comments.length ?? 0;
+    const previous = state.pages.get(selectedVersion)?.comments ?? [];
+    const expected = previous.filter(row => !row.linked).length;
     const response = await read(selectedVersion, null);
     const {comments: roots, nextCursor} = response.currentVersion;
     const page = {status: response.thread.status, comments: [...roots], seen: new Set(roots.map(root => root.id)), nextCursor};
     const cursors = new Set();
-    while (page.nextCursor && (page.comments.length < expected || (activeRootId && !page.seen.has(activeRootId)))) {
+    while (page.nextCursor && (page.comments.length < expected || (!community && activeRootId && !page.seen.has(activeRootId)))) {
       if (cursors.has(page.nextCursor)) throw Error('REPEATED_DISCUSSION_CURSOR');
       cursors.add(page.nextCursor);
       const {currentVersion: data} = await read(selectedVersion, page.nextCursor);
       for (const root of data.comments) if (!page.seen.has(root.id)) { page.comments.push(root); page.seen.add(root.id); }
       page.nextCursor = data.nextCursor;
+    }
+    if (community) {
+      // Rebuild already opened windows from fresh data so moderated text and
+      // quotes are never copied from the previous snapshot.
+      for (const root of page.comments) {
+        const old = previous.find(row => row.id === root.id);
+        const length = old ? old.replies.length - (old.extras?.size || 0) : 0;
+        while (root.nextReply && root.replies.length < length) await appendWindow(root);
+      }
+      const linked = commentLink.test(location.hash) ? location.hash.slice('#etheria-comment-'.length) : null;
+      for (const id of new Set([activeReplyId, postedId, linked])) if (id) await addTarget(page, id);
     }
     state.pages.set(selectedVersion, page);
     renderPage();
@@ -1001,6 +1181,7 @@
     formStatus.textContent = words.posting;
     const payload = {
       pageKey: context.pageKey, locale: context.locale, guideVersion: context.guideVersion,
+      ...fields?.values(),
       displayName: nameInput.value, body: bodyInput.value,
       pageHash: target === 'root' ? runtime.getContentHash() : '',
       parentCommentId: target === 'root' ? null : found.root.id,
@@ -1021,9 +1202,10 @@
       postNotice.dataset.state = 'success';
       queueMicrotask(() => beginSubscription(subscriptionSnapshot, posted.commentId));
       try {
-        await refreshDiscussion();
+        await refreshDiscussion(posted.commentId);
         const rendered = posted.commentId && document.getElementById(`etheria-comment-${posted.commentId}`);
         (rendered || postNotice).focus({ preventScroll: true });
+        if (community) (rendered || postNotice).scrollIntoView({block:'center'});
       } catch {
         postNotice.textContent = words.refreshFailed;
         postNotice.focus({ preventScroll: true });
@@ -1133,6 +1315,7 @@
       const response = await read(guideVersion, cursor);
       for (const root of response.currentVersion.comments) {
         if (!page.seen.has(root.id)) { page.comments.push(root); page.seen.add(root.id); }
+        else if (community) page.comments.find(row => row.id === root.id).linked = false;
       }
       page.nextCursor = response.currentVersion.nextCursor;
       message();
@@ -1147,6 +1330,7 @@
   let locationGeneration = 0;
   let pendingLocation = false;
   let followingLocation = false;
+  let followingHash = '';
   let locationReplayScheduled = false;
   function replayLocation() {
     if (!pendingLocation || state.pending || state.posting || followingLocation || locationReplayScheduled) return;
@@ -1170,6 +1354,21 @@
         target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'center', behavior: 'instant' }); return;
       }
       const page = state.pages.get(state.activeVersion);
+      if (community) {
+        if (visited.has(id)) break;
+        visited.add(id);
+        busy(true); message('loading');
+        try {
+          const found = await addTarget(page, id.slice('etheria-comment-'.length));
+          message();
+          if (!found) break;
+          renderPage();
+        } catch {
+          showReadError(followLocation);
+          return;
+        } finally { busy(false); }
+        continue;
+      }
       if (!page?.nextCursor || visited.has(page.nextCursor)) break;
       visited.add(page.nextCursor);
       if (await loadMore() === false) return;
@@ -1187,10 +1386,12 @@
     }
     // Browser history can move while controls are disabled. Keep the latest URL
     // pending and replay it after the active read/post finishes, without overlap.
+    if (followingLocation && !pendingLocation && followingHash === location.hash) return;
     pendingLocation = true;
     locationGeneration++;
     if (state.pending || state.posting || followingLocation || !state.pages.has(state.activeVersion)) return;
     followingLocation = true;
+    followingHash = location.hash;
     pendingLocation = false;
     try {
       if (!pendingLocation && !state.pending && !state.posting) await locateComment();

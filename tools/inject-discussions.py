@@ -28,6 +28,12 @@ if not re.fullmatch(r"0x[A-Za-z0-9]{18,60}", sitekey) or sitekey.startswith(("0x
     raise SystemExit("Etheria discussions require the approved Etheria Turnstile public sitekey.")
 config = f'<meta name="etheria-discussion-sitekey" content="{sitekey}">\n'
 
+# Opt in per build, independently of the other sites. No URL or storage override.
+community = os.environ.get('ETHERIA_DISCUSSION_COMMUNITY_ENABLED') == '1'
+if community:
+    for name in ('community.js', 'community.css'):
+        copyfile(Path('public/assets/discussion') / name, Path('public/en/assets/discussion') / name)
+
 # Serve identical bilingual controls under each locale's own assets directory.
 for filename in ('ui.js', 'style.css', 'transport.js'):
     assert (Path('public/assets/discussion') / filename).read_bytes() == (Path('public/en/assets/discussion') / filename).read_bytes(), filename
@@ -49,8 +55,12 @@ def install(html, root, scripts):
         head += f'<link rel="stylesheet" href="{versioned("style.css")}">\n'
         head += f'<link rel="stylesheet" href="{versioned("composer.css")}">\n'
         scripts = ['composer', *scripts]
+    extras = ()
+    if community and ('ui' in scripts or 'hub' in scripts):
+        head += f'<link rel="stylesheet" href="{versioned("community.css")}">\n'
+        extras = ('community',)
     boot = ''.join(f'<script src="{versioned(name + ".js")}"></script>\n'
-                   for name in ('transport', 'runtime', *scripts, 'feedback'))
+                   for name in (*extras, 'transport', 'runtime', *scripts, 'feedback'))
     return html.replace('</head>', head + '</head>').replace('</body>', boot + '</body>')
 
 
@@ -113,6 +123,8 @@ for root, count in [(Path('public'), 9), (Path('public/en'), 8)]:
         assert text.count('./assets/share.js?v=') == text.count('./assets/share.css?v=') == 1
         for asset in ('transport.js', 'runtime.js', 'feedback.js', 'feedback.css'):
             assert text.count(f'./assets/discussion/{asset}?v=') == 1
+        for asset in ('community.js', 'community.css'):
+            assert text.count(f'./assets/discussion/{asset}?v=') == int(community and page.stem != 'updates')
         thread = page.stem not in ('index', 'updates', 'discussions')
         assert text.count('./assets/discussion/composer.js?v=') == int(thread)
         assert text.count('./assets/discussion/composer.css?v=') == int(thread)

@@ -4,6 +4,8 @@
   const turnstileSitekey = document.querySelector('meta[name="etheria-discussion-sitekey"]')?.content ?? '';
   if (!/^0x[A-Za-z0-9]{18,60}$/.test(turnstileSitekey)) return;
   const endpoint = 'https://discussion.carambi.com/v1/discussion';
+  const community = window.etheriaCommunity;
+  const owner = community?.credentials(endpoint);
   async function read(path, input, keys) {
     const url = new URL(endpoint + path);
     for (const key of keys) if (input[key] != null && input[key] !== '') url.searchParams.set(key, input[key]);
@@ -20,6 +22,7 @@
   }
   const legacyReactionTypes = ['like', 'heart', 'smile', 'celebrate', 'thinking'];
   function reactionTypesFor(input) {
+    if (community && input.reactionVersion === 3) return [...legacyReactionTypes, 'sad', 'surprised', 'thanks'];
     if (input.reactionVersion !== undefined && input.reactionVersion !== 1 && input.reactionVersion !== 2) throw Error('INVALID_REACTION_VERSION');
     return input.reactionVersion === 2 ? [...legacyReactionTypes, 'sad'] : legacyReactionTypes;
   }
@@ -56,10 +59,20 @@
     } finally { clearTimeout(timer); }
   }
   window.__etheriaDiscussionTransport = Object.freeze({
-    reactionVersion: 2,
+    reactionVersion: community ? 3 : 2,
+    ...(owner ? { control: owner.control, change: owner.change } : {}),
     turnstileSitekey,
-    readDiscussion(input) { return read('', input, ['pageKey', 'locale', 'cursor', 'limit']); },
-    readSummary(input) { return read('/summary', input, ['locale', 'cursor', 'limit']); },
+    readDiscussion(input) {
+      const keys = ['pageKey', 'locale', 'cursor', 'limit'];
+      if (!community) return read('', input, keys);
+      if ((input.target && (input.cursor || !uuid(input.target))) ||
+          (input.afterReply && (!input.target || !uuid(input.afterReply)))) throw Error('INVALID_TARGET');
+      return read('', {...input, paged:1, spoilerAware:1, section:'current'},
+        [...keys, 'paged', 'spoilerAware', 'section', 'target', 'afterReply']);
+    },
+    readSummary(input) {
+      return read('/summary', input, ['locale', 'cursor', 'limit', ...(community ? ['category','unresolved'] : [])]);
+    },
     async readReactions(input) {
       if (!Array.isArray(input.commentIds) || input.commentIds.length < 1 || input.commentIds.length > 50 ||
           !input.commentIds.every(uuid) || new Set(input.commentIds).size !== input.commentIds.length ||
@@ -114,6 +127,7 @@
         replyToCommentId: input.replyToCommentId,
         turnstileToken: input.turnstileToken, honeypot: input.honeypot,
       };
+      if (owner) payload.community = owner.fields(input);
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 15_000);
       try {
@@ -126,9 +140,12 @@
       }
       let data = null;
       try { data = await response.json(); } catch { /* HTTP status remains authoritative. */ }
-      if (response.status === 201) return {
-        ok: true, httpStatus: 201, commentId: typeof data?.commentId === 'string' ? data.commentId : null,
-      };
+      if (response.status === 201) {
+        owner?.remember(data, payload);
+        return {
+          ok: true, httpStatus: 201, commentId: uuid(data?.commentId) ? data.commentId : null,
+        };
+      }
       const error = Error('DISCUSSION_POST_FAILED');
       error.outcomeUnknown = ![400, 401, 403, 404, 405, 409, 413, 415, 422, 423, 429].includes(response.status);
       error.code = typeof data?.code === 'string' ? data.code : null;

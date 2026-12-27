@@ -1,0 +1,64 @@
+#kt-public-discussion .et-topic, #kt-public-discussion .et-starter {
+  color:var(--kt-link);
+  background:var(--kt-accent-soft);
+  border-radius:var(--kt-radius-sm);
+  font-size:.79rem;
+  padding:.12rem .42rem;
+  font-weight:600;
+}
+#kt-public-discussion .et-quote, #kt-public-discussion .et-reply-gap {
+  display:block;
+  margin-block:.28rem .65rem;
+  padding:.36rem .65rem;
+  border-inline-start:2px solid var(--kt-border-strong);
+  color:var(--kt-text-muted);
+  background:var(--kt-surface-muted);
+  font-size:.84rem;
+  overflow-wrap:anywhere;
+}
+#kt-public-discussion .et-spoiler-toggle {
+  display:block;
+  color:var(--kt-link);
+  background:var(--kt-surface-muted);
+  padding:.45rem .8rem;
+  border:1px dashed var(--kt-border-strong);
+  border-radius:var(--kt-radius-sm);
+  font:inherit;
+  font-size:.9rem;
+  cursor:pointer;
+  min-height:44px;
+  margin:.35rem 0;
+}
+#kt-public-discussion .et-spoiler-toggle:is(:focus-visible,:hover) { border-color:currentColor; }
+#kt-public-discussion .et-spoiler-content[hidden],
+#kt-public-discussion .et-community-fields [hidden] { display:none !important; }
+#kt-public-discussion .et-reply-more { margin-block:.55rem; font-size:.86rem; }
+#kt-public-discussion .et-control-error { flex-basis:100%; font-size:.86rem; color:var(--kt-link); }
+.et-community-fields, .et-hub-filters {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.6rem 1rem;
+  margin-block:.25rem .85rem;
+}
+.et-community-fields label { flex:1 1 10rem; min-width:0; }
+.et-hub-filters label { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; cursor:pointer; }
+.et-hub-filters input { width:1rem; height:1rem; accent-color:var(--et-read-link); }
+.et-community-fields select, .et-hub-filters select {
+  display:block;
+  min-height:44px;
+  min-width:0;
+  max-width:100%;
+  font-weight:400; line-height:1.4;
+  font-family:inherit;
+  font-size:1rem;
+  padding:.4rem .55rem;
+  color:var(--kt-text);
+  background:var(--kt-surface);
+  border:1px solid var(--kt-border-strong);
+  border-radius:var(--kt-radius-sm);
+}
+.et-community-fields select { width:100%; margin-top:.35rem; }
+#kt-public-discussion .et-spoiler-note {
+  margin:0; flex-basis:100%; font-size:.84rem; color:var(--kt-text-muted);
+}

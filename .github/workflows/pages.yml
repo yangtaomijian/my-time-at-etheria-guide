@@ -27,6 +27,7 @@ jobs:
       - name: Render and verify public pages
         env:
           ETHERIA_SITE_URL: ${{ vars.ETHERIA_SITE_URL }}
+          ETHERIA_DISCUSSION_COMMUNITY_ENABLED: '1'
           ETHERIA_DISCUSSION_ENABLED: ${{ vars.ETHERIA_DISCUSSION_ENABLED }}
           ETHERIA_DISCUSSION_TURNSTILE_SITEKEY: ${{ vars.ETHERIA_DISCUSSION_TURNSTILE_SITEKEY }}
         run: |
