@@ -11,7 +11,7 @@
   const known = new Set(['journey','quests','exploration','equipment','memories',...(chinese ? ['gm-differences'] : [])]);
   const status = root.querySelector('[role=status]');
   const list = root.querySelector('ol');
-  const more = root.querySelector('button');
+  const more = root.querySelector(':scope > button');
   let cursor = '', rendered = 0;
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   function element(tag, value) {

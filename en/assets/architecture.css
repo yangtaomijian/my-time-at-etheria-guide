@@ -208,3 +208,10 @@
   #quarto-document-content #sp .etheria-table-compact > table.table > thead > tr > th:nth-child(2){width:2.8rem}
   #quarto-document-content #sp .etheria-table-compact > table.table :is(th,td):nth-child(2){text-align:center!important;font-variant-numeric:tabular-nums}
 }
+
+/* Q12 maps use fixed intrinsic dimensions, including the mobile picture source. */
+#femura .guide-figure, #femura .guide-figure picture, #femura .guide-figure img {
+  max-width: 100%;
+  height: auto;
+}
+#femura .guide-figure picture { display: block; }

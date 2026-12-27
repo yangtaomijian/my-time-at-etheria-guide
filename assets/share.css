@@ -1,0 +1,54 @@
+.et-share, .et-share-result button {
+  background: transparent;
+  color: var(--kt-link);
+  border: 0;
+  font: inherit;
+  font-size: .85rem;
+  line-height: 1.35;
+  padding: .3rem .4rem;
+  border-radius: .35rem;
+  cursor: pointer;
+}
+.et-share:is(:hover,:focus-visible), .et-share-result button:is(:hover,:focus-visible) {
+  background: var(--kt-accent-soft);
+  outline: 1px solid currentColor;
+}
+#quarto-document-content .et-share { color: var(--et-read-link); }
+#quarto-document-content :is(.kt-page-breadcrumb,.etheria-hub-breadcrumb) {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap: .2rem .6rem;
+}
+.et-share-page { display:inline-flex; align-items:center; gap:.36rem; white-space:nowrap; }
+.et-share-section, .et-share-paragraph { font-size:1.02rem; padding:0; width:24px; min-height:28px; vertical-align:middle; }
+.et-share-section { margin-inline-start:.24rem; }
+.et-shareable { position:relative; scroll-margin-top:8rem; }
+.et-shareable:target { box-shadow: -3px 0 var(--et-read-pencil); }
+.et-share-paragraph { position:absolute; inset-inline-start:-24px; top:0; opacity:.7; }
+@media (hover:hover) {
+  .et-shareable:not(:hover,:focus-within,:target) .et-share-paragraph { opacity:0; }
+}
+.et-share-result {
+  position:fixed;
+  z-index:1100;
+  inset: auto 0 max(1rem,env(safe-area-inset-bottom));
+  margin:auto;
+  width:fit-content;
+  max-width:min(32rem,calc(100% - 1.5rem));
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.2rem .6rem;
+  padding:.55rem .8rem;
+  background:var(--kt-surface);
+  color:var(--kt-text);
+  font-size:.87rem;
+  border:1px solid var(--kt-border-strong);
+  border-radius:var(--kt-radius-md);
+  box-shadow:0 .3rem 1rem #0002;
+}
+.et-share-result[hidden], .et-share-result [hidden] { display:none !important; }
+.et-share-result .et-share-close { margin-inline-start:auto; font-size:1.3rem; }
+.et-share-result textarea { width:100%; min-width:0; font-size:1rem; background:var(--kt-surface-muted); color:inherit; border:1px solid var(--kt-border); }

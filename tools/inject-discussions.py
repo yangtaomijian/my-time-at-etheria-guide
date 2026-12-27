@@ -5,6 +5,21 @@ from shutil import copyfile
 import re
 import os
 
+# Install paragraph IDs before the reading shell resolves folded destinations.
+# The hub inherits these assets from its home page. Sharing also works offline
+# on a local HTTP server with the discussion service disabled.
+for name in ('share.css', 'share.js'):
+    copyfile(Path('public/assets') / name, Path('public/en/assets') / name)
+for root in (Path('public'), Path('public/en')):
+    css, js = (sha256((root / 'assets' / name).read_bytes()).hexdigest()[:12]
+               for name in ('share.css', 'share.js'))
+    for page in root.glob('*.html'):
+        html = page.read_text()
+        assert html.count('</main>') == html.count('</head>') == 1
+        assert 'assets/share.js' not in html
+        html = html.replace('</head>', f'<link rel="stylesheet" href="./assets/share.css?v={css}">\n</head>')
+        page.write_text(html.replace('</main>', f'</main>\n<script src="./assets/share.js?v={js}"></script>'))
+
 if os.environ.get("ETHERIA_DISCUSSION_ENABLED") != "1":
     print("Etheria discussions disabled; no comment markup injected.")
     raise SystemExit(0)
@@ -14,9 +29,9 @@ if not re.fullmatch(r"0x[A-Za-z0-9]{18,60}", sitekey) or sitekey.startswith(("0x
 config = f'<meta name="etheria-discussion-sitekey" content="{sitekey}">\n'
 
 # Serve identical bilingual controls under each locale's own assets directory.
-for filename in ('ui.js', 'style.css'):
+for filename in ('ui.js', 'style.css', 'transport.js'):
     assert (Path('public/assets/discussion') / filename).read_bytes() == (Path('public/en/assets/discussion') / filename).read_bytes(), filename
-for filename in ('feedback.js', 'feedback.css'):
+for filename in ('feedback.js', 'feedback.css', 'composer.js', 'composer.css'):
     copyfile(Path('public/assets/discussion') / filename, Path('public/en/assets/discussion') / filename)
 
 
@@ -32,6 +47,8 @@ def install(html, root, scripts):
     head = config + f'<link rel="stylesheet" href="{versioned("feedback.css")}">\n'
     if 'ui' in scripts:
         head += f'<link rel="stylesheet" href="{versioned("style.css")}">\n'
+        head += f'<link rel="stylesheet" href="{versioned("composer.css")}">\n'
+        scripts = ['composer', *scripts]
     boot = ''.join(f'<script src="{versioned(name + ".js")}"></script>\n'
                    for name in ('transport', 'runtime', *scripts, 'feedback'))
     return html.replace('</head>', head + '</head>').replace('</body>', boot + '</body>')
@@ -93,9 +110,12 @@ for root, count in [(Path('public'), 9), (Path('public/en'), 8)]:
     for page in pages:
         text = page.read_text()
         assert text.count('etheria-discussion-sitekey') == 1
+        assert text.count('./assets/share.js?v=') == text.count('./assets/share.css?v=') == 1
         for asset in ('transport.js', 'runtime.js', 'feedback.js', 'feedback.css'):
             assert text.count(f'./assets/discussion/{asset}?v=') == 1
         thread = page.stem not in ('index', 'updates', 'discussions')
+        assert text.count('./assets/discussion/composer.js?v=') == int(thread)
+        assert text.count('./assets/discussion/composer.css?v=') == int(thread)
         assert text.count('./assets/discussion/ui.js?v=') == int(thread)
         assert text.count('./assets/discussion/style.css?v=') == int(thread)
 print('Private feedback installed on 9 Chinese and 8 English pages.')

@@ -11,6 +11,10 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 
 ## Layout and navigation {#layout-updates .update-group}
 
+### <time datetime="2026-12-27">27 December 2026</time> {#q12-map-fit}
+
+- The [Q12 mine maps](journey.qmd#femura) now fit narrow screens without sideways scrolling.
+
 ### <time datetime="2026-12-15">15 December 2026</time> {#equipment-and-links}
 
 - When you search [Equipment & Crafting](equipment.qmd#weapon-index) by name or ingredient, the number of matches appears just below the filters. Choose a category underneath to jump to its recipes.
@@ -34,5 +38,6 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 
 ## Discussions and spoiler warnings {#discussions .update-group}
 
+- **27 December 2026**. Comments load as you scroll near the discussion. Direct links take you to the post. If the list takes longer than 8 seconds, you can retry. Share a page, a section with a share button, or an individual comment or reply. Only the link is shared. Insert several emoji or emoticons in a row. This browser saves only the text of your draft for 7 days.
 - **25 November 2026**. The home page now flags late-game spoilers and unlock requirements before you open [Story & Memories](memories.qmd).
 - **24 November 2026**. Discussions opened on the English guide. You can comment below a walkthrough or browse recent discussions from the home page.

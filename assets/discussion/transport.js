@@ -8,7 +8,8 @@
     const url = new URL(endpoint + path);
     for (const key of keys) if (input[key] != null && input[key] !== '') url.searchParams.set(key, input[key]);
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15_000);
+    // One deadline covers both the headers and the streamed JSON body.
+    const timer = setTimeout(() => controller.abort(), 8_000);
     try {
       const response = await fetch(url, { mode: 'cors', credentials: 'omit', redirect: 'error',
         referrerPolicy: 'no-referrer', cache: 'no-store', signal: controller.signal });

@@ -408,17 +408,25 @@
   const requestFor = (guideVersion, cursor = null, section = 'current') => ({
     site: context.site, locale: context.locale, pageKey: context.pageKey, guideVersion, cursor, section,
   });
+  // Older records can omit edition metadata. Never render a response
+  // explicitly belonging to the other game edition.
+  const wrongEdition = row => (row.pageKey != null && row.pageKey !== context.pageKey) ||
+    (['zh-CN', 'en'].includes(row.publicationLocale) && row.publicationLocale !== context.locale);
   const read = async (guideVersion, cursor, section = 'current') => {
     const response = await runtime.transport.readDiscussion(requestFor(guideVersion, cursor, section));
     if (response?.ok !== true || !response.thread || !Array.isArray(response.currentVersion?.comments) ||
-        response.currentVersion.guideVersion !== guideVersion || !Array.isArray(response.earlierVersions)) {
+        response.currentVersion.guideVersion !== guideVersion || !Array.isArray(response.earlierVersions) ||
+        wrongEdition(response.thread) || response.currentVersion.comments.some(root =>
+          wrongEdition(root) || root.replies?.some(wrongEdition))) {
       throw Error('INVALID_DISCUSSION_RESPONSE');
     }
     return response;
   };
-  function message(kind, retry) {
+  function message(kind, retry, anchor = postNotice) {
     status.replaceChildren();
     if (!kind) return;
+    // Keep a pagination retry beside the button that initiated the read.
+    anchor.before(status);
     status.append(make('span', '', kind === 'loading' ? words.loading : words.error));
     if (kind === 'error') {
       const button = make('button', 'kt-discussion-action', words.retry);
@@ -585,15 +593,14 @@
       if (reactionEnabled && root.status === 'published') actions.append(makeReactionPanel(comment.id));
       if (isRoot && typeof comment.pageHash === 'string' && /^#[^?#]{1,255}$/.test(comment.pageHash)) {
         const anchor = make('a', 'kt-discussion-fragment', words.fragment);
-        // Content anchors belong to the original publication page; their translated IDs can differ.
-        const publicationLocale = ['en', 'zh-CN'].includes(comment.publicationLocale) ? comment.publicationLocale : context.locale;
-        const pagePath = context.pagePath.replace(/^\/en\//, '/');
-        anchor.href = (publicationLocale === 'en' ? '/en' : '') + pagePath + comment.pageHash;
+        anchor.href = context.pagePath + comment.pageHash;
         actions.append(anchor);
       }
+      if (window.etheriaShareComment) actions.append(window.etheriaShareComment(comment.id, isRoot));
       if (writeEnabled && replyAllowed({ comment, root })) {
         const replyAction = make('button', 'kt-discussion-action kt-discussion-reply-action', words.reply);
         replyAction.type = 'button'; replyAction.disabled = state.pending;
+        writing?.describe(replyAction, `reply:${comment.id}`);
         replyAction.addEventListener('click', () => openComposer(`reply:${comment.id}`, replyAction));
         actions.append(replyAction);
       }
@@ -625,6 +632,7 @@
     lockedNotice.hidden = page.status !== 'locked';
     rootAction.hidden = !writeEnabled || state.threadLocked || state.activeVersion !== context.guideVersion;
     rootAction.disabled = state.pending || state.posting;
+    writing?.describe(rootAction, 'root');
     bodyDisclosure.reset();
     comments.replaceChildren();
     const visibleRoots = projectRoots(page.comments);
@@ -687,6 +695,9 @@
   form.append(composerTarget, identity, nameLabel, nameInput, nameError, bodyLabel, bodyInput, bodyError,
     subscriptionOptions, honeypot, verifySlot, formStatus, verifyRetry, actions);
   if (writeEnabled) composerHost.append(form);
+  const writing = writeEnabled ? window.createEtheriaComposer?.({
+    context, edition: runtime.getFeedbackContext()?.guideVersion, state, words, make, bodyInput, bodyError, fieldError
+  }) : null;
 
   const privatePanel = make('section', 'kt-discussion-subscription-panel'); privatePanel.hidden = true;
   const privateStatus = make('p', 'kt-discussion-subscription-status'); privateStatus.setAttribute('role', 'status'); privateStatus.setAttribute('aria-live', 'polite');
@@ -843,6 +854,7 @@
   function closeComposer(restoreFocus = true) {
     if (!state.activeTarget) return;
     saveDraft();
+    writing?.close();
     const opener = state.opener;
     state.activeTarget = null; state.activeReply = null; state.opener = null;
     clearWidget();
@@ -886,7 +898,7 @@
     if (state.activeTarget === target) { nameInput.focus(); return; }
     if (state.activeTarget) closeComposer(false);
     state.activeTarget = target; state.activeReply = found ? { rootId: found.root.id, guideVersion: found.root.guideVersion, section: found.section } : null; state.opener = opener;
-    const draft = state.drafts.get(target);
+    const draft = writing?.restore(target) ?? state.drafts.get(target);
     nameInput.value = draft?.name ?? ''; bodyInput.value = draft?.body ?? '';
     optIn.checked = draft?.optIn === true; draftEmail.value = draft?.email ?? ''; draftEmailWrap.hidden = !optIn.checked;
     honeypot.value = '';
@@ -935,6 +947,7 @@
   }
   async function manualRefresh() {
     if (state.pending || state.posting) return;
+    if (!state.pages.has(state.activeVersion)) return startDiscussion();
     syncReactionIdentity();
     const focused = document.activeElement;
     const focusedId = focused?.id;
@@ -980,6 +993,8 @@
     subscriptionJob = null; privateEmail.value = ''; privatePanel.hidden = true;
     token = null;
     state.posting = true; refreshButton.disabled = true;
+    updateSubmit();
+    writing?.lock(true);
     rootAction.disabled = true;
     more.disabled = true;
     section.querySelectorAll('.kt-discussion-reply-action').forEach(button => { button.disabled = true; });
@@ -996,7 +1011,10 @@
     try {
       const posted = await runtime.transport.postComment(payload);
       if (posted?.httpStatus !== 201) throw Error('DISCUSSION_POST_FAILED');
-      state.drafts.delete(target); state.uncertainTargets.delete(target);
+      if (writing) writing.forget(target);
+      else state.drafts.delete(target);
+      state.uncertainTargets.delete(target);
+      bodyInput.value = '';
       state.activeTarget = null; state.activeReply = null; state.opener = null;
       clearWidget(); composerHost.hidden = true; comments.before(composerHost);
       postNotice.textContent = target === 'root' ? words.rootSuccess : words.replySuccess;
@@ -1037,6 +1055,7 @@
       }
     } finally {
       state.posting = false; cancel.disabled = false; refreshButton.disabled = state.pending;
+      writing?.lock(false);
       replayLocation();
       updateSubmit();
       rootAction.disabled = state.pending;
@@ -1054,19 +1073,37 @@
       state.uncertainTargets.delete(state.activeTarget); updateSubmit(); renderChallenge();
     });
     nameInput.addEventListener('input', saveDraft);
-    bodyInput.addEventListener('input', saveDraft);
+    bodyInput.addEventListener('input', () => { saveDraft(); writing?.save(); });
     optIn.addEventListener('change', () => { draftEmailWrap.hidden = !optIn.checked; saveDraft(); });
     draftEmail.addEventListener('input', saveDraft);
     form.addEventListener('submit', submitDraft);
   }
-  async function loadVersion(guideVersion) {
-    if (state.pending || state.posting) return;
-    const cached = state.pages.get(guideVersion);
-    if (cached) {
-      state.activeVersion = guideVersion;
-      saveDraft(); message(); renderPage();
-      return;
+  let proximityObserver;
+  let started = false;
+  const commentLink = /^#etheria-comment-[0-9a-f]{8}-[0-9a-f-]{27}$/i;
+  function discussionLink() {
+    const params = new URLSearchParams(location.search);
+    return commentLink.test(location.hash) || location.hash === '#' + mount.id ||
+      location.hash === '#' + heading.id || params.has('discussionVersion') || params.has('discussionScope');
+  }
+  function showReadError(retry, anchor) {
+    message('error', retry, anchor);
+    // A failed read cannot establish that a linked comment is missing.
+    pendingLocation = false;
+    if (commentLink.test(location.hash)) {
+      requestAnimationFrame(() => {
+        if (commentLink.test(location.hash) && status.querySelector('button'))
+          status.scrollIntoView({ block: 'center', behavior: 'instant' });
+      });
     }
+  }
+  async function startDiscussion() {
+    const guideVersion = context.guideVersion;
+    if (state.pending || state.posting || state.pages.has(guideVersion)) return;
+    started = true;
+    proximityObserver?.disconnect();
+    mount.removeEventListener('click', startDiscussion);
+    pendingLocation = commentLink.test(location.hash);
     busy(true); message('loading');
     try {
       const response = await read(guideVersion, null);
@@ -1079,7 +1116,7 @@
       state.activeVersion = guideVersion;
       message();
     } catch {
-      message('error', () => loadVersion(guideVersion));
+      showReadError(startDiscussion);
     } finally {
       busy(false); renderPage();
     }
@@ -1090,7 +1127,8 @@
     saveDraft();
     const guideVersion = state.activeVersion;
     const cursor = page.nextCursor;
-    busy(true); message('loading');
+    const anchor = followingLocation ? postNotice : more;
+    busy(true); message('loading', null, anchor);
     try {
       const response = await read(guideVersion, cursor);
       for (const root of response.currentVersion.comments) {
@@ -1099,29 +1137,31 @@
       page.nextCursor = response.currentVersion.nextCursor;
       message();
     } catch {
-      message('error', loadMore);
+      showReadError(() => commentLink.test(location.hash) && !document.getElementById(location.hash.slice(1))
+        ? followLocation() : loadMore(), anchor);
+      return false;
     } finally {
       busy(false); renderPage();
     }
   }
   let locationGeneration = 0;
   let pendingLocation = false;
-  let followingLocation = false;  let locationReplayScheduled = false;
-  let initializingLocation = true;
+  let followingLocation = false;
+  let locationReplayScheduled = false;
   function replayLocation() {
-    if (!pendingLocation || state.pending || state.posting || followingLocation ||
-        initializingLocation || locationReplayScheduled) return;
+    if (!pendingLocation || state.pending || state.posting || followingLocation || locationReplayScheduled) return;
     locationReplayScheduled = true;
     queueMicrotask(() => {
       locationReplayScheduled = false;
-      if (pendingLocation && !state.pending && !state.posting && !followingLocation && !initializingLocation)
+      if (pendingLocation && !state.pending && !state.posting && !followingLocation)
         followLocation();
     });
   }
   async function locateComment() {
     const run = ++locationGeneration;
     const id = location.hash.slice(1);
-    if (!new RegExp('^etheria-comment-[0-9a-f]{8}-[0-9a-f-]{27}$', 'i').test(id)) return;
+    if (postNotice.textContent === words.missing) postNotice.textContent = '';
+    if (!commentLink.test(location.hash)) return;
     const visited = new Set();
     while (run === locationGeneration) {
       const target = document.getElementById(id);
@@ -1132,17 +1172,24 @@
       const page = state.pages.get(state.activeVersion);
       if (!page?.nextCursor || visited.has(page.nextCursor)) break;
       visited.add(page.nextCursor);
-      await loadMore();
+      if (await loadMore() === false) return;
       if (state.pending || state.posting) return;
     }
-    if (run === locationGeneration) postNotice.textContent = words.missing;
+    if (run === locationGeneration) {
+      postNotice.textContent = words.missing;
+      postNotice.scrollIntoView({ block: 'center' });
+    }
   }
   async function followLocation() {
+    if (!started) {
+      if (discussionLink()) startDiscussion();
+      return;
+    }
     // Browser history can move while controls are disabled. Keep the latest URL
     // pending and replay it after the active read/post finishes, without overlap.
     pendingLocation = true;
     locationGeneration++;
-    if (state.pending || state.posting || followingLocation || initializingLocation) return;
+    if (state.pending || state.posting || followingLocation || !state.pages.has(state.activeVersion)) return;
     followingLocation = true;
     pendingLocation = false;
     try {
@@ -1154,7 +1201,14 @@
   }
   window.addEventListener('hashchange', followLocation); window.addEventListener('popstate', followLocation);
   more.addEventListener('click', loadMore);
-  loadVersion(context.guideVersion)
-    .then(() => pendingLocation ? undefined : locateComment())
-    .finally(() => { initializingLocation = false; replayLocation(); });
+  if (discussionLink() || typeof IntersectionObserver !== 'function') {
+    startDiscussion();
+  } else {
+    // Observe the live mount: opening a journey stage moves it without a scroll.
+    proximityObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) startDiscussion();
+    }, { rootMargin: '0px 0px 320px 0px' });
+    proximityObserver.observe(mount);
+    mount.addEventListener('click', startDiscussion);
+  }
 })();
