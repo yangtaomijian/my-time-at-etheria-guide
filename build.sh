@@ -9,3 +9,5 @@ python3 -B tools/assemble-preview.py
 python3 -B tools/publication-metadata.py
 
 python3 -B tools/inject-discussions.py
+python3 -B tools/reader/build.py
+python3 -B tools/compatible.py

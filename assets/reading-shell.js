@@ -11,12 +11,40 @@
   // Keep Quarto's result list and input intact. Observe only the open search panel.
   function watchEmptyResults(panel) {
     if (!panel) return;
+    const english = document.documentElement.lang.startsWith('en');
+    // Carry the query in a local fragment only after an explicit click.
+    const choice = document.createElement('div');
+    choice.className = 'guide-discussion-choice';
+    const ask = document.createElement('button');
+    ask.type = 'button';
+    ask.className = 'guide-discussion-search';
+    ask.textContent = english ? 'Search discussions' : '去讨论区搜索';
+    const note = english ? 'Player comments may contain spoilers.' : '玩家留言仅供参考，可能含剧透。';
+    const shorter = english ? 'Use 64 characters or fewer to search discussions.' : '想搜讨论区，请先把关键词缩短到 64 个字符以内。';
+    function showChoice(after, field) {
+      const query = field?.value.trim();
+      if (!after || !query) { choice.remove(); return; }
+      if (query.length > 64) {
+        if (choice.textContent !== shorter) choice.textContent = shorter;
+      } else if (choice.firstChild !== ask) {
+        choice.replaceChildren(ask, note);
+      }
+      ask.onclick = () => {
+        const term = field.value.trim();
+        if (!term || term.length > 64) return;
+        const url = new URL('discussions.html', location.href);
+        url.hash = 'discussion-search=' + encodeURIComponent(term);
+        document.querySelector('.aa-DetachedContainer .aa-DetachedCancelButton')?.click();
+        location.assign(url);
+      };
+      if (after.nextElementSibling !== choice) after.after(choice);
+    }
     const tip = document.createElement('p');
     tip.className = 'etheria-query-tip';
     tip.setAttribute('role', 'note');
     tip.textContent = document.documentElement.lang.startsWith('en')
-      ? 'Try the item name. Keep the number, version or “not” if it matters.'
-      : '试搜物品名。保留序号、版本和否定词。';
+      ? 'Try the item name. Include any relevant numbers, the version or the word “not”.'
+      : '试试搜物品名。如果序号、版本号或「不」会影响结果，也记得保留。';
     function syncTip() {
       const empty = panel.querySelector('.quarto-search-no-results:not(.no-query)');
       const value = panel.querySelector('.aa-Input')?.value || '';
@@ -25,6 +53,7 @@
       } else if (empty.nextElementSibling !== tip) {
         empty.after(tip);
       }
+      showChoice(tip.isConnected ? tip : empty, panel.querySelector('.aa-Input'));
     }
     const emptyObserver = new MutationObserver(syncTip);
     // Quarto reuses the empty state on first input, changing only its no-query class.
@@ -34,6 +63,7 @@
     return () => {
       emptyObserver.disconnect();
       panel.removeEventListener('input', syncTip);
+      choice.remove();
       tip.remove();
     };
   }

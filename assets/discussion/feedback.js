@@ -11,12 +11,12 @@
   const en = context.locale === 'en';
   const words = en ? {
     privateFeedback: 'Private feedback',
-    feedbackIntro: "Found something wrong, unclear, or difficult to use? Send me a private note — it won't appear in Discussion.",
+    feedbackIntro: "Spot an error or find something confusing? Send me a private message here. It won’t appear in the discussion.",
     type: 'Type', message: 'Message', contact: 'Contact (optional)',
     contactHelp: 'Only used if I need to follow up on this feedback.',
     sendFeedback: 'Send feedback',
     cancel: 'Cancel', close: 'Close', sending: 'Sending…',
-    feedbackSuccess: 'Thanks — your feedback was sent.',
+    feedbackSuccess: 'Thanks for your feedback!',
     messageShort: 'Enter at least 3 characters.',
     messageLong: 'Message must be 2,000 characters or fewer.',
     contactLong: 'Contact must be 200 characters or fewer.',
@@ -25,11 +25,11 @@
     verifyFailed: 'Verification failed. Please try again.',
     rateLimited: 'You’re sending feedback too quickly. Please wait and try again.',
     feedbackFailed: 'Couldn’t send your feedback. Your message is still here — please try again.',
-    unknown: 'Delivery could not be confirmed. Your message is still here. Sending again may create a duplicate.',
+    unknown: 'We couldn’t confirm delivery. Your message is still here. Sending it again may create a duplicate.',
     verifyRetry: 'Try verification again',
     categories: [
-      ['wrong', 'Something is wrong'], ['unclear', "I don't understand this part"],
-      ['help', 'I need help'], ['ui', 'Site / UI problem'],
+      ['wrong', 'Possible error'], ['unclear', "I don't understand this part"],
+      ['help', 'I need help'], ['ui', 'Website issue'],
       ['suggestion', 'Suggestion'], ['other', 'Other'],
     ],
   } : {
@@ -48,11 +48,11 @@
     verifyFailed: '验证失败，请重试。',
     rateLimited: '提交过于频繁，请稍后再试。',
     feedbackFailed: '反馈未能发送。内容仍然保留，请重试。',
-    unknown: '暂时无法确认是否送达。内容已保留，再次发送可能造成重复。',
+    unknown: '暂时无法确认是否送达，内容已保留。再次发送可能会重复提交。',
     verifyRetry: '重试验证',
     categories: [
       ['wrong', '内容可能有误'], ['unclear', '这部分我没看懂'],
-      ['help', '我需要帮助'], ['ui', '网站 / 界面问题'],
+      ['help', '我需要帮助'], ['ui', '网站使用问题'],
       ['suggestion', '建议'], ['other', '其他'],
     ],
   };

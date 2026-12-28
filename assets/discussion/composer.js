@@ -5,16 +5,16 @@ window.createEtheriaComposer = function ({context, edition, state, words, make, 
   const text = en ? {
     placeholder: 'Where are you stuck? Share a question, a tip or a thought about the story.',
     reply: 'Write a reply…', resume: 'Resume draft', resumeReply: 'Resume reply',
-    saved: 'Text saved on this device for 7 days.', restored: 'Draft restored.',
+    saved: 'Only the text is saved on this device for 7 days.', restored: 'Draft restored.',
     unavailable: 'Couldn’t save on this device. Copy your text before leaving.',
-    discard: 'Clear draft', confirm: 'Clear the text of this draft from this device?',
-    expressions: 'Smileys', faces: 'Text faces', close: 'Close smileys'
+    discard: 'Clear draft', confirm: 'Delete this draft from this device?',
+    expressions: 'Emoji', faces: 'Emoticons', close: 'Close emoji picker'
   } : {
     placeholder: '卡在哪一步了？可以说说任务和地点，也欢迎聊聊剧情。',
     reply: '写下你的回复…', resume: '继续草稿', resumeReply: '继续回复',
     saved: '文字草稿在本机保留 7 天。', restored: '已恢复草稿。',
     unavailable: '无法在本机保存，离开前请复制正文。',
-    discard: '清除草稿', confirm: '要清除这份草稿在本机保存的正文吗？',
+    discard: '清除草稿', confirm: '要从本机删除这份草稿吗？',
     expressions: '表情', faces: '颜文字', close: '收起表情'
   };
   const prefix = 'etheria:draft:v1:';

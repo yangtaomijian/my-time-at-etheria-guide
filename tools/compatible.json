@@ -1,0 +1,104 @@
+{
+  "required": {
+    "assets/reader/access.570193572dea.css": "570193572deac13e74e337dde97e80f19fde523a999380a418b5876a7d59d0e3",
+    "assets/reader/access.fe0c0a32172b.js": "fe0c0a32172b89bb2eb5ad476b7564a91af0154572c968471911713383ef2ebd",
+    "assets/reader/feedback13.d610d9e82671.css": "d610d9e8267176858443a172d573011ff94c07a2461974b6a656c5b25c4df0ce",
+    "assets/reader/guide16.1e5718107b6d.css": "1e5718107b6d83cb3a82de3e3ace070755279aee4665ac59ecefd328a8832fe5",
+    "assets/reader/library-home.0bc1a947bdb8.js": "0bc1a947bdb8f37e23ff397cfda3306d9b66d3226b97284fc4483393558fce34",
+    "assets/reader/library-home.e4ba11a9ce7e.css": "e4ba11a9ce7edf2c2ca20600fba1ea928e24137dae5cab5d63420e3d7b44c543",
+    "assets/reader/library.04e94092d46d.css": "04e94092d46d43bfc7b78843e8997b6bbca3870d861789cee791c74497bc2a2f",
+    "assets/reader/library.7c322185bb55.css": "7c322185bb55eab1e1d99402c6298bee92df3d7d11756bba82541a911b2d8485",
+    "assets/reader/library.cf4b7e170ac8.js": "cf4b7e170ac88a4365e3244be0758790e55d8b6ce70fd58af528a86fd6e69442",
+    "assets/reader/locate.ac1ded150fd3.js": "ac1ded150fd3f2724daa0158a014acb8300e2e9541a5c33a98b127abe3040e3b",
+    "assets/reader/locate16.7e2760d26e98.js": "7e2760d26e98efbffca8617584a973b24925b00d870c8f9fb9bc38e939aaaf66",
+    "assets/reader/locations.fbfa61d97f4f.en.json": "2b487ce74a9bebdfd2c4548469397f6eaaf181ed7ca59b094fd1aa8564c9f1d0",
+    "assets/reader/locations.fbfa61d97f4f.zh.json": "dd6a3275b81517804124c49f4f9fac01518ecf4b44b55a7169eb12bac2dfcfe4",
+    "assets/reader/privacy.4b87e6c7627d.css": "4b87e6c7627df9e0aa4347718296d198d625364ede2488450170d2d0585f02bd",
+    "assets/reader/search.c960f0f60107.css": "c960f0f6010700d81b519d2b2cce91071cec00b5902506391b0fafc5ed9e807e",
+    "assets/reader/shelf.392f267e73f1.js": "392f267e73f1f281ab43d071016fe686bb4d684fbf92633d608e10a9af5cb594",
+    "assets/reader/visits.ba52965a007e.css": "ba52965a007e81f7795f5268c555354ed97827cd0aac10427f9a9cac5f21a7b3",
+    "assets/shared/kt-mobile-header.759279af3675.js": "759279af3675c4a8651fab4e14f6d16bca2b903554b1250f38cd8fecab0e1fed",
+    "assets/shared/kt-page-toc.6f5da190a7ee.js": "6f5da190a7ee0f1eddbf0b8eea21d23e6f2ef295e5761347096237ccc5410cef",
+    "assets/vendor/opencc-js/Apache-2.0.txt": "fb531487f666909d487239da6130e2256d8c86f26ec2674ce6aa5763bc7f8c56",
+    "assets/vendor/opencc-js/LICENSE": "960f7fc16d8baa126802316a7df9078a383af4fb6bc60033adb28e85c08d5e5e",
+    "assets/vendor/opencc-js/THIRD_PARTY_LICENSES.md": "42c7dbe71c178fcca97ba945e9ac9ff360fb69bbfea4cb50556f6c65bfa59806",
+    "assets/vendor/opencc-js/t2cn.5009384a6bdc.js": "5009384a6bdc904babee967a8bb9928e3c92288ec8a89ed036d53257e74cd8ab",
+    "en/assets/shared/kt-mobile-header.759279af3675.js": "759279af3675c4a8651fab4e14f6d16bca2b903554b1250f38cd8fecab0e1fed",
+    "en/assets/shared/kt-page-toc.d92cd7e52f4d.js": "d92cd7e52f4db62c52e8df6d98cccf0fe3afc81385414b08b554e50ea26c3b14",
+    "en/site_libs/bootstrap/bootstrap-icons.79d26bb2b299.woff": "79d26bb2b299221c229f2c56f97bf96aea0481dfc5f8e86658bf2e019e1c185f",
+    "en/site_libs/bootstrap/bootstrap-icons.fa27b7d55327.css": "fa27b7d553272aa5de675eb66e5f5ab8df40ae9fac5c2e917ccd44b07b332a57",
+    "en/site_libs/quarto-html/quarto.e87f667fc8ec.js": "e87f667fc8ece34e3c6d6e07adce20ffefbc64f5e4419c29b90612c31a4db3a1",
+    "en/site_libs/quarto-html/tabsets/tabsets.8cfbdbcd26b7.js": "8cfbdbcd26b78b84fe9672f42dc8404f8dc867f6548bc71ff79f7c125144bfef",
+    "en/site_libs/quarto-search/quarto-search.c4ee72f5de47.js": "c4ee72f5de476f94cf6b0f08ee0d79a76979ff0f4392d97af396f4755ff85b9b",
+    "site_libs/bootstrap/bootstrap-icons.79d26bb2b299.woff": "79d26bb2b299221c229f2c56f97bf96aea0481dfc5f8e86658bf2e019e1c185f",
+    "site_libs/bootstrap/bootstrap-icons.fa27b7d55327.css": "fa27b7d553272aa5de675eb66e5f5ab8df40ae9fac5c2e917ccd44b07b332a57",
+    "site_libs/quarto-html/quarto.e87f667fc8ec.js": "e87f667fc8ece34e3c6d6e07adce20ffefbc64f5e4419c29b90612c31a4db3a1",
+    "site_libs/quarto-html/tabsets/tabsets.8cfbdbcd26b7.js": "8cfbdbcd26b78b84fe9672f42dc8404f8dc867f6548bc71ff79f7c125144bfef",
+    "site_libs/quarto-search/quarto-search.c4ee72f5de47.js": "c4ee72f5de476f94cf6b0f08ee0d79a76979ff0f4392d97af396f4755ff85b9b",
+    "assets/reader/navigation.1ab1453c8121.js": "1ab1453c812124c325d053f5e1a9addc4e258234a5c73d191038af928aac8641",
+    "assets/reader/search.b233e3fab577.js": "b233e3fab5775550594cfbdd99fca384961739429bdfd36465da61cbc0fe9f4e",
+    "assets/reader/visits.fe76d1116462.js": "fe76d1116462707e3d6cb2d9cef5a0bcfa63628fec3dd39ef762257b121cb44a",
+    "assets/reader/guide16.bbbf40ad8937.js": "bbbf40ad8937cb2f6baa374b7718ce5a48c086439a84ecb95e4ccc02a00d5c14",
+    "assets/reader/library-home.907fd5737a19.js": "907fd5737a19d48bab87f842c0745b9433ba48aba4acc891900e69c26668dbf3",
+    "assets/reader/library.e318e2308aad.js": "e318e2308aad214fae18f0bb8742a6827df69b3df7983514a7171bb8da5f8f7d",
+    "assets/reader/shelf.e5167d9c2363.js": "e5167d9c23631e100b87264f65a480df1fef5e68b183d6e24aee8b99ede5e7ef",
+    "assets/reader/feedback13.2e51a28c90d9.js": "2e51a28c90d97b5c3be4a36a2e7c9ac6624129ca8d22f6fc2fa297450c57e5dc",
+    "assets/reader/private13.44cb923c4639.js": "44cb923c463982b5281c9c1b49faa38707b05cf1fe3d869e1a58fcc0f29a24b9"
+  },
+  "retained": {
+    "assets/reader/feedback13.4a09bcf52873.js": "4a09bcf52873aca0d0a62a82315ed4a14722b1a7d0a04c6b8dd6e71372da9eb8",
+    "assets/reader/guide16.d8d50ac3a22a.js": "d8d50ac3a22ae686a3f6111be56c53b637d3b1778597603676120859d3763739",
+    "assets/reader/library-home.ea08a23dcad8.js": "ea08a23dcad87822f848124bc8f12ae4e5c2abd3ebaefcde3f1bc128a3a9dcfd",
+    "assets/reader/library.8888634b0fa2.js": "8888634b0fa2df1b62d3a401528924f9d580b9d9000d268dbc99602bfe26a1cf",
+    "assets/reader/library.e3a57f4f59a1.js": "e3a57f4f59a1541df2020154e1a23273f6f16b3f15c8c7fe1540072e1a581b82",
+    "assets/reader/navigation.021cc37883bc.js": "021cc37883bc022fda1c9cf9b6f3c9f535bedf1d81ed73f9f387b5214c271a5a",
+    "assets/reader/private13.02e64d88610d.js": "02e64d88610d941390581adc6b9493ce5870cfbf63678ead55eff61da5994c46",
+    "assets/reader/search.59d5f538c1a7.js": "59d5f538c1a7865f8c2c8a1553a6735678de20c65b24a83e5fcee3112d685aaa",
+    "assets/reader/shelf.018c7ad997a7.js": "018c7ad997a7a9e85cd665628bfc82d6ff046ecb3c950b2a59c9b22be7e7e0c8",
+    "assets/reader/visits.b3be979bb72e.js": "b3be979bb72ea9369b0cb4719ca30797c637248c48b14da03b7983577c2d7af2",
+    "assets/discussion/hub.6b86ec8ce4fb.js": "6b86ec8ce4fb7aae9ee86718b1582f5488c7ba683953efaa140c15426783e97f",
+    "en/assets/discussion/hub.6b86ec8ce4fb.js": "6b86ec8ce4fb7aae9ee86718b1582f5488c7ba683953efaa140c15426783e97f",
+    "assets/discussion/ui.e8d9b0d2f333.js": "e8d9b0d2f333c1815ca3e985aa94f5646c6217892830f7ff1bc8f88c3d6f9f23",
+    "en/assets/discussion/ui.e8d9b0d2f333.js": "e8d9b0d2f333c1815ca3e985aa94f5646c6217892830f7ff1bc8f88c3d6f9f23",
+    "assets/share.f6a2ea21427d.js": "f6a2ea21427d08ed11f781af4c1bb19b673be5b942a4256bdaff81fc91977233",
+    "en/assets/share.f6a2ea21427d.js": "f6a2ea21427d08ed11f781af4c1bb19b673be5b942a4256bdaff81fc91977233"
+  },
+  "scripts": {
+    "assets/discussion/hub.js": [
+      "1abd75be2d339b6553ec10ac0237ce7eecfe828bebcd783ff476b3e153d15b53",
+      "ec86a87082f82b3f47e171ae291569f42c0a3c9eae4d8c50c746f7ff3ee08081"
+    ],
+    "assets/discussion/transport.js": [
+      "73c2bd757dc186bef19433f7b64d69ec5acad0dc7b08361e4219d65df91ba3f5",
+      "9b377f220f3ba15b1729636ee52447724d24ab5f7230409ddf6b1d41f9479f0d"
+    ],
+    "assets/discussion/ui.js": [
+      "6847848ceaa59ad9cd701caded56f2e876ac81fa71db2aa29d1705ef0a02637c",
+      "3dfa1ad3dd969d0c0905d7383940fd27c011980ee7604cf2f899ffca008b6d18"
+    ],
+    "assets/share.js": [
+      "f2e95a4887dfde4028081c669f3f37c5bb85d07120918f7f8ac229a08dd40aba",
+      "116c58f2905a70417b013786aab129890e9d9539b898bc78a441d110a78add03"
+    ],
+    "assets/discussion/community.js": [
+      "95cb0c3c77a8583872bddff61c32c138985decfd9d99b96cda7558a6b641ab63",
+      "d383dd43b4954752f0c0ae727391fef93c585458e9d03a40232781775a6ef9a7"
+    ],
+    "assets/discussion/composer.js": [
+      "dab8ad47cb44e95d9164508c3671e61a48e8475cc6c357f9fcb60f515d6345a0",
+      "bc7c288c509f4c6aae9e820fabff6293743edd0fb7e97d31a6cc7df43ea192e8"
+    ],
+    "assets/discussion/feedback.js": [
+      "3156f644abdeee16c883ac97ba2e3d6fa6103e69d2024ac1ae32dd64c110f0ad",
+      "0d6fd42b7a8896b71df079963f58cc71566f9ba3308bde66e475f14104908458"
+    ],
+    "assets/reading-shell.js": [
+      "3171e00b7b12a806d17403136ec97455073c684d4855453ef5102c28ed7f87de",
+      "49a8025a9c9597be0dbf58716f30f07797a4762558bf831ae63962b076854f3f"
+    ],
+    "en/assets/reading-shell.js": [
+      "73df53e0d61b1c1df10c05c57e7f9a20f009214805eec4789e618777412dd253",
+      "30917225c74642b187b73639d0f432a2f064c897348cbe69e97ea6df472b48ce"
+    ]
+  }
+}

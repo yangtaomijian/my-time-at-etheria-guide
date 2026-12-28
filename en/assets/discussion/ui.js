@@ -13,45 +13,45 @@
     deleted: 'This comment was deleted.', fragment: 'Referenced section',
     loadMore: 'Load more', loading: 'Loading discussion…', error: 'Couldn’t load the discussion.',
     retry: 'Try again', count: number => `${number} ${number === 1 ? 'comment' : 'comments'}`,
-    replyTo: name => `Reply to ${name}`, replyHidden: 'Reply to a hidden comment', replyDeleted: 'Reply to a deleted comment', replyUnavailable: 'Reply to an unavailable comment', targetUnavailable: 'This reply target is unavailable. Your draft is kept; choose another published comment to reply to.',
+    replyTo: name => `Reply to ${name}`, replyHidden: 'Reply to a hidden comment', replyDeleted: 'Reply to a deleted comment', replyUnavailable: 'Reply to an unavailable comment', targetUnavailable: 'You can’t reply to this post. Your draft is still here. Choose another comment to reply to.',
     replies: 'Replies', all: 'View all discussions', missing: 'This comment is unavailable.',
-    add: 'Add a comment', reply: 'Reply', report: 'Report', name: 'Name (optional)', body: 'Comment',
-    identity: 'No account required. Names are not verified.', rootSubmit: 'Post comment',
+    add: 'Add a comment', reply: 'Reply', report: 'Report', name: 'Nickname (optional)', body: 'Comment',
+    identity: 'You don’t need an account. Anyone can use the same nickname.', rootSubmit: 'Post comment',
     replySubmit: 'Post reply', cancel: 'Cancel', posting: 'Posting…',
     rootSuccess: 'Comment posted.', replySuccess: 'Reply posted.',
-    emptyBody: 'Enter a comment.', nameLong: 'Name must be 40 characters or fewer.',
+    emptyBody: 'Enter a comment.', nameLong: 'Use up to 40 characters for your nickname.',
     bodyLong: 'Comment must be 2,000 characters or fewer.',
-    badHash: 'This section link is too long.', badName: 'Choose another name.',
+    badHash: 'This section link is too long.', badName: 'Choose a different nickname.',
     verifyWait: 'Complete verification before posting.',
     verifyLoad: 'Verification couldn’t load. Please try again.',
     verifyFailed: 'Verification failed. Please try again.',
     rateLimited: 'You’re posting too quickly. Please wait and try again.',
     postFailed: 'Couldn’t post your comment. Your draft is still here — please try again.',
-    postUnknown: 'Posting may have succeeded. Your draft is kept. Refresh and check the discussion before submitting again.',
-    checkedNotPosted: 'I checked; it was not posted', refresh: 'Refresh', refreshed: 'Discussion refreshed.',
-    manualRefreshFailed: 'Couldn’t refresh. Existing comments are kept; please try again.',
+    postUnknown: 'Your post may have gone through. Your draft is still here. Refresh and check before posting again.',
+    checkedNotPosted: 'I checked. My post isn’t there.', refresh: 'Refresh', refreshed: 'Discussion refreshed.',
+    manualRefreshFailed: 'We couldn’t refresh the discussion. You can still read the comments already on screen. Try again.',
     postLocked: 'This discussion is locked. Your draft is still here.',
     refreshFailed: 'Your comment was posted, but the discussion couldn’t refresh. Reload the page to see it.',
     verifyRetry: 'Try verification again',
     subscriptionOptIn: 'Email me when someone directly replies to this comment (optional)', subscriptionEmail: 'Email for reply notifications',
-    subscriptionPrivacy: 'Your email is private. Verify within 24 hours; subscriptions last 365 days after verification. The email cannot be changed; unsubscribe anytime from an email.',
-    subscriptionSending: 'Comment posted. Requesting email verification…', subscriptionRequest: 'Request email verification',
+    subscriptionPrivacy: 'Your email stays private. Verify it within 24 hours to get notifications for 365 days. You can’t change the address later, but you can unsubscribe from any notification email.',
+    subscriptionSending: 'Comment posted. Requesting email verification…', subscriptionRequest: 'Send verification email',
     subscriptionRetry: 'Retry subscription only', subscriptionCheck: 'Check subscription status',
-    subscriptionInvalid: 'Comment posted. Enter a valid email below to request verification; do not repost the comment.',
-    subscriptionUnavailable: 'Comment posted. Email subscription is unavailable; you can retry the subscription separately.',
-    subscriptionRate: 'Comment posted. Subscription requests are too frequent; wait before retrying.',
-    subscriptionFixed: 'Comment posted. The first email is fixed; check this subscription’s status.',
-    subscriptionProofMissing: 'Comment posted. Email subscription could not be prepared in this browser.',
-    subscriptionChecking: 'Comment posted. Checking private subscription status…',
+    subscriptionInvalid: 'Your comment was posted. Enter a valid email below to request verification. You don’t need to post again.',
+    subscriptionUnavailable: 'Your comment was posted. Try subscribing again later without reposting.',
+    subscriptionRate: 'Your comment was posted. Please wait before trying to subscribe again.',
+    subscriptionFixed: 'Your comment was posted. You can’t change the email address. Check your subscription status.',
+    subscriptionProofMissing: 'Your comment was posted, but this browser couldn’t set up reply notifications.',
+    subscriptionChecking: 'Your comment was posted. Checking your subscription…',
     subscriptionStates: {
-      not_requested: 'Comment posted. Email verification has not been requested.',
-      verification_pending: 'Comment posted. The email provider accepted the verification request; delivery is not confirmed. Notifications start only after you verify.',
-      verification_failed: 'Comment posted. The verification request failed. You can retry only the subscription.',
-      verification_unknown: 'Comment posted. The verification result is uncertain. Check subscription status before deciding whether to retry; do not repost.',
-      active: 'Comment posted. Email verified; notifications for direct replies are active.',
+      not_requested: 'Your comment was posted. You haven’t requested a verification email yet.',
+      verification_pending: 'Your comment was posted. The email service accepted the request, but we can’t confirm delivery. Notifications start once you verify your address.',
+      verification_failed: 'Your comment was posted. Please retry the subscription without reposting.',
+      verification_unknown: 'Your comment was posted. Check your subscription status before requesting another email.',
+      active: 'Your comment was posted and your email is verified. You’ll get notifications for direct replies.',
       cancelled: 'Comment posted. This subscription was cancelled.', expired: 'Comment posted. This subscription expired.',
     },
-    reactions: 'Emoji reactions', reactionNames: { like: 'Helpful', heart: 'Thanks', smile: 'Happy', celebrate: 'Celebrate', thinking: 'Thinking', sad: 'Sad / Sympathy' },
+    reactions: 'Emoji reactions', reactionNames: { like: 'Helpful', heart: 'Thanks', smile: 'Happy', celebrate: 'Celebrate', thinking: 'Thinking', sad: 'Sympathy' },
     reactionAdd: 'Add a reaction', reactionChoose: 'Choose an emoji', reactionSaving: 'Saving reaction…',
     reactionRate: 'Too many reaction changes. Please wait and try again.',
     reactionUnknown: 'Reaction state is uncertain. Reload reactions before making another change.',
@@ -60,13 +60,13 @@
   } : {
     title: '讨论', explainer: '聊聊这页的内容。',
     empty: '还没有评论。',
-    locked: '此讨论已锁定；现有评论仍可查看。', guest: '访客',
+    locked: '讨论已锁定，仍可查看已有评论。', guest: '访客',
     maintainer: '维护者', pinned: '置顶', hidden: '此评论已由维护者隐藏。',
     deleted: '此评论已删除。', fragment: '对应段落',
     loadMore: '加载更多', loading: '正在加载讨论…', error: '无法加载讨论。',
-    retry: '重试', count: number => `${number} 条评论`, replyTo: name => `回复 ${name}`, replyHidden: '回复已隐藏的评论', replyDeleted: '回复已删除的评论', replyUnavailable: '回复当前不可用的评论', targetUnavailable: '回复对象当前不可用。草稿仍保留；请另选可回复的已发布评论。', replies: '回复', all: '查看全站讨论', missing: '此评论当前不可用。',
+    retry: '重试', count: number => `${number} 条评论`, replyTo: name => `回复 ${name}`, replyHidden: '回复已隐藏的评论', replyDeleted: '回复已删除的评论', replyUnavailable: '回复当前不可用的评论', targetUnavailable: '已无法回复这条评论，草稿还在。请选择其他评论。', replies: '回复', all: '查看全站讨论', missing: '此评论当前不可用。',
     add: '发表评论', reply: '回复', report: '举报', name: '昵称（可选）', body: '评论',
-    identity: '无需账号；昵称不会验证身份。', rootSubmit: '发表评论',
+    identity: '无需注册，昵称可以重复。', rootSubmit: '发表评论',
     replySubmit: '发布回复', cancel: '取消', posting: '正在发布…',
     rootSuccess: '评论已发布。', replySuccess: '回复已发布。',
     emptyBody: '请输入评论内容。', nameLong: '昵称不能超过 40 个字符。',
@@ -76,28 +76,28 @@
     verifyLoad: '验证组件无法加载，请重试。',
     verifyFailed: '验证失败，请重试。',
     rateLimited: '提交过于频繁，请稍后再试。',
-    postFailed: '评论未能发布。草稿仍然保留，请重试。',
+    postFailed: '评论没发出去，草稿还在，请重试。',
     postUnknown: '发布结果不确定，评论可能已发布。草稿仍保留，请先刷新核对讨论，再决定是否重新提交。',
-    checkedNotPosted: '已核对，确认未发布', refresh: '刷新', refreshed: '讨论已刷新。',
+    checkedNotPosted: '已确认没发出去', refresh: '刷新', refreshed: '讨论已刷新。',
     manualRefreshFailed: '刷新失败，现有评论仍保留，请重试。',
-    postLocked: '此讨论已锁定；你的草稿仍然保留。',
+    postLocked: '讨论已锁定，你的草稿还在。',
     refreshFailed: '评论已发布，但讨论区未能刷新。重新加载页面即可查看。',
     verifyRetry: '重试验证',
     subscriptionOptIn: '有人直接回复此评论时邮件提醒我（可选）', subscriptionEmail: '回复提醒邮箱',
-    subscriptionPrivacy: '邮箱不公开。24小时内验证，验证后有效365天；邮箱不能更换，可随时从邮件退订。',
-    subscriptionSending: '评论已发布。正在请求邮箱验证…', subscriptionRequest: '请求邮箱验证',
-    subscriptionRetry: '仅重试订阅', subscriptionCheck: '核对订阅状态',
-    subscriptionInvalid: '评论已发布。请在下方填写有效邮箱后请求验证，无需重发评论。',
-    subscriptionUnavailable: '评论已发布。邮件订阅暂不可用，可单独重试订阅。',
-    subscriptionRate: '评论已发布。订阅请求过于频繁，请稍后再试。',
-    subscriptionFixed: '评论已发布。首次邮箱已固定，请核对此订阅状态。',
-    subscriptionProofMissing: '评论已发布。此浏览器未能准备邮件订阅。',
-    subscriptionChecking: '评论已发布。正在核对私有订阅状态…',
+    subscriptionPrivacy: '邮箱不会公开。请在 24 小时内完成验证，验证后可接收 365 天的回复通知。订阅邮箱不能更换，你可以随时通过邮件退订。',
+    subscriptionSending: '评论已发布，正在请求验证邮件…', subscriptionRequest: '发送验证邮件',
+    subscriptionRetry: '仅重试订阅', subscriptionCheck: '查看订阅状态',
+    subscriptionInvalid: '评论已发布，请在下方填写有效邮箱以接收验证邮件，无需重发评论。',
+    subscriptionUnavailable: '评论已发布，但暂时无法订阅。请稍后重试订阅，无需重发评论。',
+    subscriptionRate: '评论已发布，请稍后再试一次订阅。',
+    subscriptionFixed: '评论已发布，订阅邮箱不能更换。请查看订阅状态。',
+    subscriptionProofMissing: '评论已发布，但当前浏览器未能设置回复通知。',
+    subscriptionChecking: '评论已发布，正在查询订阅状态…',
     subscriptionStates: {
-      not_requested: '评论已发布。尚未请求邮箱验证。',
-      verification_pending: '评论已发布。邮件服务已接受验证请求，但不代表已送达；完成邮箱验证后才会开始提醒。',
-      verification_failed: '评论已发布。验证请求失败，可仅重试订阅。',
-      verification_unknown: '评论已发布。验证结果暂不确定，请先核对订阅状态，再决定是否重试；无需重发评论。',
+      not_requested: '评论已发布，还没有请求验证邮件。',
+      verification_pending: '评论已发布，邮件服务已收到请求，但暂时无法确认邮件是否送达。验证邮箱后才会收到回复通知。',
+      verification_failed: '评论已发布，但验证请求失败。请重试订阅，无需重发评论。',
+      verification_unknown: '评论已发布，请先查看订阅状态，再决定是否重试，无需重发评论。',
       active: '评论已发布。邮箱已验证，直接回复提醒已启用。',
       cancelled: '评论已发布。此订阅已取消。', expired: '评论已发布。此订阅已过期。',
     },
@@ -145,7 +145,7 @@
   more.type = 'button'; more.hidden = true;
   section.append(headingRow, explainer, status, postNotice, lockedNotice,
     rootAction, composerHost, comments, more);
-  mount.append(section);
+  mount.append(section);window.route19?.('launch',section);
   mount.hidden = false;
 
   const community = window.etheriaCommunity;
@@ -622,7 +622,7 @@
         anchor.href = context.pagePath + comment.pageHash;
         actions.append(anchor);
       }
-      if (window.etheriaShareComment) actions.append(window.etheriaShareComment(comment.id, isRoot));
+      if (window.etheriaShareComment) actions.append(window.etheriaShareComment(comment.id, isRoot));window.route19?.('row',actions,comment,root);
       if (writeEnabled && replyAllowed({ comment, root })) {
         const replyAction = make('button', 'kt-discussion-action kt-discussion-reply-action', words.reply);
         replyAction.type = 'button'; replyAction.disabled = state.pending;
@@ -750,7 +750,7 @@
         try {
           await runtime.transport.change(comment.id, kind, !comment.resolved);
           if (withdraw) {
-            Object.assign(found.comment, {status:'withdrawn', body:null, displayName:null, canReply:false, pageHash:null});
+            Object.assign(found.comment, {status:'withdrawn', body:null, displayName:null, canReply:false, pageHash:null});window.route19?.('remove',found.comment.id);
             if (!isRoot) found.root.publishedReplies = Math.max(0, found.root.publishedReplies - 1);
             for (const row of found.root.replies) {
               if (row.replyToCommentId === comment.id) row.replyTo = {id:comment.id, status:'withdrawn'};
@@ -777,11 +777,11 @@
       return button;
     }
     if (isRoot && comment.category === 'help')
-      action('resolve', comment.resolved ? t('取消已解决','Reopen') : t('标记已解决','Mark as solved'));
+      action('resolve', comment.resolved ? t('改为待解答','Reopen question') : t('标记已解决','Mark as solved'));
     const left = own.until - Date.now();
     if (left > 0) {
       const button = action('withdraw', t('撤回','Withdraw'));
-      button.title = t('发表后 15 分钟内可撤回','Available for 15 minutes after posting');
+      button.title = t('发表后 15 分钟内可撤回','You can withdraw this post within 15 minutes.');
       expiryTimers.add(setTimeout(() => button.remove(), left));
     }
   }
@@ -823,6 +823,78 @@
   nameInput.id = 'kt-discussion-name'; nameInput.type = 'text'; nameInput.autocomplete = 'off';
   const nameError = make('p', 'kt-discussion-field-error');
   nameError.id = 'kt-discussion-name-error'; nameInput.setAttribute('aria-describedby', nameError.id);
+  // This preference belongs to the browser, never to a comment or visitor ID.
+  const nickname = (() => {
+    const english = context.locale === 'en';
+    const key = 'guide:remembered-name:v1:et:' + context.locale;
+    const row = make('div','comment-name-choice');
+    row.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .8rem;font-size:.9em;grid-column:1/-1';
+    const label = make('label');
+    label.style.cssText = 'display:flex;align-items:center;gap:.45rem;min-height:2.4rem;cursor:pointer;font-weight:400;margin:0';
+    const check = make('input');
+    check.type = 'checkbox'; check.autocomplete = 'off';
+    check.style.cssText = 'width:1.1rem;height:1.1rem;margin:0;flex:none';
+    label.append(check, english ? 'Remember my nickname on this device' : '在此设备记住昵称');
+    const clear = make('button','',english ? 'Forget nickname' : '清除已存昵称');
+    clear.type = 'button';
+    clear.style.cssText = 'background:none;color:inherit;border:0;text-decoration:underline;font:inherit;cursor:pointer;min-height:2.4rem;padding:0';
+    const note = make('small'); note.setAttribute('role','status');
+    row.append(label,clear,note);
+    let saved = '', edited = false;
+    function unavailable() {
+      check.checked = false; check.disabled = true;
+      note.textContent = english ? 'Nickname storage is unavailable. You can still post.' : '浏览器无法保存昵称，仍可正常发言。';
+    }
+    function read() {
+      try {
+        const value = localStorage.getItem(key) || '';
+        return value.length <= 80 && points(value) <= 40 ? value : '';
+      } catch { unavailable(); return ''; }
+    }
+    function sync(draftName) {
+      check.disabled = false; note.textContent = '';
+      saved = read(); check.checked = !!saved; clear.hidden = !saved;
+      edited = draftName != null;
+      nameInput.value = draftName ?? saved;
+    }
+    function forget() {
+      try { localStorage.removeItem(key); }
+      catch {
+        check.checked = !!saved;
+        note.textContent = english ? 'Could not remove your saved nickname.' : '未能清除已存昵称。';
+        return false;
+      }
+      clear.hidden = true; saved = ''; check.checked = false; note.textContent = '';
+      return true;
+    }
+    check.onchange = () => {
+      if (!check.checked && saved) forget();
+      else note.textContent = check.checked ? (english ? 'Saved after you post.' : '发表成功后保存。') : '';
+    };
+    clear.onclick = () => {
+      const wasSaved = nameInput.value === saved;
+      if (!forget()) return;
+      if (wasSaved) {
+        nameInput.value = '';
+        nameInput.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+      nameInput.focus();
+    };
+    nameInput.addEventListener('input', () => { edited = true; });
+    function refresh() {
+      if (read() === saved) return;
+      sync(edited ? nameInput.value : undefined);
+    }
+    window.addEventListener('storage', event => { if (!event.key || event.key === key) refresh(); });
+    window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+    return {row, sync, draft: () => edited ? nameInput.value : undefined,
+      commit(value) {
+        if (!check.checked || !value.trim() || read() !== saved) return;
+        try { localStorage.setItem(key,value.trim()); } catch { unavailable(); }
+      }
+    };
+  })();
+
   const bodyLabel = make('label', '', words.body);
   bodyLabel.htmlFor = 'kt-discussion-new-body';
   const bodyInput = make('textarea', 'kt-discussion-input');
@@ -856,7 +928,7 @@
   const checkedNotPosted = make('button', 'kt-discussion-action kt-discussion-confirm-unposted', words.checkedNotPosted);
   checkedNotPosted.type = 'button'; checkedNotPosted.hidden = true;
   actions.append(submit, checkedNotPosted, cancel);
-  form.append(composerTarget, identity, nameLabel, nameInput, nameError, bodyLabel, bodyInput, bodyError,
+  form.append(composerTarget, identity, nameLabel, nameInput, nameError, nickname.row, bodyLabel, bodyInput, bodyError,
     subscriptionOptions, honeypot, verifySlot, formStatus, verifyRetry, actions);
   if (writeEnabled) composerHost.append(form);
   const fields = community?.editor(make, bodyLabel, saveDraft);
@@ -946,7 +1018,7 @@
   const points = value => Array.from(value).length;
   function saveDraft() {
     if (state.activeTarget) state.drafts.set(state.activeTarget,
-      { name: nameInput.value, body: bodyInput.value, ...fields?.values(), optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
+      { name: nickname.draft(), body: bodyInput.value, ...fields?.values(), optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
   }
   function fieldError(input, messageNode, messageText) {
     messageNode.textContent = messageText || '';
@@ -1066,7 +1138,7 @@
     if (state.activeTarget) closeComposer(false);
     state.activeTarget = target; state.activeReply = found ? { rootId: found.root.id, guideVersion: found.root.guideVersion, section: found.section } : null; state.opener = opener;
     const draft = writing?.restore(target) ?? state.drafts.get(target);
-    nameInput.value = draft?.name ?? ''; bodyInput.value = draft?.body ?? '';
+    nickname.sync(draft?.name); bodyInput.value = draft?.body ?? '';
     fields?.open(found, draft);
     optIn.checked = draft?.optIn === true; draftEmail.value = draft?.email ?? ''; draftEmailWrap.hidden = !optIn.checked;
     honeypot.value = '';
@@ -1192,6 +1264,8 @@
     try {
       const posted = await runtime.transport.postComment(payload);
       if (posted?.httpStatus !== 201) throw Error('DISCUSSION_POST_FAILED');
+      nickname.commit(payload.displayName);
+      window.route19?.('posted',posted.commentId,payload.parentCommentId,payload.guideVersion,found?.root);
       if (writing) writing.forget(target);
       else state.drafts.delete(target);
       state.uncertainTargets.delete(target);

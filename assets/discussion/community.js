@@ -5,8 +5,8 @@
   const t = (zh, english) => en ? english : zh;
   const categories = en
     ? { help:'Help', tip:'Tips', story:'Story discussion', other:'Other' }
-    : { help:'攻略求助', tip:'攻略补充', story:'剧情交流', other:'其他' };
-  const spoilers = en ? {story:'Story spoilers', ending:'Ending spoilers'} : {story:'剧情剧透', ending:'结局剧透'};
+    : { help:'求助', tip:'技巧', story:'剧情讨论', other:'其他' };
+  const spoilers = en ? {story:'Story spoilers', ending:'Ending spoilers'} : {story:'后续剧情', ending:'结局剧透'};
   const uuid = id => typeof id === 'string' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id);
   const secret = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
   const actionWindow = 15 * 60 * 1000;
@@ -79,7 +79,7 @@
   function labels(row) {
     const labels = [];
     if (Object.hasOwn(categories, row.category)) labels.push(categories[row.category]);
-    if (row.category === 'help') labels.push(row.resolved ? t('已解决','Solved') : t('待解答','Unresolved'));
+    if (row.category === 'help') labels.push(row.resolved ? t('已解决','Solved') : t('待解答','Unanswered'));
     return labels;
   }
   function select(options, empty, id) {
@@ -91,10 +91,10 @@
   }
   function editor(make, bodyLabel, onChange) {
     const fields = make('div', 'et-community-fields');
-    const categoryLabel = make('label', '', t('讨论分类','Category'));
+    const categoryLabel = make('label', '', t('讨论分类','Topic'));
     const category = select(categories, t('不分类','Uncategorized'), 'et-category');
-    const spoilerLabel = make('label', '', t('剧透提醒','Spoiler warning'));
-    const spoiler = select(spoilers, t('不标记','None'), 'et-spoiler');
+    const spoilerLabel = make('label', '', t('剧透提示','Spoiler warning'));
+    const spoiler = select(spoilers, t('无剧透','No spoilers'), 'et-spoiler');
     const note = make('p','et-spoiler-note');
     categoryLabel.append(category);
     spoilerLabel.append(spoiler);
@@ -105,7 +105,7 @@
       spoiler.options[1].disabled = minimum === 'ending';
       if (minimum && (!spoiler.value || minimum === 'ending')) spoiler.value = minimum;
       note.hidden = !spoiler.value;
-      note.textContent = minimum ? t('回复会继承上文的剧透提醒。','Replies inherit the spoiler warning.')
+      note.textContent = minimum ? t('回复会沿用原评论的剧透标记。','Replies carry the same spoiler warning.')
         : t('正文会折叠显示，回复也会受到保护。','This comment and its replies will be hidden until opened.');
     }
     category.onchange = onChange;
@@ -167,7 +167,7 @@
     toggle.setAttribute('aria-controls', content.id);
     const warning = spoilers[row.spoiler] || t('含剧透','Spoilers');
     function display(open) {
-      toggle.textContent = warning + ' · ' + (open ? t('收起','Hide') : t('查看内容','Show'));
+      toggle.textContent = warning + ' · ' + (open ? t('收起','Hide') : t('展开','Reveal'));
       toggle.setAttribute('aria-expanded', String(open));
       content.hidden = !open;
       if (!content.firstChild && open) disclosure.render(content, row);
@@ -181,7 +181,7 @@
     if (reference?.status !== 'published' || original?.status !== 'published' || typeof original.body !== 'string') return;
     const chars = original.spoiler || reference.spoiler ? null : Array.from(original.body.replace(/\s+/g,' ').trim());
     host.append(make('span','et-quote', chars ? chars.slice(0,64).join('') + (chars.length > 64 ? '…' : '')
-      : t('原文含剧透，引用已隐藏。','Spoiler hidden in this quote.')));
+      : t('原文含剧透，已隐藏引用。','This quote is hidden because it contains spoilers.')));
   }
 
   // A targeted reply can be returned alongside the initial two replies.

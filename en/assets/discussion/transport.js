@@ -71,7 +71,7 @@
         [...keys, 'paged', 'spoilerAware', 'section', 'target', 'afterReply']);
     },
     readSummary(input) {
-      return read('/summary', input, ['locale', 'cursor', 'limit', ...(community ? ['category','unresolved'] : [])]);
+      return read('/summary', input, ['locale', 'cursor', 'limit', ...(community ? ['category','unresolved','q','author','kind','source','since','until','safe'] : [])]);
     },
     async readReactions(input) {
       if (!Array.isArray(input.commentIds) || input.commentIds.length < 1 || input.commentIds.length > 50 ||

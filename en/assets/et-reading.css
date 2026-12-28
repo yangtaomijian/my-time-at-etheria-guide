@@ -351,3 +351,32 @@ body .aa-DetachedContainer .aa-SourceNoResults:has(> .etheria-query-tip) {
   min-height: 0 !important;
 }
 body .aa-DetachedContainer .quarto-search-no-results:has(+.etheria-query-tip) { margin: 0 !important; padding: .62rem .4rem .3rem !important; }
+
+.aa-DetachedContainer .aa-SourceNoResults:has(> .guide-discussion-choice) {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.aa-DetachedContainer .guide-discussion-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .8rem;
+  font-size: .9rem;
+  line-height: 1.55;
+  padding: 0 1.25rem 1rem;
+  overflow-wrap: anywhere;
+}
+.aa-DetachedContainer .guide-discussion-search {
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  padding: .5rem .85rem;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  cursor: pointer;
+}
+.aa-DetachedContainer .guide-discussion-search:hover { text-decoration: underline; }
+.aa-DetachedContainer .guide-discussion-search:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
