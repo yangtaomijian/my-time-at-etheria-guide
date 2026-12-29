@@ -37,13 +37,13 @@
     "site_libs/quarto-search/quarto-search.c4ee72f5de47.js": "c4ee72f5de476f94cf6b0f08ee0d79a76979ff0f4392d97af396f4755ff85b9b",
     "assets/reader/navigation.c1d0be8ae2a9.js": "c1d0be8ae2a98dafae33a421dae8fad1364b45144b172ee95637dc4d151755bd",
     "assets/reader/search.b233e3fab577.js": "b233e3fab5775550594cfbdd99fca384961739429bdfd36465da61cbc0fe9f4e",
-    "assets/reader/visits.fe76d1116462.js": "fe76d1116462707e3d6cb2d9cef5a0bcfa63628fec3dd39ef762257b121cb44a",
     "assets/reader/guide16.bbbf40ad8937.js": "bbbf40ad8937cb2f6baa374b7718ce5a48c086439a84ecb95e4ccc02a00d5c14",
     "assets/reader/library-home.907fd5737a19.js": "907fd5737a19d48bab87f842c0745b9433ba48aba4acc891900e69c26668dbf3",
     "assets/reader/library.e318e2308aad.js": "e318e2308aad214fae18f0bb8742a6827df69b3df7983514a7171bb8da5f8f7d",
     "assets/reader/shelf.e5167d9c2363.js": "e5167d9c23631e100b87264f65a480df1fef5e68b183d6e24aee8b99ede5e7ef",
     "assets/reader/feedback13.2e51a28c90d9.js": "2e51a28c90d97b5c3be4a36a2e7c9ac6624129ca8d22f6fc2fa297450c57e5dc",
-    "assets/reader/private13.44cb923c4639.js": "44cb923c463982b5281c9c1b49faa38707b05cf1fe3d869e1a58fcc0f29a24b9"
+    "assets/reader/private13.44cb923c4639.js": "44cb923c463982b5281c9c1b49faa38707b05cf1fe3d869e1a58fcc0f29a24b9",
+    "assets/reader/visits.f9d8ab144cb0.js": "f9d8ab144cb0227449aa2b21052f19d565c930184717dc2a5c742cea05093a42"
   },
   "retained": {
     "assets/reader/navigation.1ab1453c8121.js": "1ab1453c812124c325d053f5e1a9addc4e258234a5c73d191038af928aac8641",
@@ -74,7 +74,8 @@
     "assets/discussion/ui.ab10e81d5e65.js": "ab10e81d5e65c56bc165134ff8c5bb7a1cb13109df03e45122da65f04046a59b",
     "en/assets/discussion/ui.ab10e81d5e65.js": "ab10e81d5e65c56bc165134ff8c5bb7a1cb13109df03e45122da65f04046a59b",
     "assets/discussion/composer.09a978549e88.js": "09a978549e8806383d059852f242684027a61f051fd40abd9b1ec35b193603fd",
-    "en/assets/discussion/composer.09a978549e88.js": "09a978549e8806383d059852f242684027a61f051fd40abd9b1ec35b193603fd"
+    "en/assets/discussion/composer.09a978549e88.js": "09a978549e8806383d059852f242684027a61f051fd40abd9b1ec35b193603fd",
+    "assets/reader/visits.fe76d1116462.js": "fe76d1116462707e3d6cb2d9cef5a0bcfa63628fec3dd39ef762257b121cb44a"
   },
   "scripts": {
     "assets/discussion/hub.js": [

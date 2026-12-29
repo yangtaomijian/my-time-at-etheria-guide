@@ -12,7 +12,7 @@
     for (const [name, value] of Object.entries(options.attrs || {})) element.setAttribute(name, value);
     return element;
   }
-  function lookupPanel(kind, title, description) {
+  function lookupPanel(kind, title) {
     const form = create('form', {
       className: 'etheria-body-finder',
       attrs: { id: `etheria-${kind}-finder`, role: 'search', 'aria-label': title },
@@ -20,7 +20,6 @@
     form.addEventListener('submit', (event) => event.preventDefault());
     form.append(
       create('p', { text: title, className: 'etheria-finder-title' }),
-      create('p', { text: description, className: 'etheria-finder-note' }),
     );
     const controls = create('div', { className: 'etheria-finder-controls' });
     const status = create('p', { className: 'etheria-finder-status', attrs: { role: 'status' } });
@@ -87,7 +86,7 @@
     });
     if (groups.some((group) => group === null)) return;
     const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
-    const { form, controls, status } = lookupPanel('equipment', 'Filter craftable equipment', 'Enter a name or ingredient, choose a category, or combine both. Matching groups open automatically.');
+    const { form, controls, status } = lookupPanel('equipment', 'Filter craftable equipment');
     const search = create('input', { attrs: { type: 'search', placeholder: 'e.g. Loyal Link, Mythril Crystal', autocomplete: 'off' } });
     const types = create('select');
     types.append(new Option('All categories', ''));
@@ -141,9 +140,9 @@
         if (count) matched.push([group, count]);
         visibleCount += count;
       }
-      status.textContent = !active ? `${total} craftable items. Open a category below.` : visibleCount
+      status.textContent = !active ? `${total} craftable items` : visibleCount
         ? `Showing ${visibleCount} of ${total} craftable items`
-        : 'No matching items. Try a shorter search or clear the filters.';
+        : 'No matching items';
       reset.disabled = !active;
       jumps.hidden = !active || matched.length === 0;
       jumps.replaceChildren();

@@ -384,7 +384,9 @@ Take the west passage from the entrance room to the central hall, where you’ll
 | [Second](#redsea-room-two) | West door in the first corridor south of the hall. |
 | [Third](#redsea-room-three) | West door in the second corridor south of the hall. |
 
-Stand squarely against the middle of a block’s side, release the movement keys and interact once. Wait for it to stop sliding before you change sides. The room flashes when all three targets are covered at once. If you need to start over, leave through the east exit and come back in. Solved rooms stay solved.
+Stand at the center of one side facing the block, release the movement keys and interact once. Wait for the block to stop sliding before you change sides. The numbers in parentheses show how many tiles each block slides.
+
+The room flashes when all three targets are covered at once. Leaving through the east exit and coming back resets the blocks in an unfinished room without undoing any rooms you’ve solved.
 
 ### 6. First block room {#redsea-room-one}
 
@@ -392,7 +394,7 @@ Stand squarely against the middle of a block’s side, release the movement keys
 
 #### Six pushes from the starting layout {#redsea-one-reference}
 
-Of the two middle blocks, A is below B, with C to the west of both. Interact once per move below and use the number in parentheses to check how far the block slides.
+A starts just below B in the middle of the room, with C to the west of both.
 
 **A left (1) → A down (2) → A right (1) → A down (3) → B up (4) → C left (7).**
 
@@ -404,7 +406,7 @@ A finishes at the south target, B at the north and C at the west. Exit east to t
 
 #### Eight pushes from the starting layout {#redsea-two-reference}
 
-B and C are the upper and lower blocks in the middle; A is farther southeast.
+B starts just above C in the middle of the room, with A farther southeast.
 
 **A up (1) → A left (1) → C left (3) → A up (3) → C up (1) → A left (3) → B down (6) → C left (3).**
 
@@ -416,7 +418,7 @@ C briefly covers the middle west target before moving off it. A finishes at that
 
 #### Fifteen pushes from the starting layout {#redsea-three-reference}
 
-A starts in the south, B at the north, C at the west. The target low on the left is 1, the upper target just right of center is 2, and the lower right target is 3.
+A starts in the south, B in the north and C in the west. Targets 1 and 3 sit on the lower left and right, with target 2 above them just right of center.
 
 **B right (1) → B down (3) → B left (1) → B down (4) → A right (1) → A up (3) → A left (2) → A down (1) → A left (1) → C right (8) → C down (2) → C right (2) → B up (5) → B right (1) → B down (1).**
 
@@ -827,7 +829,7 @@ Head east through the block room to the switch room. Step on the southwest floor
 
 ### 10. Push the two sets of blocks {#dual-block-rooms}
 
-Stand at the center of the appropriate side, face the block, interact once and wait for the slide to stop. Parentheses give slide distance. To reset an unfinished room, leave and re-enter.
+Face the center of the block from the side you want to push on and interact once. Wait for it to stop before moving to the next side. The numbers in parentheses show how many tiles the block slides. Leaving and re-entering resets an unfinished room.
 
 | Block | Activation mechanism |
 |---|---|

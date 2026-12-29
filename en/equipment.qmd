@@ -3,7 +3,7 @@ title: Equipment & Crafting
 description: Find recipes and materials, install cores, cook meals and prepare for fights.
 ---
 
-Use the weapon and armor tables to find a recipe and check its ingredients. If you’ve made the gear but a spell is missing, check [how to install a core](#core-install). To protect a character from heavy hits, see [barriers](#barrier-cores).
+If a spell is missing after you craft a piece of equipment, check [how to install a core](#core-install). [Barriers](#barrier-cores) can protect a character from heavy hits.
 
 ## Gear to pick up along the way {#equipment-route}
 

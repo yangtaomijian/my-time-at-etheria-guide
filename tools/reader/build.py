@@ -73,6 +73,8 @@ for page in ROOT.rglob('*.html'):
     if article and not home:
         head += reading_actions
     head += controls_css
+    if rel.as_posix() in ('equipment.html', 'en/equipment.html'):
+        head += style('et-refine.css') + script('et-refine.js')
     if article:
         head += f'<script defer src="{controls_js}" data-panel="{panel_css}" data-fallback="{original_css}"></script>'
     else:

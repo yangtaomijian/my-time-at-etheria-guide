@@ -22,7 +22,7 @@
     for (const [name, value] of Object.entries(options.attrs || {})) element.setAttribute(name, value);
     return element;
   }
-  function lookupPanel(kind, title, description) {
+  function lookupPanel(kind, title) {
     const form = create('form', {
       className: 'etheria-body-finder',
       attrs: { id: `etheria-${kind}-finder`, role: 'search', 'aria-label': title },
@@ -30,7 +30,6 @@
     form.addEventListener('submit', (event) => event.preventDefault());
     form.append(
       create('p', { text: title, className: 'etheria-finder-title' }),
-      create('p', { text: description, className: 'etheria-finder-note' }),
     );
     const controls = create('div', { className: 'etheria-finder-controls' });
     const status = create('p', { className: 'etheria-finder-status', attrs: { role: 'status' } });
@@ -97,7 +96,7 @@
     });
     if (groups.some((group) => group === null)) return;
     const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
-    const { form, controls, status } = lookupPanel('equipment', '查合成装备', '可直接输入名称或材料，也可以选角色、部位。找到的记录会直接展开。');
+    const { form, controls, status } = lookupPanel('equipment', '查合成装备');
     const search = create('input', { attrs: { type: 'search', placeholder: '如：忠诚连接、秘银水晶', autocomplete: 'off' } });
     const types = create('select');
     types.append(new Option('全部类别', ''));
@@ -151,9 +150,9 @@
         if (count) matched.push([group, count]);
         visibleCount += count;
       }
-      status.textContent = !active ? `共 ${total} 条合成记录，按下方类别展开。` : visibleCount
+      status.textContent = !active ? `共 ${total} 条合成记录` : visibleCount
         ? `显示 ${visibleCount} / ${total} 条合成记录`
-        : '没有符合条件的合成装备。可以改短关键词，或清除筛选。';
+        : '没有符合条件的合成装备';
       reset.disabled = !active;
       jumps.hidden = !active || matched.length === 0;
       jumps.replaceChildren();
@@ -204,7 +203,7 @@
       row, anchor: row.cells[0]?.querySelector('[id^="stage-"]'), title: row.cells[0]?.textContent.trim(),
     }));
     if (stages.some(({ anchor, title }) => !anchor || !title) || new Set(stages.map((entry) => entry.anchor.id)).size !== stages.length) return;
-    const { form, controls, status } = lookupPanel('quest-stage', '按主线阶段找支线', '选当前阶段，就只看这一行。下方的完整任务流程不变。');
+    const { form, controls, status } = lookupPanel('quest-stage', '按主线阶段找支线');
     const select = create('select');
     select.append(new Option('全部阶段', ''));
     for (const { row, anchor, title } of stages) {

@@ -11,6 +11,11 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 
 ## Layout and navigation {#layout-updates .update-group}
 
+### <time datetime="2026-12-30">30 December 2026</time> {#collection-checks}
+
+- The [crafting calculator](equipment.qmd) adds up the Mythril and Diamond Ore needed for several pieces of equipment, including multiple copies. It counts the crystals, bars and ore in your inventory using the Official FINAL recipes of 4 ore per bar and 2 bars per crystal.
+- The [block puzzles](journey.qmd) now explain how to read the sliding distances and where each block should end up.
+
 ### <time datetime="2026-12-29">29 December 2026</time> {#reader-tools}
 
 - Hover over a link with a small note icon for a **preview** showing where to start a side quest or who to revisit next. On a touchscreen, tap once to preview and again to open the link.

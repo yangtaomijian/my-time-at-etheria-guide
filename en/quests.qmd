@@ -4,8 +4,6 @@ description: Find optional quests by story stage, or check who to talk to, what 
 toc-depth: 4
 ---
 
-Use the table below to find quests along your route. If you’ve already picked one up, look for its journal title to see what to bring and who to return to.
-
 ::: {.preview-note}
 [Quests by story stage](#by-stage) · [Local requests](#local) · [Late-game quests](#late)
 :::
