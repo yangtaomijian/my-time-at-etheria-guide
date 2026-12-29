@@ -3,7 +3,7 @@ title: Main Walkthrough
 description: Find the next main quest step by location or by what is in your journal.
 ---
 
-Start with your current location or the quest in your journal.
+Choose the area you’re in or the quest in your journal. Each section starts with “Where am I?” so you can pick up from the last thing you did.
 
 ```{=html}
 <nav class="journey-stage-picker" aria-label="Select a story stage">
@@ -54,16 +54,16 @@ Start with your current location or the quest in your journal.
 
 ### Help the wounded dog {#wounded-dog}
 
-Follow the forest exits east until you reach the dog. After the fight, take the north opening into a smaller clearing and inspect the orb on the northwest side for the **Eltio Salve Recipe**. Go back south and interact with the dog. The scene makes and applies the salve for you. Once it ends, take the east exit to the world map, then head south to **Elm Village**.
+Keep taking the east exits until you find the dog. After the fight, go north into the smaller clearing and inspect the orb in the northwest for the **Eltio Salve Recipe**. Return south and interact with the dog to make and apply the salve automatically. You can now leave through the east exit and head south on the world map to **Elm Village**.
 
 ### Follow the thief {#track-thief}
 
-In Elm Village, visit **Elm Inn**, in the southeast part of town, and talk to the innkeeper at the counter. The room conversation reveals that your money is missing. The innkeeper gives you a potion before you leave.
+You discover the theft when you ask for a room at **Elm Inn** in the southeast of Elm Village. The innkeeper gives you a potion before you set out after the thief.
 
 1. Take the village's south exit to the world map, then head north to the forest entrance.
-2. Begin at the clearing where you found the dog. Go west through the next two forest areas and enter the cave on the northwest side of the second.
-3. Approach the thief. The first turn includes a tutorial.
-4. After winning, finish the conversation. Your companion follows you back to Elm Village.
+2. From the clearing where you found the dog, go west through the next two forest areas and enter the cave in the northwest of the second.
+3. Approach the thief to start the fight and the first-turn tutorial.
+4. Once you win and the conversation ends, your companion follows you back to Elm Village.
 
 ### The thief: when Ability unlocks {#thief-battle}
 
@@ -71,7 +71,7 @@ The first-turn tutorial unlocks **Ability**, teaches **Double Slash** and gives 
 
 ### Spend the night at Elm Inn {#elm-return}
 
-Retrace your steps east through the forest. Leave by the east exit and go south to Elm Village. Talk to the innkeeper again, then watch the meal, bedroom and morning scenes. **Removing The Contract** appears in your journal once you are back in the inn lobby.
+Retrace your steps east through the forest, then leave by the east exit and head south to Elm Village. Speak to the innkeeper again to start the meal and overnight scenes. In the morning, **Removing The Contract** appears in your journal when you return to the lobby.
 
 ### Optional: The Messenger {#elm-messenger}
 
@@ -81,7 +81,7 @@ In Elm Village, visit the house northwest of the inn to collect a letter for [Th
 
 ### Get clothes at Elm Item Store {#elm-item-store}
 
-Go west from Elm Inn to **Elm Item Store**. Stand at the counter just down and left of the shopkeeper and talk to him. Watch the scene outside the shop afterward: **Garet** introduces himself and joins the party. Leave Elm Village by the south exit and go east or northeast to **Fara Mountain**.
+Walk west from Elm Inn to **Elm Item Store** and speak to the shopkeeper from just below and to his left at the counter. When you step outside, **Garet** introduces himself and joins the party. Take the south exit out of town and head east or northeast to **Fara Mountain**.
 
 ### Take the north cave through Fara Mountain {#fara-detour}
 
@@ -93,15 +93,19 @@ Follow the path east until you meet the man at the broken road. Finish the conve
 
 ### Rematch in the cave {#fara-battle}
 
-At the break in the fight, the tutorial unlocks **Synth** and gives you two **Water Essence**. If you already have **Wind Essence**, try **Water Essence → Wind Essence**. Each use spends one of each. Win the second part, finish the conversation and take the northeast exit to **Forgotten Ruins**.
+The fight pauses for a tutorial that unlocks **Synth** and gives you two **Water Essence**. If you have **Wind Essence**, choose **Water Essence → Wind Essence** for a water attack. Each cast consumes one of each. Win the second half of the fight, then take the northeast exit to **Forgotten Ruins** after the conversation.
 
 ### Camp in the Forgotten Ruins {#ruins-rest}
 
-Inspect the orb just east of the first ruins entrance to get **Beginner Core Recipes** and **Magishard Recipes** and unlock **Equip Core** in the menu. Choose **Yes** to see the [core tutorial](equipment.qmd#core-install). To continue, take the southeast exit into the next area and inspect the campsite on the northeast side. The first night here is part of the story and uses no Camping Kit. After the meal, rest and dream scenes, leave camp and head southwest to find **Garet**. Finish the night and morning scenes. When Garet rejoins, cooking unlocks and you receive the **Camping Kit Recipe**, **Grilled Meat Recipe** and **Piko Juice Recipe**. Take the south exit. On the world map, go east or southeast to **Dhalium Town**.
+Inspect the orb just east of the entrance to collect **Beginner Core Recipes** and **Magishard Recipes** and unlock **Equip Core** in the menu. Choose **Yes** if you want to see the [core tutorial](equipment.qmd#core-install).
+
+Take the southeast exit and inspect the campsite in the northeast of the next area. You won’t need a Camping Kit for this first night. When you wake up alone after the meal and dream, head southwest and talk to **Garet**.
+
+When Garet rejoins you in the morning, cooking unlocks and you receive the **Camping Kit Recipe**, **Grilled Meat Recipe** and **Piko Juice Recipe**. Leave to the south and head east or southeast on the world map to **Dhalium Town**.
 
 ### Meet the Slave Merchant in Dhalium Town {#dhalium-handoff}
 
-From the south entrance, go north toward the **Slave Merchant** in the northwest part of town. Enter and watch the conversation. Step back onto the street and finish the scene there. **Lex** joins, **Removing The Contract** finishes, and **Exploring Dhalium** appears in the journal.
+Head north from the town entrance and visit the **Slave Merchant** in the northwest. After the conversation inside, step back onto the street. That’s where **Lex** joins, **Removing The Contract** ends and **Exploring Dhalium** appears in your journal.
 
 ## Dhalium Town, Sunkurst Farm and Garet {#dhalium}
 
@@ -111,7 +115,7 @@ From the south entrance, go north toward the **Slave Merchant** in the northwest
 |---|---|
 | Lex just joined and the mayor has no request | [Speak to residents and the family at the inn](#dhalium-info) |
 | You rescued the mayor’s son, but Finding Garet hasn't appeared | [Read the note outside the eastern farmhouse](#farm-clue) |
-| You want to claim the storage rewards or use the stove | [Return to the mayor](#dhalium-rewards) |
+| You want to claim the storage rewards or use the stove | [Return to the mayor](#dhalium-rewards) for the key or speak to the woman in his kitchen to use the stove. |
 | You need to find Garet | [Go northwest to Gale Mountains](#find-garet) |
 | Garet is back but the hideout doors are shut | [Check the switches](#hideout-gates) |
 | Gerard has transformed | [Use Synth](#gerard) |
@@ -119,32 +123,34 @@ From the south entrance, go north toward the **Slave Merchant** in the northwest
 ### 1. Ask around town, then visit the mayor {#dhalium-info}
 
 1. Talk to the resident complaining about bandits near the item shop and houses in the south of town.
-2. Enter the inn on the east side and speak to the father, mother and child. Ask about the farm. Speaking to the father can start [The Perfect Recipe 2](quests.qmd#perfect-recipe-2) before your first visit to the farm.
-3. Go to the mayor's house in the northeast. When you have heard enough about the bandits, the mayor asks you to find his son **Earl**.
+2. At the inn on the east side of town, ask the father, mother and child about the farm. Speak to the father before your first trip to the farm if you want to start [The Perfect Recipe 2](quests.qmd#perfect-recipe-2).
+3. Once you’ve had these four conversations, visit the mayor at his house in the northeast. He’ll ask you to find his son **Earl**.
 
 If the mayor has nothing new to say, finish the scene outside the Slave Merchant and check those four conversations again.
 
 ### 2. Rescue Earl and read the farmhouse note {#farm-clue}
 
-Leave town and head north, slightly east, on the world map. At the farm, inspect Earl in the north-central area. After the conversation, inspect the note on the ground to the right of the eastern farmhouse door. Lex picks up a trail, **Exploring Dhalium** ends and **Finding Garet** enters your journal. You can now [follow it](#find-garet) or [return to the mayor](#dhalium-rewards).
+Head north and slightly east from town. At the farm, check on Earl near the middle of the north side. Once he’s safe, read the note on the ground just right of the eastern farmhouse door. Lex picks up the scent and **Finding Garet** replaces **Exploring Dhalium** in your journal. You can [follow it](#find-garet) right away or [return to the mayor](#dhalium-rewards) first.
+
+**No sign of Earl?** If you reached the farm before the mayor asked you to find him, leave by the west exit and go to Dhalium for the assignment. Once you’ve accepted it, the exit stays closed until you rescue Earl and read the note.
 
 ### Optional: storage rewards and a stove {#dhalium-rewards}
 
-1. After reading the note outside the farmhouse, go back to the mayor's house and tell him Earl is safe. He gives you the key to the storage room. Get it on this visit if you can: the mayor can switch topics later when you return for the couple in the slums.
+1. After reading the note, tell the mayor at his house that Earl is safe. Pick up the **Storage Key** before talking to the man in the garden about his partner in the slums. Once he asks you to get him out of his contract, the mayor switches topics.
 2. At the house on the east side of town, use the key on the locked interior door. Pick up **450 Gold** just inside on the right. Then take the small stairs in the northwest and check both sides of the basement for a **Long Cape** and an **Elixir**.
 3. To use the stove, speak to the woman in the kitchen at the mayor's house after Earl’s rescue.
 
 ### 3. Follow the trail to Gale Mountains {#find-garet}
 
-From the farm, go northwest on the world map to **Gale Mountains**. Once Lex loses the scent, take the southeast cave entrance for Garet. The exit farther north on the east side leads to the bandit hideout after the rescue.
+Head northwest from the farm to **Gale Mountains**. When Lex loses the scent, take the southeast cave entrance to find Garet. Save the exit farther north on the east side for the trip to the bandit hideout after the rescue.
 
 ### 4. Rescue Garet and flip the cave switch {#garet-rescue}
 
-In the southeast cave, enter the northwest room and win the fight. Continue until Garet rejoins and the journal asks you to defeat Gerard. Return to the passage, enter the east room, and activate the switch in the center of its north end. Leave it on when you return to the mountains.
+Win the fight in the northwest room of the southeast cave. Once Garet rejoins and the journal tells you to defeat Gerard, return to the passage and enter the east room. Flip the switch in the middle of the north wall and leave it on when you head back to the mountains.
 
 ### 5. Open the hideout gates {#hideout-gates}
 
-Take the mountain's eastern exit farther north and enter the hideout by the northeast entrance of the next trail. Flip the switch just east of the center of the entrance area and take the north door to the central room.
+Back in the mountains, take the upper exit on the east side. The northeast entrance on the next trail leads to the hideout. Flip the switch just east of the center of the entrance area to open the north door into the central room.
 
 | Switch | How to reach it |
 |---|---|
@@ -154,15 +160,17 @@ Take the mountain's eastern exit farther north and enter the hideout by the nort
 | Lower east section | Take the southern east exit; the switch is on the middle-east side. |
 | West section | Take the southwest door. Flip the switch in the middle-east part of the room, then return through the northeast door. |
 
-The central room's west door needs the central switch and the **upper** east switch. The west section's return door needs its own switch and the cave switch. For the far-north boss door, leave the cave, both east and west switches on. Head north in the cave beyond that door to meet Gerard.
+The central room’s west door opens when any two of the three switches in the central and east rooms are on. To get back from the west section, leave its switch and the cave switch on.
 
-The northwest door in the west section leads to the [Wind Realm](exploration.qmd#wind); its switch combination replaces the lower east switch with the central one.
+The boss door at the far north of the central room needs the cave switch, both east switches and the west switch. Once it opens, head north through the cave to meet Gerard.
+
+For the [Wind Realm](exploration.qmd#wind), leave the cave, central, upper east and west switches on and take the northwest door in the west section.
 
 ### 6. Fight Gerard {#gerard}
 
-After he transforms and recovers HP, use **Synth**: **Wind Essence → Fire Essence** gives a wind attack that is particularly useful here. Ordinary wind magic works differently. Each use consumes one of each material.
+Once Gerard transforms and recovers HP, try **Synth** if you have both ingredients. Choose **Wind Essence → Fire Essence** for a wind attack that’s particularly effective against his new form. Each cast uses one of each Essence. Ordinary wind magic works differently.
 
-After the fight, finish the scene. Garet receives a Soul Stone, and the journal sends you toward the Kingdom.
+At the end of the scene after the fight, Garet receives a Soul Stone and the journal points you toward the Kingdom.
 
 ### 7. Check the journal and head east {#dhalium-next}
 
@@ -182,7 +190,9 @@ The next objective points to the forest camp to the east. If you picked up [The 
 
 ### 1. Camp, then cross Lumbly Bridge {#road-to-kingdom}
 
-Exit the hideout to Gale Mountains and finish Lex's conversation about the bridge on the eastern side. On the world map, go east to the forest camp west of **Lumbly Bridge**. Inspect the rest spot just south of the center. Finish the evening and morning scenes, then continue east to the bridge. Approach the place where someone is calling for help. The first fight stops during the scene; finish the second and wait until **Su** joins. Walk east through both bridge areas.
+Return to Gale Mountains from the hideout. On the east side of the mountains, Lex will mention a bridge. Head east on the world map to the forest camp just west of **Lumbly Bridge**. Inspect the rest spot just south of center to spend the night.
+
+In the morning, continue east to the bridge and follow the cries for help. The first fight ends automatically, but you need to win the second. Once **Su** joins, head east through both bridge areas.
 
 ### 2. Stop at Windmill Village {#windmill-stop}
 
@@ -190,7 +200,9 @@ Windmill Village is in the northwest part of the world map on this side of the b
 
 ### 3. Get two passes for the lift {#upper-access}
 
-The slums are west of the Lower District, the market is east and the lift is northeast. Approach the guard on the northwest side of the lift lobby. Let the party's discussion finish, then go to the soldiers' building on the west side of the Lower District. Speak to the quartermaster in the north part of the building for two temporary passes. The expensive Royal Pass mentioned elsewhere is not needed here. Finish the conversation outside and return to the lift. The protagonist and Lex go up; Garet and Su stay below.
+The slums lie west of the Lower District and the market lies east. Start at the lift in the northeast, where approaching the guard in the northwest corner of the lobby prompts the party to discuss how to get upstairs.
+
+Go back to the west side of the Lower District and enter the soldiers’ building. The quartermaster at the north end gives you two temporary passes, so you can skip the expensive Royal Pass. After the conversation outside, return to the lift. The protagonist and Lex ride up while Garet and Su stay below.
 
 ### 4. Find the captain's quarters {#captain-quarters}
 
@@ -205,11 +217,11 @@ Enter the slums from the west side of the Lower District. Speak to the Feraldian
 - The boy caring for his mother in the house east of center.
 - The thirsty boy in the southeast house.
 
-Return to the Feraldian outside the middle house. Garet has the food and water for this scene already. After you report back, the scene switches to the protagonist and Lex upstairs.
+Garet already has the food and water for all four visits. Once you’ve made them, report back to the Feraldian outside the middle house to switch back to the protagonist and Lex upstairs.
 
 ### 6. Find the witness, then enter the sewers {#clyde-sewers-castle}
 
-Talk to the drunk soldier in the northern part of the Lower District tavern. Then speak to the Feraldian **inside** the central house in the slums. When the journal tells you to look in the sewers, inspect the drain in the southwest corner of the slums. The witness can be reached during the day.
+After the scene in the captain’s quarters, you can go straight to the witness **inside** the central house in the slums, even during the day. If you want to hear the drunk soldier’s account first, you’ll find him at the north end of the Lower District tavern. Talk to the witness, then check the drain in the southwest corner of the slums once the journal points you to the sewers.
 
 ### 7. Follow the sewers toward the northwest door {#sewers-entry-route}
 
@@ -222,29 +234,33 @@ Talk to the drunk soldier in the northern part of the Lower District tavern. The
 
 ### 8. Use Su to free Garet {#su-prison}
 
-Inspect Garet's cell door to switch to Su. Walk east, talk to the guard and defeat him for a key. Return to the same cell and interact to let Garet out. Once both are together, inspect the opening in the northwest and jump down.
+Inspect Garet’s cell door to switch to Su, then head east and talk to the guard. Defeat him for the key and use it on Garet’s cell door. Once Garet is free, inspect the opening in the northwest to jump down together.
 
 ### 9. Rejoin the party and open the deeper route {#sewers-reunion}
 
-In the large sewer area, take the exit on the southwest side to the previous area. Flip the switch north of the nearby door. After the party reunites, take the northwest exit back into the large area. Flip the northwest switch for the south-central door and the southeast switch for the northeast door. Take the exit east of center on the north side, then the next room's north exit. The encounter starts as you go north down the long passage; save and check supplies before approaching.
+Take the southwest exit from the large sewer area and flip the switch north of the nearby door to reunite the party. Return through the northwest exit to the large area.
+
+The northwest switch opens the south-central door, and the southeast switch opens the northeast door. With both on, take the north exit just east of center, then go north again through the next room. Save and check your supplies before walking up the long passage into the encounter.
 
 ### 10. Defeat Judah {#judah}
 
-Judah starts with a **1,000 BP barrier** and can summon **Vengeful Spirit** and **Skeleton Soldier**. Check the targets as they appear and keep a healer ready. [Su Barrier](equipment.qmd#barrier-cores) protects one ally. After the fight and the scene with wounded Clyde, the party returns to the captain’s quarters. You receive the Lemuria medal, Lex gets the [Guardian Soulstone](equipment.qmd#equipment-cores), and your next stop is the castle.
+Judah starts with a **1,000 BP barrier** and can summon **Vengeful Spirit** and **Skeleton Soldier**. Keep a healer ready and check who acts next when the reinforcements arrive. [Su Barrier](equipment.qmd#barrier-cores) protects one ally at a time.
+
+After the fight and the scene with wounded Clyde, the party returns to the captain’s quarters. You receive the Lemuria medal and Lex gets the [Guardian Soulstone](equipment.qmd#equipment-cores). From there, head to the castle.
 
 ### 11. See the King {#castle-audience}
 
-Return to the Upper District around the lift and take the castle entrance to the north. In the lobby, ask the soldier in the east infirmary about Clyde. Then talk to the guard at the middle of the north side to show the medal and enter the throne room. Finish the audience to receive **3,000 Gold** and the **Blue House Key**.
+Take the castle entrance north of the lift in the Upper District. Ask the soldier in the east infirmary about Clyde, then return to the lobby and speak to the guard at the center of the north wall. Showing him the medal gets you into the throne room, where the King gives you **3,000 Gold** and the **Blue House Key**.
 
 ### 12. Speak to Clyde again in the lobby {#lemuria-next}
 
-Stay in the castle lobby and speak to **Clyde Cresswell**. Finish the conversation about resting and visiting residents in the Lower District. The journal then starts **Our New Home**. If Quest Assist points to the house before that entry appears, track the main quest and talk to Clyde first.
+After the audience, stay in the lobby and speak to **Clyde Cresswell**. **Our New Home** only appears in your journal after he suggests resting and visiting the Lower District residents. If Quest Assist points to the house too early, track the main quest and talk to Clyde first.
 
 ## Our New Home and the three household requests {#home}
 
 []{#our-new-home}
 
-Once Clyde has sent you to the house, work on these two threads in either order: help the three households and finish Terry’s trial with Lex. Both lead to a conversation upstairs with Garet.
+You can help the three households and take Lex through Terry’s trial in either order. Finish both before asking Garet about leaving for the fort.
 
 ### Where am I? {#where-am-i}
 
@@ -256,7 +272,9 @@ Once Clyde has sent you to the house, work on these two threads in either order:
 
 ### 1. Find the house and talk to Lex {#visit-new-home}
 
-Take the lift to the Upper District and go east. The house is southwest in that district, west of the captain’s quarters. Use the **Blue House Key**. Lex is downstairs by the table near the kitchen. Speak to him, then find **Fredrik** by his desk in the captain’s quarters. He sends you to **Guardian Grounds**, in an old cave among the trees southwest of the kingdom. The kitchen in the house is already available.
+Take the lift up and walk east into the next part of the Upper District. Use the **Blue House Key** at the house in its southwest corner, west of the captain’s quarters. The kitchen downstairs is ready to use.
+
+Speak to Lex by the table near the kitchen, then find **Fredrik** at his desk in the captain’s quarters. He sends you to **Guardian Grounds**, an old cave in the woods southwest of the kingdom.
 
 ### Optional: speak to Su for an Elixir {#home-su-gift}
 
@@ -270,13 +288,13 @@ Each request has its own journal entry. The man outside on the west side asks fo
 
 []{#bread}
 
-Speak to the hungry man outdoors on the west side of the slums. Bring him five finished **Bread**. If you need to cook them, use one **Clean Water** and one **Flour** per loaf. Choose to hand all five to the man and finish after his thanks.
+Speak to the hungry man outside on the west side of the slums. He needs five loaves of **Bread**, each made with one **Clean Water** and one **Flour**. Return with all five and hand them over. The quest ends when he thanks you.
 
 ### 4. The Hungry Kids: bring one Fried Meat {#hungry-kids}
 
 []{#fried-meat}
 
-Talk to the boy in the first house on the west side. Bring back **one Fried Meat**, not Grilled Meat. Watch the children’s meal to finish the journal entry.
+Talk to the boy in the first house on the west side. He needs **one Fried Meat**, so Grilled Meat won’t work. Return with the dish and select **Give them Fried Meat** to complete the quest after the children’s meal. The game checks for Fried Meat but removes a **Meat Sandwich** if you have one. You don’t need to make a sandwich for this quest.
 
 ### 5. Shop and cook both meals {#home-cooking}
 
@@ -287,15 +305,15 @@ The recipe merchant near the south-central part of the market sells **Bread Reci
 | Five Bread | Clean Water ×5, Flour ×5 |
 | One Fried Meat | Rock Salt ×1, Pepper Powder ×1, Moka Herb ×1, Gali Root ×1, Gali Oil ×3, Flour ×2, Poultry Meat ×2 |
 
-Buying both recipes and every ingredient costs **1,943 Gold**. Buy only what you are missing. Use **Cook** at the kitchen in the new house. Gali Root, Poultry Meat and Monster Meat can also be bought in the market for the recipe requests in Lemuria, Windmill Village and Dhalium.
+The full shopping list costs **1,943 Gold** including both recipes, so check your inventory before buying. You can also stock up here on Gali Root for Lemuria, Poultry Meat for Windmill Village and Monster Meat for Dhalium. Back at the house, choose **Cook** in the kitchen.
 
 ### 6. The Bond Of Two {#bond-of-two}
 
-Talk to the resident in the east house in the slums. Go back to Dhalium and speak to the man in the garden west of the mayor’s house. Ask the mayor to release him from his contract. Speak to the man in the garden again, then return to the same house in Lemuria and watch the reunion.
+After talking to the resident in the eastern house in the slums, return to Dhalium. If you still want the **Storage Key**, collect it from the mayor before your next stop. Go to the garden west of the mayor’s house and speak to the resident’s partner. Ask the mayor to release him from his contract, then return to the garden and tell him he’s free. Head back to the same house in Lemuria for the reunion.
 
 ### 7. Enter Guardian Grounds with Lex {#complete-terrys-trial}
 
-After talking to Lex at the house and Fredrik in the captain’s quarters, go to the old cave southwest of Lemuria and speak to Terry. Step on the floor mechanism north of him. There are two successive sets of battles: clear both sides of the first set and go north through its gate, then clear both sides of the second set and take its north door to the torches.
+Speak to Lex at home and Fredrik in the captain’s quarters, then visit Terry in the old cave southwest of Lemuria. Step on the floor mechanism north of him. Fight the enemies on both sides to open the first gate, then do the same at the second gate to reach the torches.
 
 ### 8. Set the torches by position {#lex-torches}
 
@@ -309,17 +327,17 @@ The upper-left torch stays **yellow**. The other torches cycle yellow → blue �
 | Lower left | Red | 2 |
 | Lower right | Blue | 1 |
 
-If you already moved them, use the target colors rather than the tap counts.
+If you’ve already changed a torch, keep cycling it until it matches the target color. The tap counts only apply when you start on yellow.
 
 ### 9. Finish the altar, then speak to Terry {#trial-after-torches}
 
 []{#talk-to-terry}
 
-Go north through the middle gate after setting the torches. Clear the later encounters and finish the scene at the altar. The protagonist and Lex learn **Rapid Rush**. Return to the entrance and speak to Terry; the journal points you back to the new home.
+Once the torches are set, pass through the middle gate and head north. Win the altar fight to learn **Rapid Rush** with Lex, then return to Terry at the entrance. Speak to him before heading home.
 
 ### 10. Return home and speak to Garet {#return-home}
 
-Finish all three household journal entries and the conversation with Terry before returning. At the house, go upstairs and speak to Garet. If you haven't seen the initial upstairs conversation, finish it, then talk to him again. Finish the scene to get the lead for **Fort Aridale**.
+Once you’ve helped all three households and spoken to Terry, go upstairs at home and talk to Garet. If he starts by talking about the house, speak to him again afterward to get the lead for **Fort Aridale**.
 
 ### 11. Collect Clyde’s note at Fort Aridale {#fort-aridale-handoff}
 
@@ -340,7 +358,7 @@ After the upstairs scene with Garet, go to **Fort Aridale** and talk to **Alpin 
 
 ### 1. Prepare at Fort Aridale {#fort-preparation}
 
-Get Clyde's note before leaving. Stock healing supplies for the fights in the ruins. The Feraldian in the northern part of the fort who complains about his harness offers [The Cursed Harness](quests.qmd#cursed-harness).
+Before leaving, pick up Clyde's note and stock up on healing supplies for the ruins. To start [The Cursed Harness](quests.qmd#cursed-harness), speak to the Feraldian complaining about his harness in the northern part of the fort.
 
 ### 2. Cross the Redsea Desert {#redsea-desert-route}
 
@@ -352,11 +370,11 @@ Look for the stone entrance just north of the center of the final area. If the d
 
 ### 3. Optional: the Cursed Harness {#redsea-sidequests}
 
-With the request active, leave the area outside the ruins by its west exit. Fight the spirit near the center of the next area. Return to the original requester at the fort to collect the harness and complete the quest. From the area outside the ruins, the route back is **east, east, north, north, west, west, north, north, north**.
+If you’ve accepted the request, take the west exit outside the ruins and fight the spirit near the center of the next area. Come back east to the ruins, then follow **east, east, north, north, west, west, north, north, north** to the fort. Speak to the Feraldian who gave you the quest to collect the harness.
 
 ### 4. Help Clyde inside the ruins {#redsea-clyde}
 
-Take the west passage from the entrance room. Approach Clyde in the central hall and defeat the two Darkspore enemies. After the conversation, find the three block rooms to open the central north door.
+Take the west passage from the entrance room to the central hall, where you’ll need to help Clyde defeat two Darkspore enemies. After the conversation, solve all three block rooms to open the central north door.
 
 ### 5. Locate the three block rooms {#pressure-rooms}
 
@@ -366,7 +384,7 @@ Take the west passage from the entrance room. Approach Clyde in the central hall
 | [Second](#redsea-room-two) | West door in the first corridor south of the hall. |
 | [Third](#redsea-room-three) | West door in the second corridor south of the hall. |
 
-Stand at the middle of a block’s side, face it and interact once. Wait until the slide stops before changing sides. All three targets must be held down together. A flash confirms completion. If the blocks are out of place, leave the unfinished room by the east exit and re-enter to reset them; solved rooms stay solved.
+Stand squarely against the middle of a block’s side, release the movement keys and interact once. Wait for it to stop sliding before you change sides. The room flashes when all three targets are covered at once. If you need to start over, leave through the east exit and come back in. Solved rooms stay solved.
 
 ### 6. First block room {#redsea-room-one}
 
@@ -374,7 +392,7 @@ Stand at the middle of a block’s side, face it and interact once. Wait until t
 
 #### Six pushes from the starting layout {#redsea-one-reference}
 
-Identify A as the lower of the two middle blocks, B as the upper middle block, and C as the block to their west. Push in this order. Parentheses give slide distance, not the number of key presses.
+Of the two middle blocks, A is below B, with C to the west of both. Interact once per move below and use the number in parentheses to check how far the block slides.
 
 **A left (1) → A down (2) → A right (1) → A down (3) → B up (4) → C left (7).**
 
@@ -402,7 +420,7 @@ A starts in the south, B at the north, C at the west. The target low on the left
 
 **B right (1) → B down (3) → B left (1) → B down (4) → A right (1) → A up (3) → A left (2) → A down (1) → A left (1) → C right (8) → C down (2) → C right (2) → B up (5) → B right (1) → B down (1).**
 
-B briefly covers target 2 before moving away. The final positions are A on 1, B on 2 and C on 3. Exit east and follow both corridors north.
+You’ll move B off target 2 to act as a stop, then put it back at the end. Check that A is on 1, B on 2 and C on 3 before leaving east and following both corridors north.
 
 ### 9. Open the central north door {#redsea-inner-door}
 
@@ -410,19 +428,25 @@ After all three rooms flash, interact with the central north door in the main ha
 
 ### 10. Inspect the altar after the fight {#redsea-altar}
 
-Approach **Lucis** and defeat the three Darkspore enemies. Their fire, water and earth protection differ; use attacks that are not protected to break the barriers. After the scenes, go to the north end and **interact with the altar**. Finish the conversation with Clyde to start **The Femura Territory**.
+Approach **Lucis** and defeat the three Darkspore enemies. Each protects against a different element (fire, water or earth), so check the target before choosing an attack to break its barrier.
+
+After the fight, go to the north end of the room and **interact with the altar**. The conversation with Clyde starts **The Femura Territory**.
 
 ### 11. Leave the desert for Balora {#redsea-next}
 
 []{#redsea-femura-handoff}
 
-Go south from the altar to the hall, east to the entrance room and south to the desert. Take the desert area's south exit and continue south through the corridor. On the world map, head southwest into Green Valley. On the first trip Su leaves the party. Take the valley's north exit, go to the Abandoned House and speak to Su by the tree at the north end. Return to Green Valley and continue west to the world map, then go to [Balora Town](#femura).
+From the altar, head south to the hall, east to the entrance room and south to the desert. Leave by the south exit and follow the corridor south to the world map.
+
+Head southwest into Green Valley. When Su leaves the party, take the north exit and visit the Abandoned House. Speak to Su by the tree at the north end of the grounds, then head south to rescue the red Slib from the Darkspore.
+
+Use the **Abandoned House Key** from the rescue to go inside and read the notes on the west side. You need the **Old Notes** to leave the grounds by the south exit. Talking to the red Slib again to start Finding Slibs is optional. Return to Green Valley and continue west to the world map for [Balora Town](#femura).
 
 ## Balora Town, Paradise Isle and the Femura mine {#femura}
 
 []{#the-femura-territory}
 
-Follow the artifact lead through Balora and Paradise Isle, then cross the abandoned mine. **Two sets of four Wheels repair two different carts.** Finish this quest in the mine, then return to Balora to start the next one.
+Follow the artifact trail from Balora to Paradise Isle, then return to cross the abandoned mine. **Each of the two carts needs its own set of four Wheels.** This quest ends in the mine, but the next one only starts when you return to Balora.
 
 
 ### Where am I? {#femura-progress}
@@ -435,23 +459,23 @@ Follow the artifact lead through Balora and Paradise Isle, then cross the abando
 - **Rode the first cart, can't leave?** Follow the [south → west → north detour](#far-side-exit).
 - **Second cart broken / cart not working?** [Collect four NEW Wheels, then repair the ore-pile cart](#second-cart).
 - **Need the second cart's west exit or stone arch?** Follow [D1–D4](#west-landing-arch).
-- **Quest 12 Complete, next quest absent?** [Return to Balora Town](#balora-handoff); no NPC conversation is required.
+- **Quest 12 complete but nothing new in the journal?** [Return to Balora Town](#balora-handoff). The scene starts automatically.
 
 ### Find the Paradise Isle lead {#paradise-lead}
 
-In Balora, follow the artifact investigation to the sealed mine door and inspect it. Find the **white-haired Feraldian worker** beside the **purple-roofed house** on the town's western side, near the blue crystal and wooden bridge. He'll ask for Bread. Talk to him **again** to learn where the mayor went. The conversation takes up to five Bread from your bag, but you don't need to bake another batch to get the lead. Inspecting the door alone won't open it.
+Inspect the sealed mine door in Balora, then go west to the **purple-roofed house** near the blue crystal and wooden bridge. Speak to the **white-haired Feraldian worker** outside. The protagonist promises him Bread, so talk to him **again** for the mayor’s whereabouts. This takes up to five Bread from your bag, but you don’t need to bake more if you’re short.
 
 *Purple Tree* is a separate request for three Purple Tree Bark, rewarding a Lvl.2 Protection Core. If *The Messenger* has reached Balora, it also has a local recipient. Neither request opens the mine.
 
 ### Speak to the Paradise Isle mayors and Alroy {#paradise-mayor}
 
-Leave Balora through the south exit, then head **south and a little east** on the world map to **Paradise Isle**. Approach the **two mayors arguing in the central plaza**, beside the market stall and red forecourt. After their conversation, follow **Alroy Balora east** to the outdoor tables and stairs and speak to him for the Sea Hunting Festival lead. The Paradise *Messenger* recipient follows its Balora delivery.
+Take Balora’s south exit and head **south and a little east** to **Paradise Isle**. Look for the **two mayors arguing in the central plaza** beside the market stall and red forecourt. When they finish, follow **Alroy Balora east** to the outdoor tables and stairs and ask him about the Sea Hunting Festival. If you’ve made the Balora delivery for *The Messenger*, Paradise is your next stop.
 
 ### Finish the festival and obtain the Keystone {#festival-keystone}
 
-At the central-plaza festival host, speak once to register Garet, then again and choose **Yes**. Garet enters the beach alone. Defeat the Octopi on the west and east sides in either order, then approach the center Octopi. That encounter leads to the Octoking and the festival's closing scene.
+Speak to the festival host in the central plaza to register Garet. Talk to the host again and choose **Yes** to send Garet onto the beach alone. Defeat the Octopi on the west and east sides in either order, then approach the one in the middle to fight the Octoking and finish the festival.
 
-Leave through the beach's **northern exit**, and speak to the mayors again in the central plaza. Collect the **Keystone** from the mayors before returning to the sealed door in Balora.
+Take the **northern exit** off the beach and speak to the mayors again in the central plaza. They give you the **Keystone** there, so collect it before heading back to the sealed door in Balora.
 
 After the festival, the separate request *The perfect recipe 6* asks for twenty Octopi Meat and rewards the Octo Dumplings recipe. It is not part of the Keystone route.
 
@@ -465,7 +489,7 @@ A blue Slib in a nearby Femura cave belongs to *Finding Slibs*. Its later friend
 
 You can pick up the Wheels in any order. If you need all four, start in the south-central corridor and follow **A1 → A2 (upper left) → A3 (lower left) → A4 (far right)**.
 
-**Already have some?** Revisit any landmarks you’re unsure about. The Wheels look identical in your inventory. You can collect all four before returning to the cart.
+**Already have some?** Your inventory only shows how many Wheels you have. Check any landmarks you’re unsure about and collect the rest before returning to the cart.
 
 <figure class="guide-figure guide-topology" style="--guide-mobile-ratio: 320 / 580">
 <picture>
@@ -477,14 +501,14 @@ You can pick up the Wheels in any order. If you need all four, start in the sout
 
 - [ ] **A1 · South-central:** From the south entrance-side corridor, take the dark opening **east** to the Wheel. Return to the **central shaft**, climb to the concealed **west passage**, and follow the left shaft to the **first cart**.
 - [ ] **A2 · Upper-left:** From the central shaft, cross the concealed **west passage**, follow the bent **left shaft past the first cart**, and reach the upper chamber. After collecting it, retrace the left shaft to the **first cart**.
-- [ ] **A3 · Lower-left:** Enter the left shaft via the **west passage** from the central shaft. Descend, shifting **east** where the straight-looking line stops, to the lower chamber. After collecting it, reverse those bends and climb back to the **first cart**.
+- [ ] **A3 · Lower-left:** From the central shaft, cross the **west passage** into the left shaft. Head down, moving **east** when the way ahead is blocked. Pick up the Wheel in the lower chamber, then follow the bends back up to the **first cart**.
 - [ ] **A4 · Far-right:** From the central mine, take the **upper east passage**, then descend the dark **far-right shaft**. Reverse the descent and upper passage, then cross the concealed **west passage** and follow the left shaft to the **first cart**.
 
 #### First cart broken: inspect, repair, ride {#first-cart-actions}
 
 []{#first-cart}
 
-Inspect the cart first. With four Wheels, interact again to repair it. Repair uses all four. Interact once more to ride across.
+The first interaction only inspects the cart, even if you’re carrying all four Wheels. Interact again to use all four for the repair, then once more to ride across.
 
 ### Leave the first cart landing {#far-side-exit}
 
@@ -499,7 +523,7 @@ From the landing, go **south → west around the rock → north along the northe
 
 ### Collect the deeper-mine Wheels and repair the second cart {#second-cart}
 
-The deeper mine has **four more Wheels and another broken cart**. The first repair consumed the earlier four. Use this second set for the **cart beside the ore piles and rails**.
+The first repair used all four Wheels, so look for **four more Wheels and another broken cart** in the deeper mine. Use the new set on the **cart beside the ore piles and rails**.
 
 If you need all four, look in **C1 → C2 → C3 → C4** before heading to the cart beside the ore piles. Already have some? Check the landmarks you have not visited yet.
 
@@ -511,17 +535,17 @@ If you need all four, look in **C1 → C2 → C3 → C4** before heading to the 
 <figcaption>Connections in the deeper mine. The ore-pile cart is southwest of the central junction.</figcaption>
 </figure>
 
-- [ ] **C1 · Central north:** Follow the central rail passage **north** from the entrance to its upper-end Wheel. Retrace to the central junction, then follow the return passage **southwest** toward the **ore-pile cart**.
-- [ ] **C2 · Western lower pocket:** From the central junction, take the **western branch** and descend into its lower pocket. Reverse that branch to the junction, then return **southwest** to the **ore-pile cart**.
-- [ ] **C3 · Eastern upper end:** Take the long passage **east**, then **northeast** to the upper-end Wheel. Reverse the eastern passage to the junction and return **southwest** to the **ore-pile cart**.
-- [ ] **C4 · Far-right:** Take the long eastern passage, descend its **eastern branch**, and curve around the obstructed stretch to the far-right Wheel. Reverse that curved descent and eastern passage, then return **southwest** to the **ore-pile cart**.
+- [ ] **C1 · Central north:** Follow the rails **north** from the entrance to the Wheel at the far end. Go back to the central junction, then head **southwest** to the **ore-pile cart**.
+- [ ] **C2 · Western lower pocket:** Take the **western branch** from the central junction and head down into the recess for the Wheel. Return to the junction and head **southwest** to the **ore-pile cart**.
+- [ ] **C3 · Eastern upper end:** Follow the long passage **east**, then **northeast** to the Wheel at the top. Retrace your steps to the junction and go **southwest** to the **ore-pile cart**.
+- [ ] **C4 · Far-right:** Follow the long eastern passage, turn down its **eastern branch** and go around the obstacle to reach the far-right Wheel. Follow the bends back up to the passage, return to the junction and go **southwest** to the **ore-pile cart**.
 
 Continue with [D1–D4: second cart → west landing → stone arch](#west-landing-arch).
 
 ### Ride west and reach the stone arch {#west-landing-arch}
 
-1. **D1 · Ore-pile cart:** With the four **new** Wheels, interact with the second cart to **repair** it. The repair consumes these four Wheels. Interact again to **ride west**.
-2. **D2 · West landing:** From the landing, follow the passage **south**, then **west** to the edge exit. This is the second cart's exit route; the first cart's south–west–north detour is earlier.
+1. **D1 · Ore-pile cart:** Interact with the second cart to **repair** it with all four **new** Wheels. Interact again to **ride west**.
+2. **D2 · West landing:** Go **south**, then **west** to the exit. Only the first cart landing requires the full south–west–north detour.
 3. **D3 · Final lower corridor:** In the last mine area, follow the long **lower corridor west**, then turn **north** toward the stone arch.
 4. **D4 · Stone arch:** **Walk into the arched chamber** to trigger the artifact scene and confrontation.
 
@@ -530,7 +554,7 @@ Continue with [D1–D4: second cart → west landing → stone arch](#west-landi
 <details>
 <summary>Battle rule at the mine confrontation (encounter spoiler)</summary>
 
-In this first **Darkspore Drey** fight, keep the party alive until the scene starts on **turn eight**. Defeat Darkspore Drey normally when you fight him again later.
+Defeat both Cybot Guardians first. Save some recovery items for Garet, Lex and Su, since the party won’t fully recover between fights. In this first **Darkspore Drey** battle, you only need to hold out until **turn eight**, when the scene starts. Later fights against Darkspore Drey require a win.
 
 </details>
 
@@ -538,7 +562,7 @@ When the journal marks *The Femura Territory* **Complete**, retrace the chamber'
 
 ### Return to Balora after the journal completes {#balora-handoff}
 
-Return to **Balora Town**. The follow-up starts as soon as you enter town. Let the scene finish and look for *The Journey Continues* in your journal.
+Enter **Balora Town** to start the next scene automatically. Once it ends, look for *The Journey Continues* in your journal.
 
 ## Artellus Town and the canyons {#artellus}
 
@@ -563,7 +587,7 @@ Enter the house at the center of the north end of town. Speak to **Ivan Argoth**
 
 ### 4. Stay at the inn and find Garet {#artellus-inn-night}
 
-The inn stands among the shops on the south side. Pay **200 Gold** and choose **Yes** after Ivan’s conversation. After the bedroom scenes, leave the inn at night and head north to find Garet east of the center of town. Talk to him. Let the morning scene finish before heading outside again.
+Wait for Ivan to suggest an overnight stay before going to the inn among the shops on the south side. Choose **Yes** and pay **200 Gold**. When you wake up without Garet, leave the inn and head north. Speak to him just east of the town center to start the night conversation. Wait until morning to head out again.
 
 ### 5. Help the townspeople at the southwest exit {#artellus-town-rescue}
 
@@ -571,19 +595,21 @@ Approach the attack near the southwest exit and defeat the Darkspore enemies. Fi
 
 ### 6. Finish town errands before the confrontation {#artellus-before-canyons}
 
-If you want to hand in [The Cursed Gloves](quests.qmd#cursed-gloves) now, beat the spirit and return to the requester before approaching Ivan. If the requester is already talking only about the story, finish the [lab rescue](#lab-rescue-return) and come back afterward.
+If you want to finish [The Cursed Gloves](quests.qmd#cursed-gloves) now, beat the spirit and return to the requester before approaching Ivan. If the requester is already talking only about the story, finish the [lab rescue](#lab-rescue-return) and come back afterward.
 
 ### 7. Take the northeast exit to Ivan {#canyons-route}
 
-Enter the canyons from the west exit of town. From the first large area, take the exit east of center on the north side. Entering the next area starts the confrontation.
+Leave town to the west and cross the first large canyon area to the north exit just east of center. Step through when you’re ready to start the confrontation.
 
 ### 8. Optional western branches {#canyons-detours}
 
-For the glove spirit, take the more southerly of the first area’s two west exits, then go west three more times. On the last of these crossings take the northwestern exit and find the spirit on the west side of the small area. The [Earth Realm](exploration.qmd#earth) uses a separate set of switches and blocks; you can return by the northern shortcut after the inn handoff.
+The glove spirit only appears once you’ve accepted the gloves quest in Artellus. To reach it, take the lower of the two west exits, then go west three more times. On the last crossing, use the exit near the northwest corner. Look for the spirit on the west side of the small area.
+
+The switches and blocks for the [Earth Realm](exploration.qmd#earth) are a separate puzzle. You can take the northern shortcut back here after picking up the protagonist at the inn.
 
 ### 9. Fight the Chimera and the Darkspore enemies {#artellus-chimera}
 
-Prepare healing and status cures before entering. Earth and Synth earth are effective against the Chimera; the other two enemies have different protections against earth and water, including their Synth versions. Use an unprotected element or another attack first. The party returns to the mayor’s house automatically afterward.
+Stock up on healing items and status cures before entering. Earth and Synth earth work well against the Chimera. One of the other enemies has earth protection and the other has water protection, including the Synth versions. Break their barriers with attacks they don’t resist. Winning takes you back to the mayor’s house automatically.
 
 ### 10. Finish the mayor’s scene {#town-canyons-handoff}
 
@@ -591,7 +617,7 @@ Continue until the story points to the forest and Emerald Garden. The protagonis
 
 ### 11. Interact with the inn door before leaving {#artellus-next}
 
-Go back to the inn in the south of town and **interact with its entrance**. Finish the scene where Garet collects the protagonist and the party reunites. Then take the west exit into the canyons, the north exit east of center, and the next area’s north exit to the world map. The forest is northeast.
+**Interact with the inn entrance** in the south of town. Once Garet brings the protagonist out, the west exit opens again. Take the north exit just east of center in the first canyon area, then the north exit in the next area to reach the world map. Head northeast to the forest.
 
 ## Emerald Forest, the lab and Regull Port {#emerald}
 
@@ -604,15 +630,15 @@ Go back to the inn in the south of town and **interact with its entrance**. Fini
 
 ### 1. Read the bird statue {#forest-stages}
 
-Enter the forest from the world map after the inn handoff. Find the central clearing and read the bird statue before trying its routes. Count crossings between areas, not steps between trees.
+After picking up the protagonist at the inn, head into the forest and read the bird statue in the central clearing.
 
 ### 2. Cross the east corridor five times {#forest-east-loop}
 
-Leave the statue clearing by its east exit. From the corridor, take the east exit **five times**. The corridor keeps returning you to its west end. When the **Glass Eye** appears, interact with it and win. Return west to the statue and read it again.
+Enter the corridor east of the statue clearing and go through its east exit **five times**. Only the exit counts, so start counting once you’re inside. Each crossing brings you back to the west end, and leaving west too soon resets the count. When the **Glass Eye** appears, interact with it and win, then head west to read the statue again.
 
 ### 3. Follow the seven lights {#forest-seven-lights}
 
-Read the red-eyed statue. Walk directly onto the first six lights. For the seventh, face it, interact and win.
+Read the red-eyed statue’s clue and walk onto the first six lights in order. Each one triggers the next. Face the seventh light and interact with it to start the fight, then win to continue.
 
 | Light | Location |
 |---|---|
@@ -628,7 +654,9 @@ Leave the woods by the east exit and read the statue again.
 
 ### 4. Take the exits north, north, east, west {#forest-directions}
 
-Read the directions at the statue first. Take the clearing’s north exit, the northern woods’ north exit, the clearing’s east exit, then the corridor’s west exit. Interact with the eye just south of the statue and defeat it, then read the statue again. If you get lost, re-read the clue and restart just these four crossings.
+Read the clue before setting out. Go north from the clearing, north again from the woods, then east from the clearing. As soon as you enter the corridor, turn back through its west exit.
+
+Fight the eye just south of the statue and read the statue again after you win. If you take a wrong exit or reread the statue partway through, the sequence resets. Start again at the statue and repeat just these four crossings.
 
 ### 5. Defeat the Eye Of Judgement {#eye-battles}
 
@@ -636,15 +664,15 @@ Take the clearing’s north exit and the northern woods’ north exit to reach t
 
 ### 6. Enter Jiru’s lab {#lab-port}
 
-Finish the first conversation in Emerald Garden, then enter the lab toward the north of the northwest side. Speak to **Jiru** and choose **Yes** when ready. Garet goes in alone.
+After the first conversation in Emerald Garden, go to the lab in the far northwest. Speak to **Jiru** and choose **Yes** when you’re ready for Garet to go in alone.
 
 ### 7. Follow the five figures {#lab-memories}
 
-Approach the protagonist at the center first. Then interact with the figures in order: northwest; southwest, before the far south end; southeast near the south side; northeast near the east side; southwest, farther south than the second. If the next one does not appear, finish the previous scene.
+Approach the protagonist in the center. Start with the figure in the northwest, then head down the west side to the second figure, stopping short of the southern edge. Go southeast near the bottom, northeast near the right edge and finally southwest, farther south than the second figure. Interact with each figure and let the scene end for the next one to appear.
 
 ### 8. Finish the rescue back at the center {#lab-rescue-return}
 
-After the fifth figure, return to the protagonist in the center and interact. Let the scenes play through to the lab and wait until the party is together and the objective is to find a way to Arcius.
+Return to the center after the fifth figure and interact with the protagonist. Back in the lab, let the party reunite and wait for the objective to change to finding a way to Arcius.
 
 ### 9. Optional stops after the lab {#emerald-detours}
 
@@ -652,9 +680,11 @@ The hollow stump in the west-central part of the garden has a weapon lead and a 
 
 ### 10. Go to the northwest dock in Regull Port {#regull-arrival}
 
-From the garden, take the south light back to the eye’s clearing. Go south to the northern woods, east to the statue clearing, then west to the world map. **Regull Port** is southwest. At the port, approach the large ship at the northwest dock first. Wait until the party decides to question residents.
+Step into the light at the south end of the garden to return to the eye’s clearing. Go south to the northern woods, east to the statue clearing and west to the world map.
 
-### 11. Speak to these four residents {#port-conversations}
+Head southwest to **Regull Port** and approach the large ship at the northwest dock. Wait for the party to discuss the ship before asking the residents about passage.
+
+### 11. Ask about passage four times {#port-conversations}
 
 | Who | Where |
 |---|---|
@@ -663,15 +693,15 @@ From the garden, take the south light back to the eye’s clearing. Go south to 
 | **Polly Leana** | Southeast of the tavern, south of the east shop. |
 | **Warren Hark** | In the southeast, farther south than Polly. |
 
-Talk to all four in any order. The dock scene must happen before these conversations count.
+Only conversations after the dock scene count. For all the clues, speak to each resident once in any order. To move on, you just need four conversations. You can ask Warren Hark in the southeast all four times.
 
 ### 12. Optional stops in Regull Port {#regull-detours}
 
-The last delivery of [The Messenger](quests.qmd#messenger-finish) is in the northeast after the lab rescue and previous deliveries. Find the green Slib in the southeast and return to the Abandoned House for its recipe. If you turned in the gloves, look southwest for [The Cursed Boots](quests.qmd#cursed-boots).
+The last delivery of [The Messenger](quests.qmd#messenger-finish) is in the northeast after the lab rescue and previous deliveries. Find the green Slib in the southeast and return to the Abandoned House for its recipe. If you’ve collected the gloves, look southwest for [The Cursed Boots](quests.qmd#cursed-boots).
 
 ### 13. Talk to Captain Gordon in the tavern {#emerald-next}
 
-Enter the tavern east of the town center. Look for **Captain Gordon** near the north side of its main room. Finish his explanation after talking to all four residents. The journal now sends you to the cave for proof.
+After the fourth conversation, enter the tavern east of the town center. Talk to **Captain Gordon** near the north end of the main room. He’ll explain why he won’t sail, and your journal will direct you to the cave for proof.
 
 ## The cave and the voyage {#ocean}
 
@@ -683,11 +713,11 @@ Enter the tavern east of the town center. Look for **Captain Gordon** near the n
 
 ### 1. Prepare in Regull Port {#ocean-preparation}
 
-Check that you have the captain’s request. Bring supplies to heal, revive and clear Blind. For the [boots request](quests.qmd#cursed-boots), turn in the gloves first and speak to the requester in the southwest part of the port.
+Once you’ve accepted the captain’s request, stock up on supplies to heal, revive and clear Blind. If you want the [boots request](quests.qmd#cursed-boots), collect the gloves in Artellus before speaking to the requester in the southwest of the port.
 
 ### 2. Find the cave north of the port {#infested-entry}
 
-Leave Regull Port by the south exit. Head north and slightly east on the world map. The first part of the cave has a regular Behemoth.
+Leave Regull Port by the south exit and head north and slightly east on the world map. You can find a regular Behemoth in the first area of the cave.
 
 ### 3. Get a Behemoth Claw {#behemoth-proof}
 
@@ -695,19 +725,25 @@ Fight regular Behemoths until one drops a **Behemoth Claw**. A **Behemoth Horn**
 
 ### 4. Choose an optional branch {#infested-branches}
 
-The deeper north section holds the Dark Behemoth and the spirit for the boots request. The Fire Realm has a separate route. The first area's north exit leads to a smaller cave that contains one Fire Realm switch. The entrance area’s east exit leads to the middle area. From there, go north for the Dark Behemoth, boots spirit and another switch, or east for the Fire Realm door. To leave the cave from the deep area, go south, west, then south.
+Take the first area’s north exit for a small cave with a Fire Realm switch. For the deeper routes, leave the first area to the east instead.
+
+From the middle area, go north for the Dark Behemoth, the boots spirit and another switch, or east for the Fire Realm door. To get out from the deep northern area, go south, west, then south.
 
 ### 5. Fight the Dark Behemoth for Orichalcum {#dark-behemoth}
 
-The Dark Behemoth is northeast in the deeper area, beyond the boots spirit. Bring revival, group healing and cures for Sleep and Confusion. Light and Synth light are effective. **Chant** warns of **Meteor**, a multi-hit party attack; check the turn order so Guard is still active when it lands. A teammate can restore Su’s MP while he heals or attacks. Victory yields **one Orichalcum, one Behemoth Horn and one Behemoth Claw**. The Orichalcum request and Wishing Star each consume their own piece. To fight it again, exit south into the middle area, then return through that area’s north passage. Heal and restock between attempts; switching maps won’t heal the party. To replenish ore instead, see [how mining nodes refresh](equipment.qmd#mythril-refining).
+Look for the Dark Behemoth in the northeast of the deeper area, farther north than the boots spirit. Light and Synth light work well here. Bring ways to revive allies, heal the party and cure Sleep and Confusion. When you see **Chant**, check the turn order so Guard is still active when **Meteor** hits the whole party multiple times. A teammate can restore Su’s MP while he heals or attacks.
+
+A win gives you **one Orichalcum, one Behemoth Horn and one Behemoth Claw**. The Orichalcum request and Wishing Star each use a separate piece. For another fight, leave south to the middle area and come back through its north exit. Check supplies and heal between attempts, since changing maps won’t restore the party. For ore, see [how mining nodes refresh](equipment.qmd#mythril-refining).
 
 ### 6. Find the boots spirit {#infested-boots}
 
-From the starting area go east once, then north into the deeper portion. The spirit is toward the southwest there. Win and return to the quest giver in the southwest of Regull Port for the **Punishing Boots**. On the middle of the west side of the deep area, north of the spirit, mine the Mythril node to obtain ore and the recipes for the ingot and crystal. You can mine it without fighting the Dark Behemoth.
+The spirit only appears once you’ve accepted the boots quest in Regull Port. Go east from the entrance area, then north into the deeper section. Defeat the spirit in the southwest and return to the quest giver in southwest Regull Port for the **Punishing Boots**.
+
+North of the spirit, midway up the west side of the deep area, you can mine Mythril for ore and the ingot and crystal recipes without fighting the Dark Behemoth.
 
 ### 7. Find the Fire Realm entrance {#infested-fire}
 
-Activate the switches in the northeast of the entrance area, toward the northeast of the little cave reached by its north exit, and in the northeast of the deeper area. From the middle area, go east and interact with the door near the northeast of that branch. Leave switches that are already active alone. See the [Fire Realm route](exploration.qmd#fire).
+Turn on all three switches. Look in the northeast of the entrance area, near the northeast corner of the small cave to its north, and in the northeast of the deep area. Leave any active switches on. Then go east from the middle area and interact with the door near the northeast corner of that branch. See the [Fire Realm route](exploration.qmd#fire).
 
 ### 8. Finish cave requests in town {#ocean-revisits}
 
@@ -715,15 +751,17 @@ Check your Claw before returning to the captain. If you fought the boots spirit,
 
 ### 9. Show Captain Gordon the Claw {#behemoth-voyage}
 
-Return to Captain Gordon **inside the tavern**. Even though the log mentions both items, you only need a **Behemoth Claw**. It stays in your inventory after he checks it.
+Go back **inside the tavern** and show Captain Gordon a **Behemoth Claw**. The journal also mentions a Horn, but Gordon only checks for the Claw and lets you keep it.
 
 ### 10. Board from the northwest dock {#ocean-departure}
 
-Heal, restock, and then talk to Gordon beside the large ship at the northwest dock. **Yes.** starts the voyage and leads to a fight. Choose **I need more time.** to keep exploring first.
+Heal and restock before talking to Gordon beside the large ship at the northwest dock. Choose **Yes.** to set sail and face the next fight, or **I need more time.** to keep exploring.
 
 ### 11. Defeat the Sea Demon {#sea-demon}
 
-Break its starting barrier with attacks other than wind, light or their Synth equivalents. If **Regenerate** is undoing your damage, check your weapon, SP and core setup. Heal or revive while the enemy is submerged. **Ink Blast** can blind the party; use Eyedrops or an equivalent cure.
+While the Sea Demon’s opening barrier is up, avoid wind, light and their Synth equivalents. If **Regenerate** keeps undoing your damage, check your weapons, SP and cores. When the Sea Demon dives, use the time to heal, revive allies or clear the Blind from **Ink Blast** with Eyedrops or another cure.
+
+The Sea Demon drops **five Water Essences, three Mythril Ore, one Mythril Bar and the Regen Core Recipe**. Save the ore and bar if you’re planning to craft an ultimate weapon.
 
 ### 12. Disembark at Arcius {#ocean-arrival}
 
@@ -745,15 +783,17 @@ From the ship, take the southwest exit to the world map. Go southeast to the cen
 
 ### 2. Speak to the father in Snowbell Village {#snowbell-father}
 
-Talk to the family in the house near the northwest side. After the treatment scene, hear the request to search for the villagers. The empty house to its right is available for rest. Inspect the resting spot on the north side and choose **Get some rest**.
+Visit the family in the northwest house. After treatment, the father asks you to search for the villagers and offers you the empty house next door to the right. To rest there, inspect the spot on the north side and choose **Get some rest**.
 
 ### 3. Search the camps {#snowbell-camps}
 
-Leave Snowbell by the south exit. At the camp northwest of the village, speak to the wounded man in the center. For the other rescues, find the mother and child at the camp south of the ship landing, and the injured woman just east of center at the far southeastern camp. Finish each rescue conversation before leaving the camp to the south.
+Leave Snowbell to the south and head for the camp northwest of the village. Speak to the wounded man in the center so he can tell you about the ruins when you visit him back home.
+
+For the optional rescues, visit the camp south of the ship landing for the mother and child and the far southeastern camp for the injured woman just east of center. Finish each rescue conversation before leaving by the south exit.
 
 ### 4. Return to the eastern house {#villagers-ruins}
 
-In Snowbell, the man from the northwest camp waits on the west side **inside the house southeast of the empty house**. Speak to him to learn about the ruins to the east. This opens the Lost City on the world map.
+In Snowbell, enter **the house southeast of the empty house**. The man you rescued at the northwest camp is on the west side of the room. Ask him about the ruins to open the Lost City on the world map to the east.
 
 ### 5. Activate both mechanisms in Lost City Arcius {#arcius-city-panels}
 
@@ -766,22 +806,24 @@ Use the large central door after both are activated.
 
 ### 6. Optional: the four knight trials {#arcius-knights}
 
-After the relic rescue, return through the central door and the hall’s north door. Step onto the floor mechanism at the far north of the main chamber. Back in the city, a passage at the north of either northern building now leads to the Lost Ruins. Read the central tablet. Complete the four solo battles from left to right: Alpha, Beta, Gamma, Delta. Your party rejoins outside each room; heal between fights. After the fourth, inspect the orb at the north end for the **Alpha’s Bond Recipe**.
+After the relic rescue, return through the central door and the hall’s north door. Step on the floor mechanism at the far north of the main chamber. Back in the city, take the passage at the back of either northern building to the Lost Ruins.
+
+Read the central tablet, then tackle the solo battles from left to right in the order Alpha, Beta, Gamma, Delta. Your companions rejoin you outside each room, so take time to heal between fights. Bring Echo Drops or a Remedy for **Delta’s Silence** if you rely on healing spells. After the fourth trial, inspect the orb at the north end for the **Alpha’s Bond Recipe**.
 
 ### 7. Find the two switches for the north door {#arcius-ruins-hall}
 
-The main hall’s north door takes one switch on each side. Step on the floor mechanisms to make the blocks movable. In each room, slide the B block onto the gold target, then use the switch beyond the opened gate.
+Before leaving the main hall, step on the floor mechanism in its southwest corner to activate block A in the west room. On each route, slide block B onto the gold target to open the gate behind the block room. Go through and flip the switch beyond it. The main hall’s north door needs both switches.
 
 ### 8. Open the west route {#arcius-west-lever}
 
 1. Take the hall’s west exit and step on the mechanism in the northwest of the large room.
-2. Use that room’s more northerly east exit. Step on the second mechanism in the northeast, then return west.
-3. Take the more southerly east exit into the block room. Use the [west sequence](#q16-west-reference).
+2. Of the two exits on the east wall, take the northern one first. Step on the mechanism in the northeast to activate block B in the east room, then return west.
+3. Take the southern of the two east exits into the block room and follow the [west sequence](#q16-west-reference).
 4. Continue east through the opened gate and activate the switch west of center on the north side. Retrace your steps to the hall.
 
 ### 9. Open the east route {#arcius-east-lever}
 
-From the hall, go east through the block room, then east again. Step on the floor mechanism in the southwest of the switch room. Return west to push the blocks, then go east again through the opened gate. Activate the switch west of center on the north side, and return west twice to the hall.
+Head east through the block room to the switch room. Step on the southwest floor mechanism to activate block A, then backtrack west to solve the block puzzle. Go east again and pass through the open gate. Flip the switch just west of center on the north side, then go west twice to return to the hall.
 
 ### 10. Push the two sets of blocks {#dual-block-rooms}
 
@@ -804,15 +846,15 @@ B starts southeast of the target; A starts nearby to its east. **A down (3) → 
 
 ![East block room and target](assets/q16-blocks-east-en.svg){width=320 fig-alt="A and B start on the same row, with A to the right of B. The gold target is northeast of B."}
 
-A and B start on the same row, with A to the right of B. The gold target is northeast of B. **A right (3) → B right (7) → B up (2) → B left (4).** A stops B at the right position on its second move. Return to the switch room once B is on the gold target.
+A starts to the right of B on the same row, with the gold target northeast of B. **A right (3) → B right (7) → B up (2) → B left (4).** The first move puts A in position to stop B as it slides right. Once B reaches the target, return to the switch room.
 
 ### 11. Open the hall’s north door {#arcius-inner-door}
 
-After activating both far-room switches, interact with the north door from the main hall. Heal now. Moving past the middle of the chamber starts the relic scene and returns you to the city for a battle.
+With both switches on, open the north door in the main hall. Heal before crossing the middle of the chamber, since the relic scene takes you straight back to the city for a fight.
 
 ### 12. Defeat Darkspore Drey {#later-drey}
 
-This encounter requires a victory. Light and Synth light work well; dark is less effective. Afterward, you return to the house in Snowbell. The **Corrupted Blade** absorbs dark but drains HP while equipped.
+You need to win this time. Light and Synth light work well against Darkspore Drey, while dark is less effective. Afterward, you return to the house in Snowbell. If you equip the **Corrupted Blade**, it absorbs dark but drains HP.
 
 ### 13. Finish the scene outside Snowbell {#arcius-story-return}
 
@@ -820,7 +862,11 @@ Follow the conversation out of the house and finish the scene with the castle in
 
 ### 14. Before sailing {#arcius-late-tasks}
 
-The house to the right of the empty house now offers [Union Link](quests.qmd#union-link). A soldier southeast of the center of Regull Port offers [The King’s Request!](quests.qmd#the-kings-request). Both are available after the sky scene. If you rescued the mother and child, check the chest in the northeast part of their southwest house for the **Water Bangle**. If you rescued the woman in the southeast camp, talk to her by the grave east of Snowbell for the **Hydro Core Recipe**. The newly open southeast house also has a **Water Gem** in a chest east of the north side. The father’s house, left of the empty house, sells [ores and elemental essences](equipment.qmd#snowbell-materials) after the rescue request. To unlock [the third scene](memories.qmd#third-scene), win Union Link, finish and turn in both branches of The King’s Request!, then rest at the empty house in Snowbell.
+Once the castle appears in the sky, visit the house to the right of the empty house for [Union Link](quests.qmd#union-link). In Regull Port, speak to the soldier southeast of the town center for [The King’s Request!](quests.qmd#the-kings-request).
+
+If you rescued the mother and child, open the chest in the northeast corner of their house in southwest Snowbell for the **Water Bangle**. If you rescued the woman in the southeast camp, speak to her by the grave east of Snowbell for the **Hydro Core Recipe**. The newly opened southeast house has a **Water Gem** in a chest toward the east end of the north wall.
+
+After you accept the rescue request, the father’s house to the left of the empty house sells [ores and elemental essences](equipment.qmd#snowbell-materials). For [the third scene](memories.qmd#third-scene), win Union Link and finish the conversation after the fight. You also need to complete both branches of The King’s Request! and report back to the soldier. Then rest in Snowbell’s empty house.
 
 ## Fortress of Souls and the ending {#finale}
 
@@ -838,11 +884,13 @@ If you want the Snowbell scene, finish the [two late quests and rest](#arcius-la
 
 ### 2. Sail to the Volcanic Lands {#volcanic-sailing}
 
-Speak to **Captain Gordon** on the deck at Arcius or at the northwest dock in Regull Port. At Arcius, you may need to finish his new destination conversation and ask again. Choose **Sail to Volcanic Lands**. Leave the deck southwest and head southeast on the world map toward the ravine by the floating castle.
+Choose **Sail to Volcanic Lands** when speaking to **Captain Gordon** on the deck at Arcius or at the northwest dock in Regull Port. If he introduces the new destination at Arcius, speak to him again for the sailing options. Choose **Stay** or cancel to remain where you are.
+
+On arrival, leave the deck to the southwest and head southeast toward the ravine by the floating castle.
 
 ### 3. Find the portal below the castle {#volcanic-approach}
 
-From the starting area take an east exit. Take the next area’s south exit, then the east exit, then the eastern exit nearer the north side. In the final area, walk east toward the castle and finish the party conversation. Interact with the portal that appears to the east and choose **Yes**.
+Take an east exit from the starting area, then go south, east and finally through the eastern exit nearer the north side. Walk east toward the castle until the party stops to talk. After the conversation, interact with the portal that appears to the east and choose **Yes**.
 
 ### 4. Collect the orbs on the way to the first hall {#castle-ending}
 
@@ -852,40 +900,50 @@ After meeting Lucis, inspect the orb north of the center of the entrance hall. G
 
 ![Which five spots to press on a fresh puzzle](assets/q17-nine-grid-en.svg){width=320 fig-alt="From a fresh grid, press each of the four corners and the center once."}
 
-A switch flips itself and the adjacent switches up, down, left and right. Starting from untouched, press **upper left, upper right, center, lower left, lower right**, once each. Leaving the room does not reset the board. If you remember earlier presses, repeat them to undo them. Go north after the door opens and collect the orb before returning south to the hall.
+Each press flips that switch and its neighbors directly above, below, left and right. On a fresh board, press **upper left, upper right, center, lower left, lower right** once each. Leaving the room won’t reset the switches. If you remember which ones you’ve pressed, repeat those presses to undo them.
+
+Once the door opens, go north and collect the orb that opens the hall’s west route, then return south to the hall.
 
 ### 6. Take the northeast orb and head west {#fortress-second-hall}
 
-From the first hall, enter the northeast room and collect the orb at its north end. Then take the west exit of the hall into the long corridor and continue north. The northeastern orb opens the corridor’s middle door.
+Before leaving the first hall, enter the northeast room and collect the orb at its north end. This opens the middle door in the long corridor west of the hall. Return to the hall, take the west exit and follow the corridor north.
 
 ### 7. Two optional rooms {#fortress-detours}
 
-The orb in the small northwest room off the west corridor opens the north room of the first hall, where the chest holds the **Dark Pendant**. The northwest room of the first hall is separate: it shuts behind you, and you must defeat the enemies at its north portal to reopen it.
+For the **Dark Pendant**, take the orb from the small northwest room off the west corridor. Back in the first hall, open the north room and check its chest.
+
+The northwest room off the first hall traps you inside. To reopen the exit, go to the portal at the north end and win the fight.
 
 ### 8. Take three orbs and step on the northeast panel {#fortress-four-branches}
 
-From the second hall, go to the northwest, southwest and southeast side rooms. Collect their orbs at their far ends to open the three doors on the central route. In the northeast side room, step on the floor mechanism at the eastern end. It opens a door you passed in the west corridor.
+In the second hall, collect the orbs at the far ends of the northwest, southwest and southeast rooms to open the three doors on the central route. The floor mechanism at the east end of the northeast room opens a door back in the west corridor, so step on it before leaving.
 
 ### 9. Return south to the room off the west corridor {#fortress-inner-floor}
 
-From the second hall, leave south and go down the corridor to the west door toward its southern end. Inside, use the outside passages to collect the **south, north and east orbs**; you may also collect the west one. Go north from the central south passage and **step onto the central floor switch**. Return to the second hall and interact with the farthest north door.
+Leave the second hall to the south and look for a door on the west wall near the far end of the corridor. Inside, follow the outer passages to collect the **south, north and east orbs** in any order. The west orb is optional.
+
+Approach from the south and **step onto the central floor switch**. Return to the second hall and interact with the door at the far north end.
 
 ### 10. Save before the two fights {#fortress-last-save}
 
-A save crystal is to the right in the long corridor, and a campfire is nearby on the left. Rest with a **Camping Kit** or heal with what you have, then check equipment and save. Bring enough supplies for both fights. The second starts immediately, with the HP, MP, AP and items you have left. For group healing, use **Synth** with a High Potion and Purified Water to heal surviving allies. Proceed through the north exit and advance past the next room’s entrance to start the sequence.
+In the long corridor, the save crystal is on the right and the campfire is on the left. Rest with a **Camping Kit** or heal with what you have, then check your equipment and save.
+
+The second fight starts with whatever HP, MP, AP and items you have left from the first, so keep some High Potions and Purified Water in reserve. Use **Synth** to combine one of each and heal all surviving allies. When you’re ready for both fights, leave to the north and walk past the next room’s entrance.
 
 ### 11. Fight Mortimus and his two allies {#fortress-mortimus}
 
-Use light or Synth light if you have it. **Mortimus** redirects damage to the other enemies while they are alive and can revive them. Take them down, use the opening to attack Mortimus, and keep healing available for the next fight.
+While his allies are alive, **Mortimus** redirects damage to them. All three start with protection against light and Synth light. Break each ally’s barrier with other attacks, then switch to light or Synth light when the protection wears off. Once both allies are down, focus on Mortimus before he can revive them. Save some healing supplies for the next fight.
 
 ### 12. Fight the Catalyst Demon {#catalyst}
 
-The Catalyst Demon drains HP with physical attacks and can heal through **Regenerate**. It can add **5,000 BP** to a barrier that is still up and restore elemental protection. Use an unprotected element and wait for the protection icon to clear before switching back. If your healer is silenced, use **Echo Drops** or **Remedy** to restore their spells, including spells granted by healing cores. Near the end, the dialogue revives fallen allies and adds only **1 HP per character**, with no MP, AP, or item refill. Follow the directional prompts and finish the scene through the victory screen.
+The Catalyst Demon drains HP with physical attacks and can gain **Regenerate** from **Transendance**. **Heaven's Cradle** can add **5,000 BP** to its existing barrier and restore elemental protection. Break the barrier with attacks it doesn’t resist and watch for the protection icons to disappear before switching to Synth elements.
+
+If a healer is silenced, use **Echo Drops** or **Remedy** to restore their spells, including any granted by cores. Near the end, the party’s dialogue revives fallen allies and adds just **1 HP per character**. You won’t regain MP, AP or items. Follow the directional prompts until you reach the victory screen.
 
 <details id="final-chain-sample">
 <summary>Example: supplies used across both final battles</summary>
 
-This level-60 party had 59 SP each and 12 equipped cores. They started at 0 AP, with no ultimate weapons or ability from Snowbell's third scene. They beat Mortimus in 28 turns. Their 72-turn Catalyst Demon win was a retry from the end of the first battle, with the same HP, MP, AP and items.
+In this example, each party member was level 60 with 59 SP. The party had 12 cores equipped and started at 0 AP, with no ultimate weapons or ability from Snowbell’s third scene. Mortimus took 28 turns. The 72-turn win against the Catalyst Demon was a retry from the end of that first fight, preserving the same HP, MP, AP and inventory.
 
 | Supplies used | First battle | Second battle | Total |
 |---|---:|---:|---:|
@@ -896,7 +954,7 @@ This level-60 party had 59 SP each and 12 equipped cores. They started at 0 AP, 
 | Remedy | 0 | 2 | 2 |
 | Elemental Essences | 0 | 3 of each of six elements | 18 |
 
-Su went down in the second fight, and Lex brought him back with Revival Water. All four finished alive. The run used help with directional inputs.
+When Su went down in the second fight, Lex brought him back with Revival Water and all four survived. This example used assistance with directional inputs.
 
 Replacing these supplies would cost about **19,254 Gold**. [Rest and save before entering](#fortress-last-save).
 
@@ -904,23 +962,25 @@ Replacing these supplies would cost about **19,254 Gold**. [Rest and save before
 
 ### 13. Save after the ending {#finale-credits-save}
 
-Watch the credits and epilogue to receive the **Memory Stone** if you do not already have it. Choose **Yes** at the save prompt. Select a slot and use **Save**; use a different slot to keep your pre-fight save.
+If you don’t already have the **Memory Stone**, you’ll receive it after the credits and epilogue. Choose **Yes** at the prompt, select a slot and press **Save**. To keep your pre-fight save, use a different slot.
 
 ### 14. Continue after the ending {#finale-after-clear}
 
-Load the save from **Continue**. At the crystal you can [replay scenes with the Memory Stone](memories.qmd#ending). Going north starts the final encounter again. To leave, heal first if necessary, since saving and replaying scenes do not replenish your resources.
+Choose **Continue** and load your postgame save. At the crystal, you can [replay scenes with the Memory Stone](memories.qmd#ending). Go north to fight the final battles again or south to leave. Check your health first, since neither saving nor replaying scenes will refill your resources.
 
 1. From the crystal corridor, go south through the second hall and through the south exit of the west corridor to the first hall.
 2. Go south from the first hall, then south through the corridor where you collected two orbs. Inspect the portal on the south side of the entrance hall.
 3. At the ravine, take the lower-left path around the rock pillars to the west exit. Then take the exits **west, north, west, west** to the world map.
-4. On the world map, head northwest to the ship. Ask Captain Gordon to **Sail to Regull Port** or **Sail to Arcius**.
+4. Head northwest on the world map to the ship and ask Captain Gordon to **Sail to Regull Port** or **Sail to Arcius**.
 
 There is a save crystal in the Regull Port tavern. If **Save** is disabled in the menu, interact with the crystal to save.
 
 ## Journal, controls and task hints {#basics}
 
-When a destination is open but the journal still shows the previous quest, check for a conversation or scene at the place you just left. 
+If you’ve reached the next area but the journal still lists your previous quest, go back and check for a conversation or scene at the last stop.
 
 ### Quest Assist shortcuts {.unlisted #quest-assist}
 
-On a map where you can move freely, **H** opens or closes the hint panel. Use **Tab** with it open to cycle through available targets; **N** toggles navigation. To choose an accepted quest directly, use **Quest → Available → Track this quest**. A gold ring marks where to stand for a block push; face the white arrow, interact once, and let the block stop.
+On a map where you can move freely, press **H** to open the hint panel and **Tab** to cycle through available targets. Press **H** again to close it. **N** toggles navigation. To track an accepted quest, choose **Quest → Available → Track this quest**.
+
+For block puzzles, stand in the gold ring and face the direction of the white arrow. Interact once and wait for the block to stop before moving.

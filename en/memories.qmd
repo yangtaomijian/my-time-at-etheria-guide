@@ -3,7 +3,7 @@ title: Scenes and Memories
 description: Unlock Snowbell's extra scene, save after the ending, and replay a scene with the Memory Stone.
 ---
 
-Want to see Snowbell's extra scene? Finish the two late-game quests below. If you've already beaten the game and want to watch a scene again, use the **Memory Stone** at a save crystal.
+You can see Snowbell’s extra scene before the ending by completing two late-game quests and resting in the village. To watch a scene again after the ending, use the **Memory Stone** at a save crystal.
 
 ::: {.preview-note}
 [Unlock the third scene](#third-scene) · [Save and replay after the ending](#ending)
@@ -15,40 +15,44 @@ Want to see Snowbell's extra scene? Finish the two late-game quests below. If yo
 | --- | --- | --- |
 | Memory 1 | The main-story campsite scene in the forest | Have the Memory Stone. |
 | Memory 2 | The main-story scene in your new home | Have the Memory Stone. |
-| Memory 3 | The optional scene in Snowbell Village | See the scene first, then use the Memory Stone. |
+| Memory 3 | The optional scene in Snowbell Village | Finish the scene and the conversation afterward on this save, then use the Memory Stone. |
 
 ### Snowbell Village's third scene {#third-scene}
 
-Once you've [returned to Snowbell in Q16](journey.qmd#arcius-story-return) and watched the scene outside, you can take on these two quests:
+Once you’ve [returned to Snowbell in Q16](journey.qmd#arcius-story-return) and watched the scene outside, you can do the two quests in either order. If you’ve already rested here, you can come back after finishing both.
 
-1. Finish [Union Link](quests.qmd#union-link): defeat Garet in Elm Village and watch the conversation afterward.
-2. Finish [The King's Request!](quests.qmd#the-kings-request): win both the portal and arena battles, then **report back to the soldier in Regull Port**.
-3. Go back to the house in Snowbell Village where you usually rest. Interact with the rest spot, talk to Garet, and choose **Get some rest**. Stay for the conversation after the scene.
+1. To finish [Union Link](quests.qmd#union-link), defeat Garet in Elm Village and watch the conversation afterward.
+2. For [The King's Request!](quests.qmd#the-kings-request), win the portal fight and the Battle Arena’s Special Challenge in either order, then **report back to the soldier in Regull Port**.
+3. Return to the house in Snowbell Village where you usually rest and interact with the rest spot. Choose **Get some rest** when Garet asks, then stay for the conversation after the scene.
 
-**Getting the usual rest scene?** Make sure you beat Garet, finished both branches of The King's Request! and handed it in. Then check you're in the right house. You can see the scene before the ending without crafting any ultimate weapons.
+**Getting the usual rest scene?** Check that you’re in the right house and that both quests are complete. If you’ve already won the portal and arena battles, make sure you also reported back to the soldier. You can see this scene without crafting any ultimate weapons.
 
 [Both late-game quests](quests.qmd#late) · [Ultimate weapons](equipment.qmd#ultimate)
 
 #### Learn Synth Soul Breaker {#third-scene-reward}
 
-Watch the scene and the conversation afterward to teach Drey **Synth Soul Breaker**, a four-person ability. Replaying Memory 3 won't teach it again. See [Synth Soul Breaker](equipment.qmd#soul-breaker) for the AP cost and directional inputs. The final battle's scripted finishing move is separate.
+Drey learns **Synth Soul Breaker** at the end of the conversation after the Snowbell scene. Replaying Memory 3 won’t teach it again. To use [Synth Soul Breaker](equipment.qmd#soul-breaker) in a regular battle, check that all four party members can act and have enough AP, then follow the directions on screen. The scripted finishing move in the final battle has its own trigger.
 
 ### Save and replay after the ending {#ending}
 
-Win the final battle, then watch the credits and epilogue to get the **Memory Stone** if you don't already have it. At the save prompt, choose **Yes**. You return to the crystal in the Fortress of Souls. Select a slot, then choose **Save** on the right. Use a separate slot to keep a save from before the final battle. Choosing **No** returns you to the title screen.
+After the final battle, watch the credits and epilogue to receive the **Memory Stone** if you don’t already have one. Choose **Yes** at the save prompt to return to the crystal in the Fortress of Souls. Pick a different slot if you want to keep your pre-battle save, then select **Save** on the right to write the new one. Choosing **No** at the prompt takes you straight to the title screen.
 
-**To continue later:** At the title screen, select **Continue**, choose the completed save and select **Load → Yes**. Wait for the screen to fade in at the fortress crystal, then check your bag for the Memory Stone and your journal for Q17. If the save screen stays open after you save, use **Cancel** to close it.
+After saving, press **Esc** to close the slot list. **To continue later**, select **Continue** on the title screen, choose your completed save and select **Load → Yes**. Once you’re back at the fortress crystal, check your bag for the Memory Stone and your journal for Q17.
 
-**To replay a scene:** Face the crystal and choose **Memory Stone**, then **Memory 1**, **Memory 2**, or **Memory 3**. Missing Memory 3? Check that you watched the extra Snowbell scene on this save. Use the **Memory Stone** item, not the **Memory Soulstone** you can equip. When the replay ends, you'll be back at the crystal.
+**To replay a scene**, face the crystal, select **Memory Stone** and choose **Memory 1**, **Memory 2**, or **Memory 3**. If the third option is missing, check whether you’ve seen the extra scene in Snowbell on this save. The crystal uses the **Memory Stone** in your bag. The similarly named **Memory Soulstone** is Drey’s starting equipment. You’ll return to the crystal when the scene ends.
 
-**To revisit towns:** Check your HP, MP and supplies: saving and replaying do not restore them. You can still run into enemies on the way, and trying to flee may fail. Follow the [route south out of the fortress and back to Regull Port](journey.qmd#finale-after-clear). Going north from the crystal takes you into the final battle again. In Regull Port, you can save at the crystal in the tavern: choose **Yes**, select a slot, then select **Save**. If Save is greyed out in the menu, return to the crystal. Saving there costs no lodging fee and does not restore the party.
+**Pressing Esc in the list of Memories starts Memory 2.** To leave the crystal without watching a scene, choose **No** at the save prompt before opening the list.
 
-If you already have a Memory Stone, beating the final battle again may not show the Q17 completion notice a second time.
+**To revisit towns**, follow the [route south out of the fortress and back to Regull Port](journey.qmd#finale-after-clear). Heading north from the crystal starts the final battle again. Check your HP, MP and supplies before leaving, since saving and replaying won’t restore them and you may have trouble fleeing on the way.
+
+If Save is greyed out when you reach port, use the tavern crystal. Choose **Yes**, pick a slot and select **Save**. Saving there is free and won’t heal your party.
+
+If you already have a Memory Stone, beating the final boss again won’t complete Q17 a second time or give you another stone.
 
 <details id="postclear-loop-sample">
 <summary>Example: saving, reloading, replaying and returning to port</summary>
 
-In one run, the party kept its items, HP, MP, AP and puzzle progress after reloading the completed save and replaying **Memory 2**. On the way back south, some failed attempts to flee meant using one **High Potion** and one **Purified Water**. The party saved at the Regull Port tavern without fighting the final battle again.
+In a browser run with the earlier story and puzzle progress set up in advance, the party kept its items, HP, MP, AP and puzzle progress after reloading and replaying **Memory 2**. A few attempts to flee failed on the way south, so the party used one **High Potion** and one **Purified Water** before reaching the Regull Port tavern and saving there. The party never had to fight the final battle again.
 
 </details>
 

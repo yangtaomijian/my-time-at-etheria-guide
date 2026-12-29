@@ -3,11 +3,11 @@ title: Equipment & Crafting
 description: Find recipes and materials, install cores, cook meals and prepare for fights.
 ---
 
-Looking for a piece of gear? Start with its recipe. If a spell isn't showing up, check [how to install a core](#core-install). For help surviving heavy hits, see [barriers](#barrier-cores).
+Use the weapon and armor tables to find a recipe and check its ingredients. If you’ve made the gear but a spell is missing, check [how to install a core](#core-install). To protect a character from heavy hits, see [barriers](#barrier-cores).
 
 ## Gear to pick up along the way {#equipment-route}
 
-Choose upgrades for the characters who need them most. If another recipe calls for your old weapon, [keep a spare](#old-weapons).
+Before you sell an old weapon, see whether you need it for an upgrade. If you’re still using it, [keep a spare](#old-weapons) so you can put the original back in your inventory when it’s time to craft.
 
 | Story progress | Useful pickups |
 | --- | --- |
@@ -19,7 +19,7 @@ Choose upgrades for the characters who need them most. If another recipe calls f
 
 ## Weapons and upgrades {#weapon-index}
 
-Drey uses swords, Garet greatswords, Lex claws and Su jewels. The AP column shows how much extra AP the weapon adds to normal attacks. A weapon slot can't hold a Magic Core.
+Drey uses swords, Garet uses greatswords, Lex uses claws and Su uses jewels. The AP column shows how much extra AP a normal attack earns with that weapon. All slots in these tables take Weapon Cores. For Magic Cores, check your armor and accessories.
 
 ### Drey: swords {#swords}
 
@@ -33,7 +33,7 @@ Drey uses swords, Garet greatswords, Lex claws and Su jewels. The AP column show
 | Ancient Blade | North end of the stump in [Emerald Garden](journey.qmd#emerald) (Q14). | **Simple Blade×1**, Gold Bar×5, Diamond Ore×5, Mythril Ore×5 | +8 / 2 |
 | Alpha's Bond | [Orb past the four knight trials](#alpha-bond), after the Q16 rescue. | Fire Gem×5, Light Essence×20, Mythril Crystal×1, Adamantite×1 | +10 / 5 |
 
-The Iron Sword has three slots and the Ancient Blade has two. Save a Simple Blade for the upgrade even though it has no slots of its own.
+The Iron Sword has three slots and the Ancient Blade has two. If you plan to make the Ancient Blade, hold on to your Simple Blade even though it has no slots. Crafting the upgrade consumes it.
 
 ### Garet: greatswords {#greatswords}
 
@@ -46,7 +46,7 @@ The Iron Sword has three slots and the Ancient Blade has two. Save a Simple Blad
 | Chimera Claymore | North end of the main path through [the canyons](journey.qmd#artellus) (Q13). | **Claymore×1**, Diamond Bar×1, Fire Shard×5, Chimera Fang×1 | +7 / 3 |
 | Omega's Wish | [Defeat Garet in Union Link](#omegas-wish), late game. | Earth Gem×5, Light Essence×20, Mythril Crystal×1, Adamantite×1 | +10 / 5 |
 
-If you can, make a Claymore before heading into the canyons. The Chimera Claymore recipe uses both that finished Claymore and a Chimera Fang.
+If you make a Claymore before heading into the canyons, you can use it for the Chimera Claymore upgrade once you find the recipe and a Chimera Fang.
 
 ### Lex: claws {#claws}
 
@@ -60,7 +60,7 @@ If you can, make a Claymore before heading into the canyons. The Chimera Claymor
 | Beastly Claws | On the north side of a house in western [Regull Port](journey.qmd#emerald) (Q14). | **Claws×1**, Behemoth Claw×3, Behemoth Horn×3, Mythril Ore×5 | +7 / 4 |
 | Loyal Link | [Medal Shop after accepting the King’s request](#loyal-link), 750 medals. | Wind Gem×5, Red Halo×10, Mythril Crystal×1, Dark Matter×1 | +10 / 5 |
 
-Beastly Claws require three claws and three horns from Behemoths. See [where to get more](#behemoth-materials), and keep one set of basic Claws for the recipe.
+Save a set of basic Claws for Beastly Claws. You’ll also need three claws and three horns from Behemoths. If the captain has already checked your claw, you can still use it for crafting. See [where to get more](#behemoth-materials).
 
 ### Su: jewels {#jewels}
 
@@ -73,7 +73,7 @@ Beastly Claws require three claws and three horns from Behemoths. See [where to 
 | Vibrant Jewel | North of the [deep Infested Cave](journey.qmd#infested-boots) (Q15). | Gold Bar×2, Diamond Ore×5, Mythril Ore×5 | +7 / 3 |
 | Wishing Star | [First portal reward](#wishing-star), late game. | Water Gem×5, Red Halo×10, Mythril Crystal×1, Orichalcum×1 | +10 / 4 |
 
-For spells such as Gale or Bubble, give Su armor or an accessory with a Magic Core slot. Jewel slots take weapon cores.
+Su’s jewel slots take Weapon Cores. To cast Air Blast or Bubble Blast, put the Gale or Bubble Core in a Magic Core slot on armor or an accessory, then equip it on Su.
 
 ### Save these weapons for upgrades {#old-weapons}
 
@@ -85,37 +85,37 @@ For spells such as Gale or Bubble, give Su armor or an accessory with a Magic Co
 | Ancient Blade | One Simple Blade. |
 | Chimera Claymore | One Claymore. |
 
-Equipped weapons don't count toward a recipe. Swap to a spare to put the old weapon back in your inventory before crafting.
+Crafting only counts weapons in your inventory. If someone is still using the weapon you need, equip a spare first to put the old one back in your bag.
 
 ## Armor, shields and accessories {#armor-index}
 
-Use **Synthesize → Craft Armor**. Crafting takes the listed materials but no Gold, and you keep the recipe. When choosing gear for a spellcaster, check the number of Magic Core slots.
+Open **Synthesize → Craft Armor** to turn the listed materials into gear. You keep the recipe and pay no Gold for crafting. If you want to add spells, compare the number of Magic Core slots before choosing what to make.
 
 ### Body armor and robes {#body-armor}
 
 | Equipment | Recipe location | Materials per item | Magic Core slots |
 | --- | --- | --- | --- |
-| Cotton Warmers | Dhalium armor shop or Lemuria market (Q3 onward). | Cotton×5 | 1 |
-| Leather Armor | Dhalium armor shop or Lemuria market (Q3 onward). | Leather×5 | 1 |
-| Bronze Vest | Windmill Village Item Store or Lemuria market (Q5 onward). | Bronze Ore×5, Cotton×2, Leather×1 | 2 |
+| Cotton Warmers | Dhalium armor shop from Q3, or later at Lemuria market. | Cotton×5 | 1 |
+| Leather Armor | Dhalium armor shop from Q3, or later at Lemuria market. | Leather×5 | 1 |
+| Bronze Vest | Windmill Village Item Store from Q5, or later at Lemuria market. | Bronze Ore×5, Cotton×2, Leather×1 | 2 |
 | Sturdy Armor | Lemuria market materials stall (Q6 onward). | Iron Ore×5, Wool×2 | 1 |
-| Gold Plated Armor | Artellus arms and armor shop or Regull Port stall (Q13 onward). | Gold Bar×2, Iron Bar×1, Diamond Ore×5 | 2 |
+| Gold Plated Armor | Artellus arms and armor shop from Q13, or later at the Regull Port stall. | Gold Bar×2, Iron Bar×1, Diamond Ore×5 | 2 |
 | Knight's Armor | Regull Port stall (Q14). | Iron Bar×2, Gold Bar×2, Diamond Bar×3, Mythril Ore×5 | 3 |
 | Ancient Armor | Merchant in the Snowbell Village house with the father and son, after the Q16 rescue. | Diamond Crystal×2, Mythril Crystal×2, Dark Essence×20, Light Essence×10 | 4 |
 | Silk Robe | Lemuria market materials stall (Q6 onward). | Silk×5, Rope×1 | 2 |
-| Battle Robe | Lemuria market materials stall or several armor shops later on (Q6 onward). | Wool×3, Silk×3, Cotton×3, Rope×1 | 2 |
+| Battle Robe | Lemuria market materials stall from Q6, or later at several armor shops. | Wool×3, Silk×3, Cotton×3, Rope×1 | 2 |
 | Mage's Mantle | Balora armor shop (Q12 onward). | Silk×8, Fire Essence×3, Water Essence×3, Earth Essence×3, Wind Essence×3 | 3 |
-| Magician's Robe | Artellus arms and armor shop or Regull Port stall (Q13 onward). | Silk×12, Cotton×10, Wool×12, Diamond Bar×1 | 4 |
-| Wizard's Robe | Regull Port stall or Snowbell Village merchant (Q14 onward). | Mythril Crystal×2, Fire Gem×1, Water Gem×1, Earth Gem×1, Wind Gem×1 | 5 |
+| Magician's Robe | Artellus arms and armor shop from Q13, or later at the Regull Port stall. | Silk×12, Cotton×10, Wool×12, Diamond Bar×1 | 4 |
+| Wizard's Robe | Regull Port stall from Q14, or later from the Snowbell Village merchant. | Mythril Crystal×2, Fire Gem×1, Water Gem×1, Earth Gem×1, Wind Gem×1 | 5 |
 
-Wizard's Robe and Ancient Armor each take two Mythril Crystals, which you may want for an ultimate weapon instead.
+Set aside any Mythril Crystals you need for ultimate weapons before making a Wizard’s Robe or Ancient Armor. Each piece of armor takes two crystals.
 
 ### Headgear and boots {#head-boots}
 
 | Equipment | Recipe location | Materials per item | Magic Core slots |
 | --- | --- | --- | --- |
-| Straw Hat | Elm Village or Dhalium shop (Q1 onward). | Straws×10 | 0 |
-| Feathered Hat | Windmill Village Item Store or Lemuria market (Q5 onward). | Feathers×10, Straws×3 | 2 |
+| Straw Hat | Elm Village from Q1, or later at the Dhalium shop. | Straws×10 | 0 |
+| Feathered Hat | Windmill Village Item Store from Q5, or later at Lemuria market. | Feathers×10, Straws×3 | 2 |
 | Silk Hat | Lemuria market materials stall (Q6 onward). | Silk×6, Leather×2 | 1 |
 | Knight's Helmet | Balora armor shop (Q12 onward). | Iron Bar×2, Leather×4 | 2 |
 | Alluring Hat | [Expanded Medal Shop](exploration.qmd#arena-shop), 200 medals after accepting the King’s request. | Mythril Bar×2, Cotton×10, Wool×10, Rope×5 | 3 |
@@ -124,7 +124,7 @@ Wizard's Robe and Ancient Armor each take two Mythril Crystals, which you may wa
 | Leather Boots | Balora armor shop (Q12 onward). | Leather×5, Cotton×2, Rope×2 | 1 |
 | Steadfast Boots | [Expanded Medal Shop](exploration.qmd#arena-shop), 200 medals after accepting the King’s request. | Iron Bar×5, Diamond Ore×5, Leather×10, Cotton×10 | 2 |
 
-Boots go in accessory slots. The four pairs listed here are for Drey and Garet.
+Drey and Garet can wear all four pairs of boots in the table. Equip them in accessory slots.
 
 ### Belts, bracelets and shields {#accessories-shields}
 
@@ -133,22 +133,22 @@ Boots go in accessory slots. The four pairs listed here are for Drey and Garet.
 | Leather Belt | Lemuria market materials stall (Q6 onward). | Leather×3, Rope×2 | 1 |
 | Sturdy Belt | Balora armor shop (Q12 onward). | Leather×3, Rope×2 | 1 |
 | Ancient Belt | Merchant in the Snowbell Village house with the father and son, after the Q16 rescue. | Leather×10, Diamond Crystal×2, Mythril Crystal×2 | 0 |
-| Feathered Bracelet | Windmill Village Item Store or Lemuria market (Q5 onward). | Feathers×12, Straws×2, Vines×2 | 1 |
+| Feathered Bracelet | Windmill Village Item Store from Q5, or later at Lemuria market. | Feathers×12, Straws×2, Vines×2 | 1 |
 | Iron Bracelet | Lemuria market materials stall (Q6 onward). | Iron Bar×1 | 1 |
-| Lucky Bracelet | Balora armor shop; also later in Artellus and Regull Port (Q12 onward). | Gold Bar×1, Clover Leaf×1 | 2 |
+| Lucky Bracelet | Balora armor shop from Q12, or later in Artellus and Regull Port. | Gold Bar×1, Clover Leaf×1 | 2 |
 | Protectors Bracelet | [Expanded Medal Shop](exploration.qmd#arena-shop), 200 medals after accepting the King’s request. | Diamond Crystal×1, Mythril Bar×2, Mythril Crystal×1 | 3 |
-| Wooden Shield | Dhalium armor shop or Windmill Village Item Store (Q3 onward). | Wood×3, Stone×3, Vines×3 | 1 |
+| Wooden Shield | Dhalium armor shop from Q3, or later at the Windmill Village Item Store. | Wood×3, Stone×3, Vines×3 | 1 |
 | Iron Shield | Balora armor shop (Q12 onward). | Wood×10, Iron Bar×1 | 1 |
 | Golden Shield | Balora armor shop (Q12 onward). | Iron Bar×1, Gold Bar×1 | 2 |
-| Ancient Buckler | Emerald Garden stump merchant or Snowbell Village merchant (Q14 onward). | Iron Bar×1, Gold Bar×1, Diamond Bar×1 | 3 |
+| Ancient Buckler | Emerald Garden stump merchant from Q14, or later from the Snowbell Village merchant. | Iron Bar×1, Gold Bar×1, Diamond Bar×1 | 3 |
 
-The Lucky Bracelet has two Magic Core slots. It also gives you 3 extra AP when you land a normal attack or use Guard. See [Clover Leaf](#clover-leaf) for where to find it. The Ancient Belt has no Magic Core slots, so weigh its stats and effect on MP costs before swapping it in.
+The Lucky Bracelet has two Magic Core slots and adds 3 AP whenever you land a normal attack or use Guard. If you’re missing the ingredient for it, see [Clover Leaf](#clover-leaf). Swapping to the Ancient Belt costs you those slots, so compare the change in stats and MP costs first.
 
-Only Drey can equip the Wooden Shield. Drey and Garet can use the Iron Shield and Golden Shield. All four can use the Ancient Buckler.
+The Wooden Shield is exclusive to Drey, while the Iron Shield and Golden Shield fit both Drey and Garet. All four party members can equip the Ancient Buckler.
 
 ## The four ultimate weapons {#ultimate}
 
-Once you have the recipe, use **Synthesize → Craft Weapon**. The recipe is reusable.
+Once you have the recipe and ingredients, open **Synthesize → Craft Weapon**. You’ll keep the recipe after crafting.
 
 | Weapon | Recipe | Ingredients |
 | --- | --- | --- |
@@ -157,27 +157,29 @@ Once you have the recipe, use **Synthesize → Craft Weapon**. The recipe is reu
 | [Loyal Link](#loyal-link) | 750 medals after accepting The King’s Request! | Wind Gem ×5, Red Halo ×10, Mythril Crystal ×1, Dark Matter ×1 |
 | [Wishing Star](#wishing-star) | First portal victory for The King’s Request! | Water Gem ×5, Red Halo ×10, Mythril Crystal ×1, Orichalcum ×1 |
 
-Making all four? Set aside **2,550 medals** for two pieces of Adamantite and the Loyal Link recipe. See the [medal budget](exploration.qmd#arena-medals). The [first portal victory](quests.qmd#portal-branch) gives two Mythril Crystals and five Mythril Bars; four of those bars make the other two crystals once you have the [refining recipes](#mythril-refining).
+For all four weapons, set aside **2,550 medals** for two pieces of Adamantite and the Loyal Link recipe. Use the [medal budget](exploration.qmd#arena-medals) to plan your entries.
+
+Your [first portal victory](quests.qmd#portal-branch) supplies two Mythril Crystals and five Mythril Bars. Once you have the [refining recipes](#mythril-refining), use four of those bars to make the other two crystals.
 
 ### Alpha’s Bond {#alpha-bond}
 
 1. After the Q16 rescue, return to the ruins through the central door in the Lost City. Go through the hall’s north door and step on the switch at the north end of the chamber.
-2. Return to the city and enter the Lost Ruins through either northern building. Read the central stone tablet.
-3. Fight the four knights in order, from the leftmost room to the rightmost. Drey fights alone. See the [knight trial route](journey.qmd#arcius-knights).
+2. Return to the city, enter the Lost Ruins through either northern building and read the central stone tablet.
+3. Check Drey’s gear before the four solo fights. You can start with the knight in the leftmost room and work your way to the right. See the [knight trial route](journey.qmd#arcius-knights) for directions.
 4. After the four wins, go through the north door and inspect the orb at the north end to pick up **Alpha’s Bond Recipe**.
-5. Accept [The King’s Request!](quests.qmd#the-kings-request) in Regull Port. Trade **900 medals** for one Adamantite and use the table above to finish the weapon.
+5. Accept [The King’s Request!](quests.qmd#the-kings-request) in Regull Port to expand the Arena Medal Shop’s stock, then trade **900 medals** for one Adamantite and gather the remaining ingredients in the table.
 
 ### Omega’s Wish {#omegas-wish}
 
-Accept [Union Link](quests.qmd#union-link) in Snowbell Village. Beat Garet in Elm Village for the recipe. You'll get the rings from the quest as well. Trade **900 medals** for one Adamantite and gather the remaining ingredients. You can unlock [Snowbell’s extra scene](memories.qmd#third-scene) without crafting the weapon.
+Pick up [Union Link](quests.qmd#union-link) in Snowbell Village and defeat Garet in Elm Village. The recipe drops when you win. Stay for the conversation afterward to collect both rings. Once you’ve accepted The King’s Request! in Regull Port, trade **900 medals** for one Adamantite at the Arena Medal Shop and gather the other ingredients in the table. Crafting the weapon is optional even if you want [Snowbell’s extra scene](memories.qmd#third-scene).
 
 ### Loyal Link {#loyal-link}
 
-Accept The King’s Request!, then spend **750 medals** on the recipe at the Arena Medal Shop. The [first portal win](quests.qmd#portal-branch) supplies a Mythril Crystal and **Dark Matter**. This recipe uses Dark Matter, not Dark Essence, and takes no Adamantite.
+After accepting The King’s Request! in Regull Port, spend **750 medals** on the recipe at the Arena Medal Shop. Set aside one Mythril Crystal and the **Dark Matter** from your [first portal win](quests.qmd#portal-branch). Dark Essence won’t work in its place, and you can save your Adamantite for another weapon.
 
 ### Wishing Star {#wishing-star}
 
-Finish the [first portal fight](quests.qmd#portal-branch) for the recipe, then fight Dark Behemoth for a piece of Orichalcum. **Legendary Orichalcum** also uses one for a Meteor Core. If you want both rewards, [return to the encounter](#behemoth-materials) for another.
+The recipe drops when you win the [first portal fight](quests.qmd#portal-branch). For the Orichalcum, defeat Dark Behemoth. If you also want the Meteor Core from **Legendary Orichalcum**, [return to the encounter](#behemoth-materials) for a second piece.
 
 ## Other equipment worth finding {#unique}
 
@@ -188,37 +190,39 @@ Finish the [first portal fight](quests.qmd#portal-branch) for the recipe, then f
 
 ### Arena purchases: cores, gear and recipes {#arena-gear}
 
-Check the [Medal Shop list](exploration.qmd#arena-shop) for prices and which purchases still need crafting. Level 1 and Level 3 Protection Cores are ready to use. Put one in a matching slot and wear the gear for 200 or 450 starting BP.
+Check the [Medal Shop list](exploration.qmd#arena-shop) for prices and availability. The shop sells the Level 1 Protection Core (200 BP) from the start and adds Level 3 (450 BP) once you accept The King’s Request! Both come ready to install. Put one in a Magic Core slot and equip the item to start each fight with the extra BP.
 
 | Purchase | What you get |
 | --- | --- |
 | Silver Armor, Feathered Robe, Arena Robe | Finished armor with two, one and two Magic Core slots, respectively. |
 | Champion Belt, Faery Charm | Finished accessories without core slots. The belt favors HP and attack; the charm favors MP and magic attack. |
-| Alluring Hat, Steadfast Boots, Protectors Bracelet | Recipes after you accept The King’s Request! Their finished items have three, two and three Magic Core slots. The bracelet uses Mythril Bars and a Mythril Crystal. |
+| Alluring Hat, Steadfast Boots, Protectors Bracelet | Recipes after you accept The King’s Request! Their finished items have three, two and three Magic Core slots. The bracelet takes one Diamond Crystal, two Mythril Bars and one Mythril Crystal. |
 
 ## Materials and where to get them {#materials}
 
 | Material | Source and use |
 | --- | --- |
-| Mythril Crystal | [Refine two bars](#mythril-refining) or win a [moving portal fight](quests.qmd#portal-repeat) for two. |
-| Adamantite | After accepting The King’s Request!, pay 900 medals per piece at the [Medal Shop](exploration.qmd#arena-shop). |
+| Mythril Crystal | [Refine two bars](#mythril-refining) to make one crystal, or win a [moving portal fight](quests.qmd#portal-repeat) to get two crystals. |
+| Adamantite | After accepting The King’s Request! in Regull Port, pay 900 medals per piece at the [Medal Shop](exploration.qmd#arena-shop). |
 | Orichalcum | [Dark Behemoth](journey.qmd#dark-behemoth) drops one. Wishing Star and Legendary Orichalcum each consume one. |
 | Dark Matter | [Portal victories](quests.qmd#portal-repeat) award one per win. Loyal Link uses one. |
 | Red Halo | Lightspore Guards and Angels have a 50% drop chance per enemy. |
 | Elemental gems | Make one from two matching stones using the recipe set at the Balora magic shop. |
 | Light Essence | Snowbell Village’s merchant in the house with the father and son sells it for 60 Gold, starting with the rescue request. Alpha’s Bond and Omega’s Wish take twenty each. |
 
-Ten matching essences make one shard; two shards make one stone; two stones make one gem. Starting with essence alone, you'll need 40 for one gem. Pick up the recipe sets in order from the Forgotten Ruins, Lemuria Magic House and Balora magic shop.
+To make one gem from scratch, you need 40 essences of the same element. Ten essences make one shard, two shards make one stone and two stones make one gem. Pick up the shard recipes in the Forgotten Ruins, the stone recipes at Lemuria Magic House and the gem recipes at the Balora magic shop.
 
 []{#red-halo}
 
-For Red Halos, enter the snowy forest directly south of Snowbell Village. Fight the Lightspores, leave through the northeast exit to the world map, then re-enter for another encounter. Lightspore Angels can revive allies.
+For Red Halos, enter the snowy forest directly south of Snowbell Village and fight the Lightspores. Watch for Angels reviving fallen allies. If you’re still short after the fight, leave by the northeast exit and re-enter from the world map to fight again.
 
 ### Refine Mythril Ore into bars and crystals {#mythril-refining}
 
-From the [Infested Cave entrance](journey.qmd#infested-boots), travel east into the middle area, then north into the deep area. The Mythril vein is halfway up the west side, north of the cursed boots encounter. Mine it for both refining recipes. Make a **Mythril Bar** from **4 Mythril Ore**, then make a **Mythril Crystal** from **2 Mythril Bars**. One crystal takes eight ore if you start from nothing.
+From the [Infested Cave entrance](journey.qmd#infested-boots), head east to the middle area and then north into the deep cave. Mine the Mythril vein halfway up the west side, north of the cursed boots encounter, to pick up both refining recipes.
 
-Diamond and Mythril veins give you 1–4 ore each. Once mined, they take 5–10 nights to refill. Paid nights at the Regull Port tavern count; saving, camping and Snowbell Village's free bed don't. If you're only a little short, buy Mythril Ore from the Snowbell merchant for 450 Gold apiece, or use the drops from another [portal fight](quests.qmd#portal-repeat).
+Each **Mythril Bar** takes **4 Mythril Ore**, and each **Mythril Crystal** takes **2 Mythril Bars**. If you have no bars yet, that’s eight ore per crystal.
+
+Diamond and Mythril veins yield 1–4 ore each and take 5–10 nights to refill. Paid stays at the Regull Port tavern count toward those nights, but saving, camping and sleeping in Snowbell Village’s free bed don’t. If you only need a few more pieces of Mythril Ore, buy them from the Snowbell merchant for 450 Gold apiece or collect the drops from another [portal fight](quests.qmd#portal-repeat).
 
 ### Cloth, metal and intermediate ingredients {#ordinary-materials}
 
@@ -227,7 +231,7 @@ The northeast materials stall in Lemuria market sells Cotton (60 Gold), Silk (10
 | Ingredient | How to make it | Where to get the recipe |
 | --- | --- | --- |
 | Wooden Hilt | Wood ×2 | The same forest pickup as Wooden Sword Recipe. |
-| Bronze Hilt or Iron Hilt | Matching ore ×5 | With the Bronze Sword recipe on Fara Mountain or the Iron Sword recipe in the Lemuria slums. |
+| Bronze Hilt or Iron Hilt | Matching ore ×5 | Pick up the Bronze Hilt recipe with the Bronze Sword recipe on Fara Mountain. The Iron Hilt recipe comes with the Iron Sword recipe in the Lemuria slums. |
 | Rope | Vine ×3 | Dhalium armor shop or Lemuria market; the market also sells finished Rope. |
 | Bronze, Iron and Gold Bars | Matching ore ×10 | Bronze veins in Fara Cave; iron in the thieves’ hideout or sewers; gold in the Abandoned Mine or middle Infested Cave. |
 | Diamond Bar and Diamond Crystal | Four ore per bar; two bars per crystal | Mine Diamond Ore in the deep Infested Cave to get both recipes. |
@@ -251,27 +255,29 @@ After you accept the [rescue request](journey.qmd#snowbell-father), visit the fa
 
 ### Enemy drops and Clover Leaf {#clover-leaf}
 
-The Lucky Bracelet uses one **Clover Leaf**. Traplant and the Pilly in Green Valley each have a 10% chance to drop one. Trapperlant in the overworld grasslands between Balora and Artellus has a 20% chance.
+The Lucky Bracelet takes one **Clover Leaf**. Traplant and the Pilly in Green Valley each have a 10% chance to drop one. For a 20% chance, look for Trapperlant in the grasslands between Balora and Artellus on the world map.
 
-Save Monster Stone for the Iron Jewel (20) or Bronze Jewel (10). For Monster Claws, use Roc Bird Claws and Minotaur Horns, not the claws and horns from Behemoths.
+Set aside 20 Monster Stones for the Iron Jewel or 10 for the Bronze Jewel. Monster Claws use Roc Bird Claws and Minotaur Horns. Save your Behemoth drops for Beastly Claws.
 
 ### Eltio Salve {#eltio-salve}
 
-The [opening scene with the dog](journey.qmd#wounded-dog) introduces the recipe. Use **Synthesize → Craft Item** with two Eltio Leaves to make one **Eltio Salve**. It heals one ally for 100 HP. The item stall in Lemuria market also sells finished salve for 60 Gold. The separate **Ointment** cures paralysis.
+You get the recipe during the [opening scene with the dog](journey.qmd#wounded-dog). To make more, open **Synthesize → Craft Item** and use two Eltio Leaves for one **Eltio Salve**. It restores 100 HP to one ally. You can also buy it at the Lemuria market item stall for 60 Gold. For paralysis, use **Ointment** instead.
 
 ### Behemoth materials and a second Orichalcum {#behemoth-materials}
 
-An ordinary Behemoth has an **80% chance to drop a Claw and a separate 80% chance to drop a Horn**. The captain checks for the Claw without taking it. Need three Claws and three Horns for Beastly Claws? **Dark Behemoth** in the deep [Infested Cave](journey.qmd#dark-behemoth) always drops one of each, plus one Orichalcum. To fight it again, take the south exit to the middle area, then head back north. Changing areas won't restore your party or refill the local ore veins.
+An ordinary Behemoth has an **80% chance to drop a Claw and a separate 80% chance to drop a Horn**. The captain only checks that you have a Claw, so you can use it for crafting afterward.
 
-For **Beastly Claws and Crafting the Unknown**, set aside three claws and four horns. For **Wishing Star and Legendary Orichalcum**, set aside two Orichalcum. Starting with none, four Dark Behemoth wins cover these drops, leaving one spare claw and two spare Orichalcum. If you only need to sail, take one ordinary claw back to the captain.
+For a guaranteed Claw, Horn and piece of Orichalcum, defeat **Dark Behemoth** in the deep [Infested Cave](journey.qmd#dark-behemoth). To fight it again, go south to the middle area and then back north. Check your supplies first, since changing areas won’t heal your party or refill the local ore veins.
+
+For **Beastly Claws and Crafting the Unknown**, set aside three claws and four horns. For **Wishing Star and Legendary Orichalcum**, keep two Orichalcum. Starting from scratch, four Dark Behemoth wins cover all these drops with one claw and two Orichalcum left over. If you just want to sail, take a single Behemoth Claw back to the captain.
 
 ## Soulstones and cores {#equipment-cores}
 
 ### Soulstones and Special Guard {#soulstones}
 
-The story upgrades Soulstones for you. You don't install them like cores, and they're different from the Memory Stone used to replay scenes. Look for **Sp.Guard** in battle after an upgrade. It sets up that character's effect for the following turn, and using the follow-up may cost AP.
+The story replaces each character’s Soulstone automatically. After the upgrade, choose **Sp.Guard** in battle to prepare that character’s special effect for the next turn. Keep enough AP for any follow-up attack.
 
-The four starting Soulstones give +1 Guard AP. These story upgrades raise that to +2 and change Guard to Sp.Guard.
+The upgrade raises the Guard AP bonus from +1 to +2. Soulstones have their own equipment slot, separate from core slots. The Memory Stone used to replay scenes is a different item.
 
 | Character and Soulstone | Where it changes | What Sp.Guard sets up for the next turn |
 | --- | --- | --- |
@@ -282,50 +288,52 @@ The four starting Soulstones give +1 Guard AP. These story upgrades raise that t
 
 ### Install a core {#core-install}
 
-1. Make or buy the core itself. You can't install a recipe. **Equip Core** unlocks at the [Forgotten Ruins orb](journey.qmd#ruins-rest).
+1. Make or buy the finished core. The **Equip Core** menu unlocks at the [Forgotten Ruins orb](journey.qmd#ruins-rest).
 2. Open **Equip Core** from the menu, choose the equipment and place the core in a matching slot.
-3. Equip the item on the character who needs the skill. In battle look under **Ability** or **Magic**, and check AP or MP.
-4. Use **Detach Augment** to recover the core before moving it to another item. Taking off an item removes the abilities its cores grant.
+3. Have the character wear the item, then look under **Ability** or **Magic** in battle. Check that you have enough AP or MP to use the skill.
+4. To move a core to another item, recover it first with **Detach Augment**. When you take off the original item, you lose access to the skills its cores granted.
 
 ### Healing and elemental cores {#common-cores}
 
 | Core | Where to find it | Ingredients or cost | What it grants |
 | --- | --- | --- | --- |
-| Healing Core | [Beginner Core Recipes](journey.qmd#ruins-rest) or the upper-district Magic House in Lemuria | Water Shard ×1 or 350 Gold | Healing, 20 MP |
-| Wind Core | Same recipe set or shop | Wind Shard ×1 or 250 Gold | Wind attack, 10 MP |
+| Healing Core | [Beginner Core Recipes](journey.qmd#ruins-rest) to craft it, or buy the core at Lemuria’s upper-district Magic House | Craft with Water Shard ×1 or buy for 350 Gold | Heal, 20 MP |
+| Wind Core | Beginner Core Recipes to craft it, or buy the core at Lemuria’s upper-district Magic House | Craft with Wind Shard ×1 or buy for 250 Gold | Wind attack, 10 MP |
 | Chill Core | Apprentice Core Recipes, orb east of the Magic House | Water Stone ×1 | Single-target Water attack, 10 MP |
-| Torrent Core | Apprentice Core Recipes | Wind Core ×1, Wind Stone ×1 | Wind attacks, 10 or 30 MP |
-| Mending Core | [Return to the blue Slib for the reward](quests.qmd#slibs-friends) | Healing Core ×1, Water Gem ×1 | Healing, 20 MP; revival, 100 MP |
+| Torrent Core | Apprentice Core Recipes, orb east of the Magic House | Wind Core ×1, Wind Stone ×1 | Wind attacks, 10 or 30 MP |
+| Mending Core | [Collect the recipe from the blue Slib outside the abandoned house](quests.qmd#slibs-friends) after finding it in the cave during Finding Slibs | Healing Core ×1, Water Gem ×1 | Heal (20 MP) and Revive (100 MP) |
 | Holy Core | [Emerald Garden stump merchant](journey.qmd#emerald-detours) | 2,500 Gold | Single-target Light attack, 80 MP |
 
 ### Protection Cores and barriers {#barrier-cores}
 
-Level 1, 2 and 3 Protection Cores grant **200, 350 and 450 BP**. The Medal Shop stocks Level 1 and 3, and the merchant inside the Emerald Garden stump sells Level 2 for 10,000 Gold. Two copies of the same level do not stack on one character; different levels add together. All three give 1,000 BP. Gear restores its base barrier at the start of each fight.
+Level 1, 2 and 3 Protection Cores give you **200, 350 and 450 BP** at the start of each fight. Different levels stack on the same character, so equipping all three gives you 1,000 BP. Equipping a second copy of the same level adds nothing.
 
-**Su Barrier** costs **100 AP** and gives **one ally 300 BP plus Su’s current magic attack**. BP absorbs damage without raising max HP.
+The Medal Shop sells Level 1 as soon as the arena opens and adds Level 3 once you accept The King’s Request! For Level 2, complete Purple Tree or pay the merchant inside the Emerald Garden stump 10,000 Gold.
+
+For **Su Barrier**, spend **100 AP** to give **one ally 300 BP plus Su’s current magic attack**. The barrier takes damage before the ally loses HP. It doesn’t raise max HP.
 
 ### The four realm cores {#realm-cores}
 
-Win a recipe in one of the [four realms](exploration.qmd#realms), make the core, then put it in a **Magic Core** slot.
+Defeat an Ancient Spirit in one of the [four realms](exploration.qmd#realms) for its recipe, then craft the core, put it in a **Magic Core** slot and equip the item.
 
 | Core | Realm | Ingredients | Spell and resistance |
 | --- | --- | --- | --- |
-| Gale Core | [Wind](exploration.qmd#wind-reward) | Wind Stone ×2, Wind Crystal ×5 | Air Blast, single-target Wind, 50 MP; Wind resistance. |
-| Bubble Core | [Water](exploration.qmd#water-reward) | Water Stone ×2, Water Crystal ×5 | Bubble Blast, single-target Water, 35 MP; Water resistance. |
+| Gale Core | [Wind](exploration.qmd#wind-reward) | Wind Stone ×2, Aero Crystal ×5 | Air Blast, single-target Wind, 50 MP; Wind resistance. |
+| Bubble Core | [Water](exploration.qmd#water-reward) | Water Stone ×2, Aqua Crystal ×5 | Bubble Blast, single-target Water, 35 MP; Water resistance. |
 | Shield Core | [Earth](exploration.qmd#earth-reward) | Earth Gem ×1, Rock Crystal ×5 | Rock Shield, protects one ally, 80 MP; Earth resistance. |
 | Comet Core | [Fire](exploration.qmd#fire-reward) | Fire Gem ×2 | Comet, group Fire, 100 MP; Fire resistance. |
 
-Look for Wind, Water and Rock Crystals on creatures of the matching element. Mythril Crystals are a different material. Make stones and gems using the [elemental recipe chain](#materials). The Meteor Core from Legendary Orichalcum is separate from Comet Core.
+Creatures of the matching element can drop Aero, Aqua and Rock Crystals. Mythril Crystals won’t work in their place. For stones and gems, follow the [elemental recipe chain](#materials). If you’re looking for the Meteor Core, complete Legendary Orichalcum. The Fire Realm gives you the recipe for the Comet Core.
 
 ## Crafting and cooking {#crafting}
 
 ### Where to cook {#cooking-menu}
 
-Use **Synthesize** for gear. To make food, take the recipe and ingredients to a kitchen or campsite where you can choose **Cook**. Each batch makes one serving, and you keep the recipe. Eat on the map before a fight, but save any servings you need for quests.
+Use **Synthesize** for gear. For meals, take the recipe and ingredients to a kitchen or campsite that offers **Cook**. Each batch makes one serving and leaves the recipe in your bag. Each serving feeds one character outside battle. Set aside any servings you need for quests.
 
-Try the new home's ground-floor kitchen, the cooking spot in the Forgotten Ruins, or the [Dhalium kitchen](journey.qmd#dhalium-rewards) after rescuing Earl. If a dish is missing from the list, check that you have its recipe. If it's greyed out, check your ingredients. Cooking doesn't cost Gold.
+You can cook in the new home’s ground-floor kitchen, at the cooking spot in the Forgotten Ruins or in the [Dhalium kitchen](journey.qmd#dhalium-rewards) after rescuing Earl. A missing dish usually means you need its recipe. If it’s greyed out, check the ingredients. Cooking itself is free.
 
-Bread needs **Clean Water ×1 and Flour ×1**. Meat Sandwich takes one each of Bread, Grilled Meat, Monster Meat and Eltio Leaf. See the [home cooking route](journey.qmd#home-cooking) to make the five Bread and one Fried Meat the households need.
+Bread needs **Clean Water ×1 and Flour ×1**. To make a Meat Sandwich, use one each of Bread, Grilled Meat, Rock Salt and Gali Oil. Keep enough Bread for the households, too. The [home cooking route](journey.qmd#home-cooking) covers the five Bread and one Fried Meat they need.
 
 ### Choose food for the fight ahead {#food-use}
 
@@ -347,20 +355,22 @@ Bread needs **Clean Water ×1 and Flour ×1**. Meat Sandwich takes one each of B
 | Octo Dumplings | 100 AP | None | [The Perfect Recipe 6](quests.qmd#perfect-recipe-6) |
 | Lamphian Stew | 50% HP and MP and full AP | None | Snowbell Village merchant in the house with the father and son; 1,000 Gold |
 
-**Grilled Meat gives 20 AP**, even if its description says 15. Octo Stew and Meat Sandwich restore 5 AP each turn, not a percentage. Healing and resource recovery stop at the character’s cap.
+**Grilled Meat gives 20 AP** even if the description says 15. Octo Stew and Meat Sandwich restore a flat 5 AP per turn, regardless of your maximum AP. All recovery stops at the character’s cap.
 
 
-Food buffs marked with a walking duration last **500 steps**, even if you fight along the way. Eating the same meal again doesn't stack its buff. Rest **before** eating: a full-party heal or Arena entry clears the buff. You keep any AP you already gained from the meal.
+Effects with a walking duration last **500 steps** and carry over between fights. Eating the same meal twice won’t double its effect. Rest **before** you eat, since full-party recovery and Arena entry remove meal buffs. You keep any AP gained when you ate.
 
 ## Healing, rest and supplies {#supplies}
 
-Save crystals don't heal your party. If you need HP or MP, or want to clear status effects, rest at an inn, campfire or Snowbell's free bed. You keep your AP.
+To refill HP and MP or clear status effects, rest at an inn, campfire or the free bed in Snowbell Village. Resting preserves your current AP. Saving at a crystal won’t heal you.
 
-After accepting Snowbell’s rescue request, go to the north side of the empty house and talk to Garet at the rest spot. Choose to rest there. It doesn't cost Gold or a Camping Kit.
+Once you accept Snowbell’s rescue request, go to the rest spot on the north side of the empty house. Talk to Garet and choose Get some rest. You won’t need Gold or a Camping Kit.
 
 ### Before sailing from Regull Port {#port-supplies}
 
-Rest at the Regull Port tavern for **400 Gold**. At a campfire, resting consumes one **Camping Kit**; use **Synthesize → Craft Item** with Stone ×6, Wood ×6, Fire Essence ×2 and Water Essence ×2 to make one after getting the [Camping Kit Recipe](journey.qmd#ruins-rest). Lemuria market also sells a finished kit for **500 Gold**. In Regull Port, check the outdoor stall in the southeast for medicines before boarding. High Mana Potion is 450 Gold there and Purified Water is 55 Gold.
+A night at the Regull Port tavern costs **400 Gold**. Resting at a campfire uses one **Camping Kit**. Once you have the [Camping Kit Recipe](journey.qmd#ruins-rest), use **Synthesize → Craft Item** with Stone ×6, Wood ×6, Fire Essence ×2 and Water Essence ×2. You can also buy a kit at Lemuria market for **500 Gold**.
+
+Before boarding, visit the outdoor stall in southeast Regull Port. High Mana Potion costs 450 Gold there and Purified Water costs 55 Gold. The table below lists the local medicine prices.
 
 | Item | Effect | Gold each |
 | --- | --- | ---: |
@@ -374,7 +384,9 @@ Rest at the Regull Port tavern for **400 Gold**. At a campfire, resting consumes
 | Eyedrops | Cures Blind | 100 |
 | Remedy | Cures poison, blind, silence, confusion, paralysis and sleep | 350 |
 
-Four Mild Potions, two High Mana Potions, two Spirit Waters and four Eyedrops cost 2,420 Gold here. Check your inventory and adjust. The merchant in Snowbell Village stocks supplies after you accept the rescue request: Mana Water (77 Gold), High Mana Potion (550), Spirit Water (114), Revival Water (234), and Remedy (450). Use the port prices above when preparing for the first voyage.
+At port prices, four Mild Potions, two High Mana Potions, two Spirit Waters and four Eyedrops come to 2,420 Gold. Check what you already have before buying more for the first voyage.
+
+Once you accept the rescue request in Snowbell Village, the merchant there sells Mana Water (77 Gold), High Mana Potion (550), Spirit Water (114), Revival Water (234) and Remedy (450).
 
 ### Where to regroup {#supply-checkpoints}
 
@@ -383,7 +395,7 @@ Four Mild Potions, two High Mana Potions, two Spirit Waters and four Eyedrops co
 | Q12: approaching the stone arch | Rest with a Camping Kit in the last mine area. After the two mechanical guards, keep Garet, Lex and Su alive until the fight ends on turn eight. HP, MP, AP and supplies carry over, and Drey's combos aren't available for this part. |
 | Q14: the Eye trial | Rest at the western camp before eating. Avoid casting an element that is currently reflected. |
 | Q15: cave and voyage | Get a Behemoth Claw for the main quest. Rest and buy supplies in Regull Port before confirming departure. |
-| Q16: knight trials and Union Link | Drey fights alone. You can leave the knight trials between rooms. Beta and Delta can inflict silence, so keep a Remedy if you heal with magic. |
+| Q16: knight trials and Union Link | Prepare Drey to fight alone. Between knight trials you can leave the rooms to restock. Delta can inflict Silence, so keep a Remedy handy if you rely on healing spells. |
 | The King’s Request! | The Arena restores HP and MP and removes food buffs; losing still costs the entry fee and anything you used. The portal won't heal you on entry, and you can't flee. Save and stock up first. |
 | Q17: final battle | Use the campfire on the left of the last corridor or save at the crystal on the right. HP, MP, AP, inventory and the first battle’s loot carry into the second fight. Leveling after the first fight does not refill resources. |
 
@@ -391,22 +403,24 @@ Four Mild Potions, two High Mana Potions, two Spirit Waters and four Eyedrops co
 
 ### Turn order and Guard {#turn-order}
 
-Check the turn order before deciding who will heal. If your usual healer acts too late, a faster ally can use an item. **Guard** reduces damage while it's active and gives you AP based on your gear. **Sp.Guard** also sets up that character's special effect for the next turn.
+Check the turn order before deciding who should heal. If your usual healer acts after the enemy, a faster ally can use an item first. **Guard** reduces incoming damage while active and grants AP based on your gear. **Sp.Guard** also prepares a special effect for that character’s next turn.
 
 ### AP and combo attacks {#ap}
 
-Each character has a separate AP pool, capped at **95 + level × 5**. Normal attacks and Guard build AP, which carries between fights. Each pair-up combo needs **100 AP from both participants**. Su’s **Elemental Shift** costs **25 AP** and chooses the next form at random. Leveling raises the AP cap but doesn't fill it. You gain AP when an attack hits. A knockout or a win doesn't award any extra AP on its own.
+Each character keeps their AP between fights. The cap is **95 + level × 5**. Leveling raises the cap without refilling your AP. Landing a normal attack or using Guard builds AP, but a knockout or a win gives no extra AP on its own.
+
+For a pair-up combo, each character needs **100 AP**. Su’s **Elemental Shift** costs **25 AP** and selects the next form at random.
 
 ### Synth in battle {#battle-synth}
 
-Choose **Synth**, pick the first ingredient, then pick one of the available matches. You'll use up both.
+Choose **Synth** in battle, select your first ingredient and pick a second from the available combinations. You’ll use up both ingredients.
 
-- **High Potion + Purified Water** restores 60% of max HP to each living party member. Purified Water heals 50 HP alone and is separate from the water used in Bread. In Snowbell, the ingredients cost 345 and 10 Gold.
-- **High Mana Potion + High Mana Potion** restore 50% of max MP to each living party member. One potion used directly restores 500 MP to one character.
+- **High Potion + Purified Water** restores 60% of max HP to each living party member. On its own, Purified Water restores 50 HP. Use Clean Water for Bread. In Snowbell, a High Potion costs 345 Gold and Purified Water costs 10 Gold.
+- **High Mana Potion + High Mana Potion** restores 50% of max MP to each living party member. If only one character needs MP, a single potion restores 500 MP when used directly.
 
 ### Spend SP {#sp}
 
-Open **Stat Points → Allocate**. Your base SP is your level minus one. Each character and class has its own balance, so check yours after a class change. There's no regular **Revert** option. Double-check where you've put your SP before confirming.
+Open **Stat Points → Allocate** to spend SP. Your base total is your level minus one. Check the balance after changing classes, since the game tracks it separately for each character and class. Review your choices before confirming because the regular menu has no **Revert** option.
 
 | Purchase | Gain | SP cost |
 | --- | --- | --- |
@@ -416,12 +430,12 @@ Open **Stat Points → Allocate**. Your base SP is your level minus one. Each ch
 
 ### If a skill is missing {#skill-sources}
 
-Check how far you are in the story, which Soulstone the character has and what cores are on their equipped gear. The right gear can grant a spell; leveling up alone won't unlock a skill tree. Check that you have enough AP or MP to use the skill.
+If a skill is missing, check your story progress and the character’s Soulstone, then inspect the cores on the gear they’re wearing. Many abilities come from those items or story events. If the skill appears but you can’t use it, check its AP and MP costs.
 
-If a boss has an elemental protection icon and a barrier, use attacks it isn't protected against to bring BP down to zero. The party's passive removes the protection at the end of an action once the barrier is gone. Wait for the icon to disappear before switching back. If the enemy absorbs that element, it can still heal from it.
+When a boss has both a barrier and an elemental protection icon, use an unprotected element to bring its BP to zero. The party’s passive removes the protection at the end of the action. Wait until the icon disappears before switching back. An enemy that absorbs that element can still heal from it even after the barrier breaks.
 
 ### Synth Soul Breaker {#soul-breaker}
 
-Finish the [third Snowbell scene and its follow-up](memories.qmd#third-scene-reward) to learn **Synth Soul Breaker**. In normal fights, prepare **300 AP per party member**, keep all four able to act and follow the directional inputs. Replaying Memory 3 does not teach it again. The scripted finish of the final fight has its own trigger and costs no AP or MP.
+Drey learns **Synth Soul Breaker** at the end of the [third Snowbell scene and its follow-up](memories.qmd#third-scene-reward). In a regular fight, the move costs **300 AP per party member**. Make sure all four can act, then follow the directions on screen. If Drey has learned it before a knight trial, he gets it back after the solo fight. Replaying Memory 3 won’t teach it again. The scripted finishing move in the final battle triggers separately and costs no AP or MP.
 
 [Main walkthrough](journey.qmd) · [Realms and arena](exploration.qmd)
