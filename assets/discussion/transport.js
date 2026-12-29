@@ -13,7 +13,7 @@
     // One deadline covers both the headers and the streamed JSON body.
     const timer = setTimeout(() => controller.abort(), 8_000);
     try {
-      const response = await fetch(url, { mode: 'cors', credentials: 'omit', redirect: 'error',
+      const response = await fetch(url, { headers:{Accept:'application/json; format=spans-v1'}, mode: 'cors', credentials: 'omit', redirect: 'error',
         referrerPolicy: 'no-referrer', cache: 'no-store', signal: controller.signal });
       const body = await response.json();
       if (!response.ok || body?.ok !== true) throw Error('DISCUSSION_READ_FAILED');
@@ -122,7 +122,7 @@
     async postComment(input) {
       const payload = {
         schemaVersion: 1, pageKey: input.pageKey, locale: input.locale,
-        guideVersion: input.guideVersion, displayName: input.displayName, body: input.body,
+        guideVersion: input.guideVersion, displayName: input.displayName, body: input.body, ...(input.format ? {format:input.format} : {}),
         pageHash: input.pageHash, parentCommentId: input.parentCommentId,
         replyToCommentId: input.replyToCommentId,
         turnstileToken: input.turnstileToken, honeypot: input.honeypot,

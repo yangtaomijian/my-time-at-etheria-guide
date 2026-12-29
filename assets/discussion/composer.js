@@ -5,7 +5,7 @@ window.createEtheriaComposer = function ({context, edition, state, words, make, 
   const text = en ? {
     placeholder: 'Where are you stuck? Share a question, a tip or a thought about the story.',
     reply: 'Write a reply…', resume: 'Resume draft', resumeReply: 'Resume reply',
-    saved: 'Only the text is saved on this device for 7 days.', restored: 'Draft restored.',
+    saved: 'Draft text and formatting stay on this device for 7 days.', restored: 'Draft restored.',
     unavailable: 'Couldn’t save on this device. Copy your text before leaving.',
     discard: 'Clear draft', confirm: 'Delete this draft from this device?',
     expressions: 'Emoji', faces: 'Emoticons', close: 'Close emoji picker'
@@ -26,7 +26,7 @@ window.createEtheriaComposer = function ({context, edition, state, words, make, 
       if (raw === null) return null;
       const draft = JSON.parse(raw);
       if (Number.isFinite(draft?.expires) && draft.expires > Date.now() && typeof draft.body === 'string')
-        return {body:draft.body};
+        return {body:(typeof draft.localText==="string" && Array.isArray(draft.ranges) ? draft.localText : draft.body),ranges:draft.ranges};
       localStorage.removeItem(key);
     } catch { /* Storage can be disabled. Keep the in-page editor available. */ }
     return null;
@@ -79,7 +79,7 @@ window.createEtheriaComposer = function ({context, edition, state, words, make, 
     discard.hidden = !body.trim();
     try {
       if (discard.hidden) localStorage.removeItem(base + target);
-      else localStorage.setItem(base + target, JSON.stringify({body, expires:Date.now() + week}));
+      else localStorage.setItem(base + target, JSON.stringify({...bodyInput.fx.pack(), expires:Date.now() + week}));
       notice.textContent = discard.hidden ? '' : text.saved;
     } catch { notice.textContent = text.unavailable; }
     describe(state.opener, target);

@@ -1,12 +1,33 @@
 (() => {
   'use strict';
+  const richText = (()=>{const v=(o,l)=>document.documentElement.lang.startsWith("en")?l:o,C=document.createElement("style");C.textContent=`.fmt-mask{display:inline;cursor:pointer;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;overflow-wrap:anywhere;padding:1px 2px;background:var(--tint);color:inherit}
+.fmt-mask[aria-expanded=false]{background:#161616;color:#161616;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 1px #0002}
+[data-bs-theme=dark] .fmt-mask, .quarto-dark .fmt-mask[aria-expanded=false]{background:#030303;color:#030303;box-shadow:0 0 0 1px #ffffff42}
+.fmt-mask:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (hover:hover){.fmt-mask[aria-expanded=false]:hover{background:#393939}}
+@media(forced-colors:active){.fmt-mask[aria-expanded=false]{forced-color-adjust:none;background:CanvasText;color:CanvasText}}
+
+.fmt-row,.fmt-preview{width:100%;grid-column:1/-1;box-sizing:border-box}
+.fmt-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:4px 0}
+.fmt-row button{color:inherit;border:1px solid transparent;background:transparent;border-radius:6px;min-height:42px;padding:4px 9px;font:inherit;font-size:14px;cursor:pointer}
+.fmt-row button:is(:hover,:focus-visible){border-color:currentColor}
+.fmt-row button[aria-pressed=true]{background:color-mix(in srgb,currentColor 14%,transparent);border-color:currentColor}
+.fmt-preview{padding:8px 2px 10px;white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere}
+.fmt-preview small{display:block;opacity:.85}
+.fmt-preview[hidden]{display:none}
+.fmt-mask[aria-expanded=false]{box-shadow:0 0 0 1px #9999}
+.fmt-mask[aria-expanded=true]{background:color-mix(in srgb,currentColor 12%,transparent)}
+.fmt-mask:focus-visible{outline:2px solid currentColor}
+@media(max-width:380px){.fmt-row button{padding:3px 5px;font-size:13px}}
+`,document.head.append(C);const S=typeof Intl.Segmenter=="function"?new Intl.Segmenter(void 0,{granularity:"grapheme"}):null;function D(o,{text:l,bits:m}){o.replaceChildren();function d(b,r,p){for(let f=r,c;f<p;f=c){for(c=f+1;c<p&&m[c]===m[f];)c++;let i=document.createTextNode(l.slice(f,c));for(const[w,h]of[[1,"strong"],[2,"s"]])if(m[f]&w){const u=document.createElement(h);u.append(i),i=u}b.append(i)}}for(let b=0,r;b<l.length;b=r){let h=function(u){i.setAttribute("aria-expanded",String(u)),i.replaceChildren(),u?(d(i,f,c),i.title=v("再次隐藏","Hide text"),i.removeAttribute("aria-label")):(i.title=v("点击显示文字","Reveal text"),i.setAttribute("aria-label",i.title),i.textContent=w||" ")};var y=h;const p=m[b]&4;for(r=b+1;r<l.length&&(m[r]&4)===p;)r++;if(!p){d(o,b,r);continue}const f=b,c=r,i=document.createElement("span");i.className="fmt-mask",i.setAttribute("role","button"),i.tabIndex=0;const w=Array.from(S?S.segment(l.slice(f,c)):l.slice(f,c),u=>{const k=u.segment??u;return k===`
+`?k:/[\u2e80-\u9fff\uac00-\ud7af\uff01-\uff60\p{Extended_Pictographic}]/u.test(k)?" ":" "}).join("");h(!1),i.onclick=()=>h(i.getAttribute("aria-expanded")!=="true"),i.onkeydown=u=>{(u.key==="Enter"||u.key===" ")&&(u.preventDefault(),u.repeat||i.click())},o.append(i)}}function E(o,l){const m=Array(o.length).fill(0);if(Array.isArray(l))for(const d of l)!Array.isArray(d)||d.length!==3||!d.every(Number.isSafeInteger)||d[0]<0||d[1]>o.length||d[0]>=d[1]||d[2]<1||d[2]>7||m.fill(d[2],d[0],d[1]);return{text:o,bits:m}}function F(o,l){l.format?.text&&Array.isArray(l.format.ranges)&&D(o,E(l.format.text,l.format.ranges))}function j(o){const l=document.createElement("div"),m=document.createElement("div"),d=document.createElement("small"),y=document.createElement("div");l.className="fmt-row",l.setAttribute("role","group"),l.ariaLabel=v("文字格式","Formatting"),m.className="fmt-preview",m.hidden=!0,d.textContent=v("发表效果","Preview"),m.append(d,y);const b=[v("粗体","Bold"),v("删除线","Strike"),v("隐藏文字","Spoiler")].map((e,t)=>{const n=document.createElement("button");n.type="button",n.dataset.bit=1<<t;const a=document.createElement(["strong","s","span"][t]);return a.textContent=["B","S","▰"][t],a.setAttribute("aria-hidden","true"),n.append(a," "+e),l.append(n),n});o.before(l),o.after(m);let r=E("",[]),p=0,f=-1,c=null;function i(){const e=r.bits.some(Boolean);m.hidden=!e,e?D(y,r):y.replaceChildren(),h()}function w(){let e=o.selectionStart,t=o.selectionEnd;return e&&/[\uDC00-\uDFFF]/.test(o.value[e])&&e--,t&&/[\uDC00-\uDFFF]/.test(o.value[t])&&t++,[e,t]}function h(){const[e,t]=w();(e!==f||e!==t)&&(p=0,f=-1);for(const n of b){const a=+n.dataset.bit;n.setAttribute("aria-pressed",String(e===t?!!(p&a):r.bits.slice(e,t).every(g=>g&a)))}}for(const e of b)e.onmousedown=t=>t.preventDefault(),e.onclick=()=>{const[t,n]=w(),a=+e.dataset.bit;if(t===n)p^=a,f=t;else{const g=r.bits.slice(t,n).every(s=>s&a);for(let s=t;s<n;s++)r.bits[s]=g?r.bits[s]&~a:r.bits[s]|a}o.focus({preventScroll:!0}),o.setSelectionRange(t,n),i(),o.dispatchEvent(new Event("input",{bubbles:!0}))};document.addEventListener("selectionchange",()=>{document.activeElement===o&&r.text===o.value&&h()}),o.addEventListener("select",h),o.addEventListener("beforeinput",()=>{c=w()}),o.addEventListener("input",()=>{const e=r.text,t=o.value;if(e===t){c=null;return}let n=0,a=0;const g=c?c[0]:e.length;for(;n<g&&n<t.length&&e[n]===t[n];)n++;for(;a<Math.min(e.length,t.length)-n&&e[e.length-1-a]===t[t.length-1-a]&&(!c||a<e.length-c[1]);)a++;const s=e.length-a,x=t.length-n-a;let A=p;n<s?A=r.bits.slice(n,s).reduce((N,z)=>N|z,p):n>0&&n<e.length&&(A|=r.bits[n-1]&r.bits[n]),r.bits.splice(n,s-n,...Array(x).fill(A)),r.text=t,c=null,f=o.selectionEnd,i()},!0);function u(e=!1){const t=r.text;if(t!==o.value)throw new Error("Draft changed");const n=e?t.length-t.trimStart().length:0,a=e?t.trimEnd().length:t.length,g=[];for(let s=n,x;s<a;s=x){for(x=s+1;x<a&&r.bits[s]===r.bits[x];)x++;r.bits[s]&&g.push([s-n,x-n,r.bits[s]])}return g.length?g:void 0}function k(e){r=E(o.value,e?.ranges),p=0,f=-1,c=null,i()}function L(){const e=u();if(!e?.some(a=>a[2]&4))return{body:r.text,ranges:e};let t="",n=0;for(const[a,g,s]of e)s&4&&(t+=r.text.slice(n,a)+"■■■",n=g);return{body:t+r.text.slice(n),localText:r.text,ranges:e}}o.fx={restore:k,spans:u,pack:L},k()}return{render:F,mount:j}})();
   const runtime = window.__ktDiscussionRuntime;
   const context = runtime?.getContext();
   const mount = document.getElementById('kt-public-discussion');
   if (!mount || !context?.pageKey || runtime.mode !== 'production' || !runtime.transport) return;
 
   const words = context.locale === 'en' ? {
-    title: 'Discussion', explainer: 'Join the discussion about this page.',
+    title: 'Discussion', explainer: 'Comments and replies are public.',
     empty: 'No comments yet.',
     locked: 'This discussion is locked. Existing comments remain available.', guest: 'Guest',
     maintainer: 'Maintainer', pinned: 'Pinned', hidden: 'This comment was hidden by the maintainer.',
@@ -14,14 +35,14 @@
     loadMore: 'Load more', loading: 'Loading discussion…', error: 'Couldn’t load the discussion.',
     retry: 'Try again', count: number => `${number} ${number === 1 ? 'comment' : 'comments'}`,
     replyTo: name => `Reply to ${name}`, replyHidden: 'Reply to a hidden comment', replyDeleted: 'Reply to a deleted comment', replyUnavailable: 'Reply to an unavailable comment', targetUnavailable: 'You can’t reply to this post. Your draft is still here. Choose another comment to reply to.',
-    replies: 'Replies', all: 'View all discussions', missing: 'This comment is unavailable.',
+    replies: 'Replies', all: 'All discussions', missing: 'This comment is unavailable.',
     add: 'Add a comment', reply: 'Reply', report: 'Report', name: 'Nickname (optional)', body: 'Comment',
     identity: 'You don’t need an account. Anyone can use the same nickname.', rootSubmit: 'Post comment',
     replySubmit: 'Post reply', cancel: 'Cancel', posting: 'Posting…',
     rootSuccess: 'Comment posted.', replySuccess: 'Reply posted.',
     emptyBody: 'Enter a comment.', nameLong: 'Use up to 40 characters for your nickname.',
     bodyLong: 'Comment must be 2,000 characters or fewer.',
-    badHash: 'This section link is too long.', badName: 'Choose a different nickname.',
+    badHash: 'This section link is too long.', badName: 'Choose another nickname or leave it blank.', reservedName: 'This nickname is reserved. Choose another or leave it blank.', invalidFormat: 'Check the text formatting and try again.',
     verifyWait: 'Complete verification before posting.',
     verifyLoad: 'Verification couldn’t load. Please try again.',
     verifyFailed: 'Verification failed. Please try again.',
@@ -58,20 +79,20 @@
     reactionReadFailed: 'Couldn’t load reactions. Comments remain available.', reactionReadRetry: 'Reload reactions',
     reactionStorage: 'Reactions require browser storage. Counts remain available.', reactionUnavailable: 'Reactions are unavailable for this comment.',
   } : {
-    title: '讨论', explainer: '聊聊这页的内容。',
+    title: '讨论', explainer: '评论和回复会公开显示。',
     empty: '还没有评论。',
     locked: '讨论已锁定，仍可查看已有评论。', guest: '访客',
     maintainer: '维护者', pinned: '置顶', hidden: '此评论已由维护者隐藏。',
     deleted: '此评论已删除。', fragment: '对应段落',
     loadMore: '加载更多', loading: '正在加载讨论…', error: '无法加载讨论。',
-    retry: '重试', count: number => `${number} 条评论`, replyTo: name => `回复 ${name}`, replyHidden: '回复已隐藏的评论', replyDeleted: '回复已删除的评论', replyUnavailable: '回复当前不可用的评论', targetUnavailable: '已无法回复这条评论，草稿还在。请选择其他评论。', replies: '回复', all: '查看全站讨论', missing: '此评论当前不可用。',
+    retry: '重试', count: number => `${number} 条评论`, replyTo: name => `回复 ${name}`, replyHidden: '回复已隐藏的评论', replyDeleted: '回复已删除的评论', replyUnavailable: '回复当前不可用的评论', targetUnavailable: '已无法回复这条评论，草稿还在。请选择其他评论。', replies: '回复', all: '全站讨论', missing: '此评论当前不可用。',
     add: '发表评论', reply: '回复', report: '举报', name: '昵称（可选）', body: '评论',
     identity: '无需注册，昵称可以重复。', rootSubmit: '发表评论',
     replySubmit: '发布回复', cancel: '取消', posting: '正在发布…',
     rootSuccess: '评论已发布。', replySuccess: '回复已发布。',
     emptyBody: '请输入评论内容。', nameLong: '昵称不能超过 40 个字符。',
     bodyLong: '评论不能超过 2,000 个字符。',
-    badHash: '对应段落链接过长。', badName: '请使用其他昵称。',
+    badHash: '对应段落链接过长。', badName: '请换个昵称或留空。', reservedName: '这个昵称已保留，请换个昵称或留空。', invalidFormat: '文字格式未被接受，请检查格式后重试。',
     verifyWait: '请先完成验证，再发布评论。',
     verifyLoad: '验证组件无法加载，请重试。',
     verifyFailed: '验证失败，请重试。',
@@ -125,8 +146,9 @@
   const headingRow = make('div', 'kt-discussion-heading');
   const refreshButton = make('button', 'kt-discussion-action kt-discussion-refresh', words.refresh);
   refreshButton.type = 'button';
-  headingRow.append(heading, refreshButton);
-  const explainer = make('p', 'kt-discussion-explainer', words.explainer);
+  const hubLink = make('a', 'kt-discussion-hub-link', words.all);
+  hubLink.href = context.locale === 'en' ? '/en/discussions.html' : '/discussions.html';
+  headingRow.append(heading, refreshButton, hubLink);
   const status = make('div', 'kt-discussion-status');
   status.setAttribute('role', 'status');
   status.setAttribute('aria-live', 'polite');
@@ -143,7 +165,7 @@
   const comments = make('div', 'kt-discussion-comments');
   const more = make('button', 'kt-discussion-action', words.loadMore);
   more.type = 'button'; more.hidden = true;
-  section.append(headingRow, explainer, status, postNotice, lockedNotice,
+  section.append(headingRow, status, postNotice, lockedNotice,
     rootAction, composerHost, comments, more);
   mount.append(section);window.route19?.('launch',section);
   mount.hidden = false;
@@ -522,6 +544,7 @@
     const collapsedClass = `${prefix}-discussion-body-collapsed`;
     function render(article, comment) {
       const body = make('p', `${prefix}-discussion-body`, comment.body ?? '');
+      richText.render(body,comment);
       body.id = `${prefix}-body-${comment.id}`;
       const toggle = make('button', `${prefix}-discussion-body-toggle`);
       toggle.type = 'button'; toggle.hidden = true;
@@ -815,7 +838,7 @@
 
   const form = make('form', 'kt-discussion-composer');
   form.noValidate = true;
-  const identity = make('p', 'kt-discussion-identity', words.identity);
+  const identity = make('p', 'kt-discussion-identity', words.explainer + (context.locale === 'en' ? ' ' : '') + words.identity);
   const composerTarget = make('p', 'kt-discussion-composer-target'); composerTarget.hidden = true;
   const nameLabel = make('label', '', words.name);
   nameLabel.htmlFor = 'kt-discussion-name';
@@ -930,6 +953,7 @@
   actions.append(submit, checkedNotPosted, cancel);
   form.append(composerTarget, identity, nameLabel, nameInput, nameError, nickname.row, bodyLabel, bodyInput, bodyError,
     subscriptionOptions, honeypot, verifySlot, formStatus, verifyRetry, actions);
+  richText.mount(bodyInput);
   if (writeEnabled) composerHost.append(form);
   const fields = community?.editor(make, bodyLabel, saveDraft);
   const writing = writeEnabled ? window.createEtheriaComposer?.({
@@ -1018,12 +1042,19 @@
   const points = value => Array.from(value).length;
   function saveDraft() {
     if (state.activeTarget) state.drafts.set(state.activeTarget,
-      { name: nickname.draft(), body: bodyInput.value, ...fields?.values(), optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
+      { name: nickname.draft(), body: bodyInput.value, ranges:bodyInput.fx.spans(), ...fields?.values(), optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
   }
   function fieldError(input, messageNode, messageText) {
     messageNode.textContent = messageText || '';
     if (messageText) input.setAttribute('aria-invalid', 'true');
     else input.removeAttribute('aria-invalid');
+  }
+  for (const [field, note] of [[nameInput, nameError], [bodyInput, bodyError]]) {
+    field.addEventListener('input', () => {
+      if (!note.textContent) return;
+      if (formStatus.textContent === note.textContent) formStatus.textContent = '';
+      fieldError(field, note, '');
+    });
   }
   function clearFieldErrors() {
     fieldError(nameInput, nameError, '');
@@ -1104,7 +1135,7 @@
     if (!state.activeTarget) return;
     if (state.activeTarget === 'root') {
       if (rootAction.hidden) { closeComposer(false); return; }
-      rootAction.after(composerHost); composerTarget.hidden = true; delete composerTarget.dataset.replyToCommentId;
+      headingRow.after(composerHost); composerTarget.hidden = true; delete composerTarget.dataset.replyToCommentId;
     } else {
       const targetId = state.activeTarget.slice(6);
       const found = findReply(targetId);
@@ -1138,7 +1169,7 @@
     if (state.activeTarget) closeComposer(false);
     state.activeTarget = target; state.activeReply = found ? { rootId: found.root.id, guideVersion: found.root.guideVersion, section: found.section } : null; state.opener = opener;
     const draft = writing?.restore(target) ?? state.drafts.get(target);
-    nickname.sync(draft?.name); bodyInput.value = draft?.body ?? '';
+    nickname.sync(draft?.name); bodyInput.value = draft?.body ?? ''; bodyInput.fx.restore(draft);
     fields?.open(found, draft);
     optIn.checked = draft?.optIn === true; draftEmail.value = draft?.email ?? ''; draftEmailWrap.hidden = !optIn.checked;
     honeypot.value = '';
@@ -1154,6 +1185,9 @@
     clearFieldErrors();
     const name = nameInput.value.trim();
     const body = bodyInput.value.trim();
+    if((bodyInput.fx.spans(true)?.length||0)>128) {
+      fieldError(bodyInput, bodyError, document.documentElement.lang.startsWith('en')?'Too many formatting changes. Remove a few and try again.':'格式过多，请减少几处后再发表。'); return false;
+    }
     let valid = true;
     if (points(name) > 40) { fieldError(nameInput, nameError, words.nameLong); valid = false; }
     if (!body) { fieldError(bodyInput, bodyError, words.emptyBody); valid = false; }
@@ -1227,8 +1261,19 @@
     if (error?.code === 'VERIFICATION_FAILED') return words.verifyFailed;
     if (error?.code === 'THREAD_LOCKED') return words.postLocked;
     if (error?.fieldErrors?.replyToCommentId || error?.fieldErrors?.parentCommentId) return words.targetUnavailable;
-    if (error?.fieldErrors?.displayName) fieldError(nameInput, nameError, words.badName);
-    if (error?.fieldErrors?.body) fieldError(bodyInput, bodyError, words.emptyBody);
+    const fields = error?.fieldErrors;
+    if (fields?.displayName) {
+      const reason = fields.displayName === 'RESERVED_NAME' ? words.reservedName :
+        fields.displayName === 'LENGTH' ? words.nameLong : words.badName;
+      fieldError(nameInput, nameError, reason);
+      return reason;
+    }
+    if (fields?.body || fields?.format) {
+      const reason = fields.format ? words.invalidFormat : bodyInput.value.trim() ? words.bodyLong : words.emptyBody;
+      fieldError(bodyInput, bodyError, reason);
+      return reason;
+    }
+    if (fields?.pageHash === 'LENGTH') return words.badHash;
     return words.postFailed;
   }
   async function submitDraft(event) {
@@ -1254,7 +1299,7 @@
     const payload = {
       pageKey: context.pageKey, locale: context.locale, guideVersion: context.guideVersion,
       ...fields?.values(),
-      displayName: nameInput.value, body: bodyInput.value,
+      displayName: nameInput.value, body: bodyInput.value, format:bodyInput.fx.spans(true),
       pageHash: target === 'root' ? runtime.getContentHash() : '',
       parentCommentId: target === 'root' ? null : found.root.id,
       replyToCommentId: target === 'root' ? null : found.comment.id,
@@ -1269,7 +1314,7 @@
       if (writing) writing.forget(target);
       else state.drafts.delete(target);
       state.uncertainTargets.delete(target);
-      bodyInput.value = '';
+      bodyInput.value = ''; bodyInput.fx.restore();
       state.activeTarget = null; state.activeReply = null; state.opener = null;
       clearWidget(); composerHost.hidden = true; comments.before(composerHost);
       postNotice.textContent = target === 'root' ? words.rootSuccess : words.replySuccess;
@@ -1308,6 +1353,15 @@
       } else {
         state.posting = false;
         renderChallenge(messageText);
+        if (nameError.textContent || bodyError.textContent) {
+          const field = nameError.textContent ? nameInput : bodyInput;
+          // The submit handler unlocks the form in finally.
+          queueMicrotask(() => {
+            if (!field.isConnected || !field.hasAttribute('aria-invalid')) return;
+            field.focus({preventScroll:true});
+            field.scrollIntoView({block:'center',behavior:'instant'});
+          });
+        }
       }
     } finally {
       state.posting = false; cancel.disabled = false; refreshButton.disabled = state.pending;
