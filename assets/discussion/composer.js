@@ -26,7 +26,7 @@ window.createEtheriaComposer = function ({context, edition, state, words, make, 
       if (raw === null) return null;
       const draft = JSON.parse(raw);
       if (Number.isFinite(draft?.expires) && draft.expires > Date.now() && typeof draft.body === 'string')
-        return {body:(typeof draft.localText==="string" && Array.isArray(draft.ranges) ? draft.localText : draft.body),ranges:draft.ranges};
+        return {body:(typeof draft.localText==="string" && Array.isArray(draft.ranges) ? draft.localText : draft.body),ranges:draft.ranges, sourceHash:draft.sourceHash};
       localStorage.removeItem(key);
     } catch { /* Storage can be disabled. Keep the in-page editor available. */ }
     return null;
@@ -79,7 +79,7 @@ window.createEtheriaComposer = function ({context, edition, state, words, make, 
     discard.hidden = !body.trim();
     try {
       if (discard.hidden) localStorage.removeItem(base + target);
-      else localStorage.setItem(base + target, JSON.stringify({...bodyInput.fx.pack(), expires:Date.now() + week}));
+      else localStorage.setItem(base + target, JSON.stringify({...bodyInput.fx.pack(), sourceHash:state.activeTarget === 'root' ? state.sourceHash : undefined, expires:Date.now() + week}));
       notice.textContent = discard.hidden ? '' : text.saved;
     } catch { notice.textContent = text.unavailable; }
     describe(state.opener, target);

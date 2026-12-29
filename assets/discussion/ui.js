@@ -1042,7 +1042,7 @@
   const points = value => Array.from(value).length;
   function saveDraft() {
     if (state.activeTarget) state.drafts.set(state.activeTarget,
-      { name: nickname.draft(), body: bodyInput.value, ranges:bodyInput.fx.spans(), ...fields?.values(), optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
+      { name: nickname.draft(), body: bodyInput.value, ranges:bodyInput.fx.spans(), sourceHash:state.sourceHash, ...fields?.values(), optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
   }
   function fieldError(input, messageNode, messageText) {
     messageNode.textContent = messageText || '';
@@ -1060,7 +1060,80 @@
     fieldError(nameInput, nameError, '');
     fieldError(bodyInput, bodyError, '');
   }
+  // A URL fragment can outlive the section that the reader is discussing.
+  // Only an explicit choice or a validated draft can attach a section.
+  const sourceRow = make('div', 'discussion-source');
+  const sourceLabel = make('label', '', context.locale === 'en' ? 'Section' : '关联');
+  const sourceSelect = make('select', 'kt-discussion-input');
+  sourceSelect.id = sourceLabel.htmlFor = 'kt-discussion-source';
+  const sourceClear = make('button', '', context.locale === 'en' ? 'Remove' : '取消关联');
+  sourceClear.type = 'button';
+  const sourceField = make('div', 'discussion-source-field');
+  const sourceText = make('span', 'kt-discussion-input');
+  sourceText.setAttribute('aria-hidden', 'true');
+  sourceField.append(sourceText, sourceSelect);
+  sourceRow.append(sourceLabel, sourceField, sourceClear);
+  sourceRow.hidden = true;
+  form.prepend(sourceRow);
+  function showSource(target, draft) {
+    sourceRow.hidden = true;
+    sourceSelect.replaceChildren();
+    state.sourceHash = '';
+    if (target !== 'root') return;
+    const english = context.locale === 'en';
+    sourceSelect.add(new Option(english ? 'This page' : '本页', ''));
+    const labels = new Map(), options = [];
+    for (const h of document.querySelectorAll('main#quarto-document-content section[id] > :is(h2,h3,h4,h5,h6)')) {
+      const section = h.parentElement;
+      if (!/^[\p{L}\p{N}_.:-]+$/u.test(section.id)) continue;
+      const hash = '#' + encodeURIComponent(section.id);
+      if (hash.length > 256 || runtime.getContentHash(hash, true) !== hash) continue;
+      if (h.closest('details:not([open]),[hidden],[aria-hidden=true],.collapse:not(.show),[inert]') || !h.getClientRects().length) {
+        // A saved stage may be folded again. Never print its hidden heading.
+        if (hash === draft?.sourceHash)
+          sourceSelect.add(new Option(english ? 'Saved section (collapsed)' : '草稿关联的小节（已折叠）', hash));
+        continue;
+      }
+      const copy = h.cloneNode(true);
+      copy.querySelectorAll('button,script,style,svg,[aria-hidden=true],.visually-hidden,.gr-control,.anchorjs-link,.header-anchor,[hidden],.anchor-section,details').forEach(n => n.remove());
+      const title = copy.textContent.replace(/\s+/g, ' ').trim().slice(0,110);
+      if (!title) continue;
+      const parent = section.parentElement.closest('section[id]');
+      const group = labels.get(parent);
+      labels.set(section, title);
+      options.push({title, hash, group});
+    }
+    const seen = new Set(), repeated = new Set();
+    for (const {title} of options) {
+      if (seen.has(title)) repeated.add(title);
+      seen.add(title);
+    }
+    for (const {title, hash, group} of options) {
+      sourceSelect.add(new Option(group && repeated.has(title) ? group + ' · ' + title : title, hash));
+    }
+    if (typeof draft?.sourceHash === 'string') sourceSelect.value = draft.sourceHash;
+    if (sourceSelect.selectedIndex < 0) sourceSelect.selectedIndex = 0;
+    sourceRow.hidden = sourceSelect.length < 2;
+    syncSource();
+  }
+  function syncSource() {
+    state.sourceHash = sourceSelect.value;
+    sourceClear.hidden = !state.sourceHash;
+    sourceText.textContent = sourceSelect.selectedOptions[0]?.textContent || '';
+  }
+  sourceSelect.onchange = () => {
+    if (state.posting || state.activeTarget !== 'root') return;
+    syncSource();
+    saveDraft(); writing?.save();
+  };
+  sourceClear.onclick = () => {
+    sourceSelect.value = '';
+    sourceSelect.dispatchEvent(new Event('change'));
+    sourceSelect.focus({preventScroll:true});
+  };
+
   function updateSubmit() {
+    sourceClear.disabled = sourceSelect.disabled = state.posting;
     fields?.lock(state.posting);
     const uncertain = state.uncertainTargets.has(state.activeTarget);
     submit.disabled = state.posting || state.pending || uncertain || !token || !state.activeTarget ||
@@ -1169,6 +1242,7 @@
     if (state.activeTarget) closeComposer(false);
     state.activeTarget = target; state.activeReply = found ? { rootId: found.root.id, guideVersion: found.root.guideVersion, section: found.section } : null; state.opener = opener;
     const draft = writing?.restore(target) ?? state.drafts.get(target);
+    showSource(target, draft);
     nickname.sync(draft?.name); bodyInput.value = draft?.body ?? ''; bodyInput.fx.restore(draft);
     fields?.open(found, draft);
     optIn.checked = draft?.optIn === true; draftEmail.value = draft?.email ?? ''; draftEmailWrap.hidden = !optIn.checked;
@@ -1300,7 +1374,7 @@
       pageKey: context.pageKey, locale: context.locale, guideVersion: context.guideVersion,
       ...fields?.values(),
       displayName: nameInput.value, body: bodyInput.value, format:bodyInput.fx.spans(true),
-      pageHash: target === 'root' ? runtime.getContentHash() : '',
+      pageHash: target === 'root' ? state.sourceHash : '',
       parentCommentId: target === 'root' ? null : found.root.id,
       replyToCommentId: target === 'root' ? null : found.comment.id,
       turnstileToken: usedToken, honeypot: honeypot.value,
