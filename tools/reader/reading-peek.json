@@ -1,0 +1,474 @@
+{
+  "cards": {
+    "exploration-arena-shop": [
+      "exploration.html#arena-shop",
+      "全汉化版",
+      "奖牌去哪里换？",
+      "找大厅中央登记员右侧的商人。接下「国王的请求」就能看到扩展商品，不必等到交任务。"
+    ],
+    "exploration-arena-medals": [
+      "exploration.html#arena-medals",
+      "全汉化版",
+      "还差多少枚奖牌？",
+      "接下国王任务后，新挑战 1、新挑战 2、特别挑战全胜分别得 50、150、400 枚。先扣掉已有奖牌再算场次。"
+    ],
+    "quests-the-kings-request": [
+      "quests.html#the-kings-request",
+      "全汉化版",
+      "两边都打完了还没结束？",
+      "暗孢传送门和竞技场特殊挑战都要完成。两项齐了再回雷鸥港，找接任务时的士兵交付。"
+    ],
+    "quests-legendary-orichalcum": [
+      "quests.html#legendary-orichalcum",
+      "全汉化版",
+      "山铜请求在哪里接？",
+      "翡翠实验室剧情后，从阿特勒斯镇镇长住宅北侧进入树桩，向研究者接取。交出山铜前先看另一种用途。"
+    ],
+    "quests-crafting-the-unknown": [
+      "quests.html#crafting-the-unknown",
+      "全汉化版",
+      "魔物手镯在哪里交材料？",
+      "去阿特勒斯镇西北部的民居找比克·菲勒斯。先接任务，再一次带齐五种材料。"
+    ],
+    "quests-messenger": [
+      "quests.html#messenger",
+      "全汉化版 · 支线 Q49",
+      "魔力充能手镯",
+      "这是整条送信任务的最终奖励。每次交接后检查日志里的下一站，最后回雷鸥港交付。"
+    ],
+    "quests-slibs-friends": [
+      "quests.html#slibs-friends",
+      "全汉化版",
+      "找到史莱姆却没拿到配方？",
+      "找到后还要回废弃房屋外，分别和对应颜色的史莱姆交谈，领取各自的配方。"
+    ],
+    "quests-perfect-recipe-2": [
+      "quests.html#perfect-recipe-2",
+      "全汉化版 · 支线",
+      "完美食谱 2",
+      "契约剧情后，去达利姆镇东部旅馆找马特·卡里布。建议在第一次去农场前接取，不用另交食材。"
+    ],
+    "equipment-battle-basics": [
+      "equipment.html#battle-basics",
+      "全汉化版",
+      "属性保护和吸收怎么区分？",
+      "先打破屏障，等保护图标消失再换回属性攻击。吸收仍会把对应属性的攻击变成治疗。"
+    ],
+    "quests-messenger-2": [
+      "quests.html#messenger",
+      "全汉化版 · 支线 Q49",
+      "信使第一站",
+      "去榆树村旅馆西北方的民居找瑞利斯·哈特。拿到信后检查日志，下一站应是达利姆镇。"
+    ],
+    "equipment-core-install": [
+      "equipment.html#core-install",
+      "全汉化版 · 装备",
+      "装了核心却找不到技能？",
+      "先确认拿到核心成品，再让对应角色穿上装好核心的装备。进战斗后检查能力或法术列表。"
+    ],
+    "quests-perfect-recipe-2-2": [
+      "quests.html#perfect-recipe-2",
+      "全汉化版 · 支线",
+      "去过农场还能补接吗？",
+      "可以。解决杰瑞德的事后，先回达利姆镇的旅馆找马特，再到森库斯特农场的农舍找雪拉领取食谱。"
+    ],
+    "equipment-battle-basics-2": [
+      "equipment.html#battle-basics",
+      "全汉化版",
+      "谁会先行动？",
+      "画面上方的行动条会列出本回合和下回合的顺序。技能可以改变先后，选指令前再看一次。"
+    ],
+    "quests-messenger-3": [
+      "quests.html#messenger",
+      "全汉化版 · 支线 Q49",
+      "最后一封信送完后去哪儿？",
+      "七站都交接过、实验室的救援剧情结束后，到雷鸥港东北侧找瑞利斯领取魔力充能手镯。"
+    ],
+    "en-exploration-arena-shop": [
+      "en/exploration.html#arena-shop",
+      "Official FINAL",
+      "Where to spend medals",
+      "Talk to the merchant to the right of the center counter. Accepting The King’s Request! expands the shop immediately."
+    ],
+    "en-exploration-arena-medals": [
+      "en/exploration.html#arena-medals",
+      "Official FINAL",
+      "How many wins do I need?",
+      "After accepting The King’s Request!, a Special Challenge win pays 400 medals. Subtract the medals you have before planning runs."
+    ],
+    "en-quests-the-kings-request": [
+      "en/quests.html#the-kings-request",
+      "Official FINAL",
+      "Both battles cleared?",
+      "Win the Darkspore portal battle and the arena’s Special Challenge in either order. Return to the soldier in Regull Port to finish."
+    ],
+    "en-quests-crafting-the-unknown": [
+      "en/quests.html#crafting-the-unknown",
+      "Official FINAL",
+      "Where to turn in the materials",
+      "Find Bik Phyllus in northwest Artellus Town. Accept the quest, then bring all five materials together for the Monster Bracelet."
+    ],
+    "en-quests-messenger": [
+      "en/quests.html#messenger",
+      "Official FINAL · Side quest",
+      "Mana-Charge Bracelet",
+      "Finish all seven deliveries and the rescue at the Emerald Lab, then speak to Rhillis Hart in northeastern Regull Port to collect the bracelet."
+    ],
+    "en-quests-slibs-friends": [
+      "en/quests.html#slibs-friends",
+      "Official FINAL",
+      "Found the slime but no recipe?",
+      "Go back outside the abandoned house. Talk to each friend you sent home to collect its recipe."
+    ],
+    "en-quests-perfect-recipe-2": [
+      "en/quests.html#perfect-recipe-2",
+      "Official FINAL · Side quest",
+      "The Perfect Recipe 2",
+      "After the contract scene, talk to Mat Calib at the inn in east Dhalium before your first farm visit. No ingredients required."
+    ],
+    "en-equipment-battle-basics": [
+      "en/equipment.html#battle-basics",
+      "Official FINAL",
+      "Protection or absorption?",
+      "Break the barrier and wait for the protection icon to disappear before switching back. An absorbed element can still heal the enemy."
+    ],
+    "en-quests-messenger-2": [
+      "en/quests.html#messenger",
+      "Official FINAL · Side quest",
+      "The Messenger · First stop",
+      "Look for Rhillis Hart in the house northwest of Elm Inn. After taking the letter, check the journal for Dhalium."
+    ],
+    "en-equipment-core-install": [
+      "en/equipment.html#core-install",
+      "Official FINAL · Equipment",
+      "Can’t find a core skill?",
+      "Make or buy the core itself, then equip the item with that core on the right character. Check Ability or Magic in battle."
+    ],
+    "en-quests-perfect-recipe-2-2": [
+      "en/quests.html#perfect-recipe-2",
+      "Official FINAL · Side quest",
+      "Already visited the farm?",
+      "You can still get the recipe. After defeating Gerard, talk to Mat at the inn in Dhalium, then visit Shiela at the farmhouse in Sunkurst."
+    ],
+    "en-equipment-core-install-2": [
+      "en/equipment.html#core-install",
+      "Official FINAL · Equipment",
+      "Have the Heavy Core Recipe?",
+      "Craft the core itself first. In Equip Core, choose a piece of equipment with a matching slot. The recipe alone cannot be equipped."
+    ]
+  },
+  "pages": {
+    "equipment.html": [
+      [
+        "head-boots",
+        "扩展奖牌商店",
+        "exploration-arena-shop"
+      ],
+      [
+        "accessories-shields",
+        "扩展奖牌商店",
+        "exploration-arena-shop"
+      ],
+      [
+        "ultimate",
+        "奖牌与报名费预算",
+        "exploration-arena-medals"
+      ],
+      [
+        "alpha-bond",
+        "国王的请求",
+        "quests-the-kings-request"
+      ],
+      [
+        "alpha-bond",
+        "900枚奖牌的兑换规划",
+        "exploration-arena-medals"
+      ],
+      [
+        "wishing-star",
+        "传说中的山铜",
+        "quests-legendary-orichalcum"
+      ],
+      [
+        "unique",
+        "魔物手镯",
+        "quests-crafting-the-unknown"
+      ],
+      [
+        "unique",
+        "魔力充能手镯",
+        "quests-messenger"
+      ],
+      [
+        "materials",
+        "山铜请求",
+        "quests-legendary-orichalcum"
+      ],
+      [
+        "materials",
+        "创造未知",
+        "quests-crafting-the-unknown"
+      ],
+      [
+        "common-cores",
+        "找到蓝色史莱姆，再回废弃小屋外领它的设计图",
+        "quests-slibs-friends"
+      ],
+      [
+        "food-use",
+        "完美食谱2",
+        "quests-perfect-recipe-2"
+      ]
+    ],
+    "exploration.html": [
+      [
+        "arena",
+        "国王的请求",
+        "quests-the-kings-request"
+      ],
+      [
+        "arena-normal",
+        "屏障、属性保护与吸收",
+        "equipment-battle-basics"
+      ],
+      [
+        "arena-special",
+        "国王的请求",
+        "quests-the-kings-request"
+      ]
+    ],
+    "gm-differences.html": [
+      [
+        "gm-main",
+        "国王请求的回交",
+        "quests-the-kings-request"
+      ]
+    ],
+    "journey.html": [
+      [
+        "elm-messenger",
+        "信使流程",
+        "quests-messenger-2"
+      ],
+      [
+        "ruins-rest",
+        "核心安装与技能检查",
+        "equipment-core-install"
+      ],
+      [
+        "dhalium-handoff",
+        "完美食谱2的早期接取",
+        "quests-perfect-recipe-2"
+      ],
+      [
+        "dhalium-info",
+        "完美食谱2",
+        "quests-perfect-recipe-2"
+      ],
+      [
+        "dhalium-next",
+        "完美食谱2",
+        "quests-perfect-recipe-2-2"
+      ],
+      [
+        "dhalium-next",
+        "战斗资源与成长基础",
+        "equipment-battle-basics-2"
+      ],
+      [
+        "lemuria-next",
+        "战斗基础",
+        "equipment-battle-basics-2"
+      ],
+      [
+        "bond-of-two",
+        "食谱2",
+        "quests-perfect-recipe-2-2"
+      ],
+      [
+        "mine-entry",
+        "寻找史莱姆",
+        "quests-slibs-friends"
+      ],
+      [
+        "artellus-three-locals",
+        "棕色史莱姆",
+        "quests-slibs-friends"
+      ],
+      [
+        "artellus-before-canyons",
+        "创造未知",
+        "quests-crafting-the-unknown"
+      ],
+      [
+        "emerald-detours",
+        "传说中的山铜",
+        "quests-legendary-orichalcum"
+      ],
+      [
+        "behemoth-proof",
+        "创造未知",
+        "quests-crafting-the-unknown"
+      ],
+      [
+        "ocean-revisits",
+        "山铜请求",
+        "quests-legendary-orichalcum"
+      ],
+      [
+        "arcius-late-tasks",
+        "国王的请求",
+        "quests-the-kings-request"
+      ],
+      [
+        "finale-revisits",
+        "国王的请求",
+        "quests-the-kings-request"
+      ],
+      [
+        "finale-revisits",
+        "信使",
+        "quests-messenger-3"
+      ]
+    ],
+    "memories.html": [
+      [
+        "third-scene",
+        "国王的请求",
+        "quests-the-kings-request"
+      ]
+    ],
+    "quests.html": [
+      [
+        "slibs-finish",
+        "核心怎样安装",
+        "equipment-core-install"
+      ],
+      [
+        "late-medals",
+        "奖牌与报名费规划",
+        "exploration-arena-medals"
+      ],
+      [
+        "late-medals",
+        "完整奖牌商店",
+        "exploration-arena-shop"
+      ]
+    ],
+    "en/equipment.html": [
+      [
+        "head-boots",
+        "Expanded Medal Shop",
+        "en-exploration-arena-shop"
+      ],
+      [
+        "accessories-shields",
+        "Expanded Medal Shop",
+        "en-exploration-arena-shop"
+      ],
+      [
+        "ultimate",
+        "medal budget",
+        "en-exploration-arena-medals"
+      ],
+      [
+        "alpha-bond",
+        "The King’s Request!",
+        "en-quests-the-kings-request"
+      ],
+      [
+        "unique",
+        "Crafting the Unknown",
+        "en-quests-crafting-the-unknown"
+      ],
+      [
+        "unique",
+        "The Messenger",
+        "en-quests-messenger"
+      ],
+      [
+        "common-cores",
+        "Return to the blue Slib for the reward",
+        "en-quests-slibs-friends"
+      ],
+      [
+        "food-use",
+        "The Perfect Recipe 2",
+        "en-quests-perfect-recipe-2"
+      ]
+    ],
+    "en/exploration.html": [
+      [
+        "arena",
+        "The King’s Request!",
+        "en-quests-the-kings-request"
+      ],
+      [
+        "arena-normal",
+        "barriers, protection, and absorption",
+        "en-equipment-battle-basics"
+      ],
+      [
+        "arena-weapons",
+        "The King’s Request!",
+        "en-quests-the-kings-request"
+      ]
+    ],
+    "en/journey.html": [
+      [
+        "elm-messenger",
+        "The Messenger",
+        "en-quests-messenger-2"
+      ],
+      [
+        "ruins-rest",
+        "core tutorial",
+        "en-equipment-core-install"
+      ],
+      [
+        "dhalium-info",
+        "The Perfect Recipe 2",
+        "en-quests-perfect-recipe-2"
+      ],
+      [
+        "dhalium-next",
+        "The Perfect Recipe 2",
+        "en-quests-perfect-recipe-2-2"
+      ],
+      [
+        "arcius-late-tasks",
+        "The King’s Request!",
+        "en-quests-the-kings-request"
+      ]
+    ],
+    "en/memories.html": [
+      [
+        "third-scene",
+        "The King’s Request!",
+        "en-quests-the-kings-request"
+      ]
+    ],
+    "en/quests.html": [
+      [
+        "home-at-last",
+        "make the Heavy Core",
+        "en-equipment-core-install-2"
+      ],
+      [
+        "slibs-finish",
+        "Installing cores",
+        "en-equipment-core-install"
+      ],
+      [
+        "late-medals",
+        "entry fee and medal tables",
+        "en-exploration-arena-medals"
+      ],
+      [
+        "late-medals",
+        "Medal Shop",
+        "en-exploration-arena-shop"
+      ]
+    ]
+  }
+}
