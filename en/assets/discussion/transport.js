@@ -128,6 +128,7 @@
         turnstileToken: input.turnstileToken, honeypot: input.honeypot,
       };
       if (owner) payload.community = owner.fields(input);
+      if (payload.community && input.badge) payload.community.badge = input.badge;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 15_000);
       try {

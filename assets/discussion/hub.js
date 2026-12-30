@@ -249,6 +249,7 @@
       timestamp.dateTime = time.toISOString();
       info.append(timestamp);
     }
+    if (community) window.characterBadges?.append(info,row.badge);
     window.route19?.('card',info,row,target.pathname);item.append(title, excerpt, info);
     excerpt.className = 'summary';
     return item;

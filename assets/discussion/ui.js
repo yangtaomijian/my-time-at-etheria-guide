@@ -611,6 +611,7 @@
         for (const label of community.labels(comment)) meta.append(make('span','et-topic',label));
       }
       meta.append(make('strong', 'kt-discussion-author', author(comment)));
+      if (community) window.characterBadges?.append(meta,comment.badge);
       if (community && (isRoot || (root.status === 'published' && comment.isStarter)))
         meta.append(make('span','kt-discussion-tag et-starter',community.t('楼主','OP')));
       if (comment.authorKind === 'maintainer') meta.append(make('span', 'kt-discussion-tag', words.maintainer));
@@ -954,6 +955,7 @@
   form.append(composerTarget, identity, nameLabel, nameInput, nameError, nickname.row, bodyLabel, bodyInput, bodyError,
     subscriptionOptions, honeypot, verifySlot, formStatus, verifyRetry, actions);
   richText.mount(bodyInput);
+  const badges = community && writeEnabled ? window.characterBadges?.create(nameInput,saveDraft) : null;
   if (writeEnabled) composerHost.append(form);
   const fields = community?.editor(make, bodyLabel, saveDraft);
   const writing = writeEnabled ? window.createEtheriaComposer?.({
@@ -1042,7 +1044,7 @@
   const points = value => Array.from(value).length;
   function saveDraft() {
     if (state.activeTarget) state.drafts.set(state.activeTarget,
-      { name: nickname.draft(), body: bodyInput.value, ranges:bodyInput.fx.spans(), sourceHash:state.sourceHash, ...fields?.values(), optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
+      { name: nickname.draft(), badgeChoice: badges?.draft(), body: bodyInput.value, ranges:bodyInput.fx.spans(), sourceHash:state.sourceHash, ...fields?.values(), optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
   }
   function fieldError(input, messageNode, messageText) {
     messageNode.textContent = messageText || '';
@@ -1134,6 +1136,7 @@
 
   function updateSubmit() {
     sourceClear.disabled = sourceSelect.disabled = state.posting;
+    badges?.lock(state.posting || state.uncertainTargets.has(state.activeTarget));
     fields?.lock(state.posting);
     const uncertain = state.uncertainTargets.has(state.activeTarget);
     submit.disabled = state.posting || state.pending || uncertain || !token || !state.activeTarget ||
@@ -1243,7 +1246,7 @@
     state.activeTarget = target; state.activeReply = found ? { rootId: found.root.id, guideVersion: found.root.guideVersion, section: found.section } : null; state.opener = opener;
     const draft = writing?.restore(target) ?? state.drafts.get(target);
     showSource(target, draft);
-    nickname.sync(draft?.name); bodyInput.value = draft?.body ?? ''; bodyInput.fx.restore(draft);
+    nickname.sync(draft?.name); badges?.restore(draft?.badgeChoice); bodyInput.value = draft?.body ?? ''; bodyInput.fx.restore(draft);
     fields?.open(found, draft);
     optIn.checked = draft?.optIn === true; draftEmail.value = draft?.email ?? ''; draftEmailWrap.hidden = !optIn.checked;
     honeypot.value = '';
@@ -1381,9 +1384,11 @@
     };
     if (subscriptionSnapshot.proof) payload.subscriptionProof = subscriptionSnapshot.proof;
     try {
+      if (badges?.value()) payload.badge = badges.value();
       const posted = await runtime.transport.postComment(payload);
       if (posted?.httpStatus !== 201) throw Error('DISCUSSION_POST_FAILED');
       nickname.commit(payload.displayName);
+      badges?.commit();
       window.route19?.('posted',posted.commentId,payload.parentCommentId,payload.guideVersion,found?.root);
       if (writing) writing.forget(target);
       else state.drafts.delete(target);
