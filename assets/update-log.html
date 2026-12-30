@@ -94,6 +94,27 @@
 #quarto-document-content .update-group > .update-share + details > summary .anchorjs-link {
   display: none !important;
 }
+
+@media screen {
+  html[data-gr-size=large] { --log-text-size:1.125rem; }
+  html[data-gr-size=larger] { --log-text-size:1.25rem; }
+  html[data-gr-size] #quarto-document-content .update-group :is(p:not(:has(time)),li) {
+    font-size:var(--log-text-size) !important; overflow-wrap:anywhere;
+  }
+  html[data-gr-spacing=loose] #quarto-document-content .update-group :is(p:not(:has(time)),li) {
+    line-height:2.05 !important;
+  }
+}
+.update-share-options {display:none}
+@media (hover:none), (pointer:coarse), (max-width:767.98px) {
+  #quarto-document-content .update-share-options {
+    display:block; margin:0 0 .45rem auto; min-height:44px; padding:.3rem .5rem;
+    background:none; border:0; color:var(--et-read-link); font-size:.88rem;
+  }
+  #quarto-document-content:has(.update-share-options[aria-pressed=false]) .et-share-paragraph {display:none}
+  #quarto-document-content:has(.update-share-options[aria-pressed=true]) .et-shareable {padding-inline-end:44px; min-height:44px}
+  #quarto-document-content .et-share-paragraph {inset-inline:auto 0;width:42px;height:42px}
+}
 </style>
 <script>
 (() => {
@@ -115,6 +136,30 @@
       group.prepend(share);
     }
   }
+
+  // Read the existing display preference without creating a history entry.
+  try {
+    const pref = JSON.parse(localStorage.getItem("carambi.display.v1.et"));
+    if (["large","larger"].includes(pref?.size)) document.documentElement.dataset.grSize = pref.size;
+    if (pref?.spacing === "loose") document.documentElement.dataset.grSpacing = "loose";
+  } catch {}
+  document.addEventListener("DOMContentLoaded", () => {
+    const main = document.getElementById("quarto-document-content");
+    if (!main?.querySelector(".et-share-paragraph")) return;
+    const en = document.documentElement.lang.startsWith("en");
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "update-share-options";
+    const label = en ? "Show paragraph links" : "显示段落链接";
+    toggle.textContent = label;
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.onclick = () => {
+      const show = toggle.getAttribute("aria-pressed") !== "true";
+      toggle.setAttribute("aria-pressed", String(show));
+      toggle.textContent = show ? (en ? "Hide paragraph links" : "收起段落链接") : label;
+    };
+    main.querySelector(".update-group").before(toggle);
+  }, {once:true});
 
   function revealTarget() {
     const target = document.getElementById(location.hash.slice(1));

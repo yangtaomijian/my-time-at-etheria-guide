@@ -70,7 +70,7 @@ for page in ROOT.rglob('*.html'):
     reading = f'<link rel="stylesheet" href="{reader[bundle + ".css"]}">'
     library = f'<script src="{reader[bundle + ".js"]}" data-guide="{SITE}"></script>'
     head = (reading if article else '') + common
-    if article and not home:
+    if article:
         head += reading_actions
     head += controls_css
     if rel.as_posix() in ('equipment.html', 'en/equipment.html'):
