@@ -11,6 +11,10 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 
 ## Layout and navigation {#layout-updates .update-group}
 
+### <time datetime="2026-12-31">31 December 2026</time> {#search-history}
+
+- **Save search history** is off by default. When it’s on, this browser remembers your last eight searches. A term is saved only when you select a result or press Enter. The two editions keep separate histories. Turning off search history clears the list.
+
 ### <time datetime="2026-12-30">30 December 2026</time> {#collection-checks}
 
 - The [crafting calculator](equipment.qmd) adds up the Mythril and Diamond Ore needed for several pieces of equipment, including multiple copies. It counts the crystals, bars and ore in your inventory using the Official FINAL recipes of 4 ore per bar and 2 bars per crystal.
