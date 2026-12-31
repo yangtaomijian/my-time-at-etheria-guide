@@ -38,6 +38,8 @@ website:
         href: equipment.qmd
       - text: Memories
         href: memories.qmd
+      - text: Cast
+        href: profiles.html
       - text: Updates
         href: updates.qmd
   page-footer:

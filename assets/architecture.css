@@ -4,7 +4,7 @@
 .section-menu{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--kt-border-strong)}
 #quarto-document-content a.section-entry[href]{display:grid;grid-template-columns:2.2rem 1fr 1.2rem;gap:.6rem;align-items:start;padding:1.15rem 1.2rem 1.15rem 0;border-bottom:1px solid var(--kt-border);color:var(--kt-text);text-decoration:none;min-width:0}
 #quarto-document-content a.section-entry:nth-child(even){padding-left:1.1rem;border-left:1px solid var(--kt-border)}
-#quarto-document-content a.section-entry:last-child{grid-column:1/-1;border-left:0;padding-left:0}
+#quarto-document-content a.section-entry:last-child:nth-child(odd){grid-column:1/-1;border-left:0;padding-left:0}
 #quarto-document-content a.section-entry:hover{background:var(--kt-surface-muted)}
 .section-num{font-family:var(--kt-font-editorial);font-size:1.45rem;line-height:1.2;color:var(--kt-accent)}
 .section-label{display:block;font-size:1.17rem;line-height:1.4;font-weight:680;color:var(--kt-heading);margin-bottom:.3rem}

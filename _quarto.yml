@@ -39,6 +39,8 @@ website:
         href: memories.qmd
       - text: 版本与 Q66
         href: gm-differences.qmd
+      - text: 人物志
+        href: profiles.html
       - text: 更新记录
         href: updates.qmd
   page-footer:

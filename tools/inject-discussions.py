@@ -14,6 +14,8 @@ for root in (Path('public'), Path('public/en')):
     css, js = (sha256((root / 'assets' / name).read_bytes()).hexdigest()[:12]
                for name in ('share.css', 'share.js'))
     for page in root.glob('*.html'):
+        if page.name == 'profiles.html':
+            continue
         html = page.read_text()
         assert html.count('</main>') == html.count('</head>') == 1
         assert 'assets/share.js' not in html
@@ -115,7 +117,7 @@ for language, root in [('zh-Hans', Path('public')), ('en', Path('public/en'))]:
 print('Etheria discussion hubs: Chinese and English, production HTTPS only, no search indexing.')
 
 for root, count in [(Path('public'), 9), (Path('public/en'), 8)]:
-    pages = list(root.glob('*.html'))
+    pages = [p for p in root.glob('*.html') if p.name != 'profiles.html']
     assert len(pages) == count
     for page in pages:
         text = page.read_text()

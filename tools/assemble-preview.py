@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import json
 import os
+from profiles.build import build as build_profiles
 
 ROOT = Path.cwd()
 CN = set('index journey quests exploration equipment memories gm-differences updates'.split())
@@ -71,6 +72,10 @@ def verify(out):
             t=(f.parent/unquote(u.path)).resolve() if u.path else f
             assert t.exists(), (f,x)
             if t in pages and u.fragment: assert unquote(u.fragment) in pages[t].anchors,(f,x)
+            # The standalone reader has one explicit link to the other edition.
+            if f.name == 'profiles.html' and x == ('../profiles.html' if f.parent.name == 'en' else 'en/profiles.html'):
+                assert t in pages and t.name == 'profiles.html'
+                continue
             assert (t.is_relative_to(out/'en') if f.parent.name=='en' else not t.is_relative_to(out/'en')),(f,x)
             n+=1
     print(f'{len(pages)} pages, {n} checked local references')
@@ -80,6 +85,7 @@ with TemporaryDirectory(prefix='.assemble-',dir=ROOT) as work:
     preview=Path(work)/'preview'
     export(ROOT/'_site',preview,CN)
     export(ROOT/'en'/'_site',preview/'en',EN)
+    build_profiles(preview)
     verify(preview)
     dst=ROOT/'public'
     if dst.exists(): rmtree(dst)

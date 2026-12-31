@@ -92,6 +92,11 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 
 ## Guide content and releases {#guide-versions .update-group .major-update}
 
+### <time datetime="2027-01-01">1 January 2027</time> {#character-profiles}
+
+- The new [Character Profiles](profiles.html) explore the lives and relationships of Drey, Garet, Lex and Su. Search by name in English or Chinese, or [compare perspectives](profiles.html#compare-family-0) to read about the same event from two or all four points of view.
+- Choose the last main quest you finished to keep later events hidden. Side quests, optional conversations and the epilogue have separate controls. Your browser saves progress for Official FINAL and the Chinese edition separately.
+
 ### <time datetime="2026-12-30">30 December 2026</time> {#block-puzzles}
 
 - The [block puzzles](journey.qmd) now explain how to read the sliding distances and where each block should end up.

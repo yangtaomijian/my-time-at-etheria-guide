@@ -1,0 +1,301 @@
+{
+  "sources": {
+    "forest": "Unknown Forest · Waking up and making a sword",
+    "dog": "Unknown Forest · Treating the wounded dog",
+    "meal": "Elm Village · The invitation and dinner at the inn",
+    "room": "Elm Inn · The morning after their first night",
+    "gear": "Elm Village · Introductions outside the item shop",
+    "camp": "Forgotten Ruins · Supper and the first watch",
+    "fight": "Forgotten Ruins · The next morning / Dhalium · Outside the slave shop",
+    "cell": "Bandit cave · The conversation in the cell",
+    "bond": "Bandit cave · After the fight with Gerard",
+    "chef": "Forest camp · Cooking for three",
+    "su": "Forest camp · Drey’s thoughts and Su’s first words",
+    "night": "Forest camp · Garet and Drey in private",
+    "poor": "Lemuria · Families in the lower district",
+    "king": "Lemuria · The king’s question to Garet",
+    "house": "Lemuria · Settling into the upper district",
+    "chat": "New home · Speaking to Garet again the following morning",
+    "lex": "Guardian Grounds · Lex on his position as a guardian",
+    "dreams": "New home · Drey’s dream",
+    "fruit": "Green Valley · The fruit tree",
+    "oct": "Hunting festival · The solo challenge on the beach",
+    "sea": "On the voyage from Regull Port to Arcius · Before the attack",
+    "past": "Artellus · A conversation about home at night",
+    "curtis": "Artellus · Mayor Curtis recalls Garet’s father",
+    "group": "Artellus · Plans for the journey ahead",
+    "family": "Drey’s memories · His mother and their life at home",
+    "home": "Emerald Forest · Drey and Garet reunited",
+    "ring": "Union Link · The ceremony in Elm Village and the exchange after the duel",
+    "snow": "Snowbell · Resting after both late quests",
+    "end": "Epilogue · Two years later",
+    "jiru": "Emerald Garden · Garet asks Jiru about contracts",
+    "shop": "Dhalium · In and outside the slave shop",
+    "trail": "Sunkurst Farm · The wounded man and the note at the farmhouse",
+    "leap": "Gale Mountains · A gap in the path and the scent outside the cell",
+    "voice": "Bandit cave · Lex tells Garet and Drey about his work",
+    "bridge": "Lumbly Bridge · The second fight and the conversation afterwards",
+    "strong": "Lemuria · Garet and Su wait for the others",
+    "testimony": "Lemuria · Lex gives his account to Terry and Fredrik",
+    "jail": "The prison · Finding the key",
+    "reunite": "The sewers · The party reunites",
+    "returnLex": "The palace · Clyde’s testimony and Lex’s decision",
+    "father": "Guardian Grounds · Terry and Lex after the trial",
+    "ball": "New home · Talking to Lex after the trial",
+    "clean": "New home · Talking to Su",
+    "altar": "Redsea Ruins · A stain on the altar",
+    "saveRed": "Green Valley · The red Slib outside the abandoned house",
+    "red": "Finding Slibs · Outside after reading the old notes",
+    "game": "The hunting festival · Choosing a contestant and seeing him off",
+    "mine": "Femura Mine · A disagreement about stopping to rest",
+    "tool": "Femura Mine · Repairing the cart",
+    "blush": "Balora · Returning from the mine",
+    "bed": "Artellus Inn · The story of how they met",
+    "wait": "Emerald Garden · Waiting outside Jiru’s laboratory",
+    "cold": "Snowbell · Talking to Lex",
+    "big": "Snowbell · Talking to Su",
+    "shield": "Arcius · Confronting Lucis",
+    "future": "Fortress of Souls · The party’s answers to Mortimus",
+    "guardEnd": "Epilogue · Terry speaks of his son before the king",
+    "pink": "Epilogue · Su and the pink Slib",
+    "pass": "Lemuria · Two temporary passes",
+    "echoes": "Lemuria · At the lift and in the throne room",
+    "child": "Lower district · Judah’s visit",
+    "missing": "Lower district · A witness tells Drey what happened",
+    "captain": "The sewers and the church · Recognising Clyde and coming to his aid",
+    "report": "Captain’s residence · Speaking with Fredrik",
+    "test": "Guardian Grounds · Terry explains the trial",
+    "couple": "Q10 · The mayor of Dhalium responds",
+    "sand": "The desert and Redsea Ruins · Terry and Lex on Clyde’s trail",
+    "town": "Balora · Plans for dealing with the impostor",
+    "restless": "Artellus · A dream at the inn and the following morning",
+    "cry": "Drey’s memories · Wishing he could grow up faster",
+    "hospital": "Drey’s memories · Coming home from work",
+    "call": "Drey’s memories · The two times Garet mentions Lex and Su",
+    "forestFight": "Emerald Forest · Checking on the others after the fight",
+    "fatherSon": "Arcius · A father and son in the snow",
+    "healing": "Snowbell · Treating the boy’s father and offering to help",
+    "doubles": "Fortress of Souls · Two encounters with Drey’s doubles",
+    "motherDream": "Forest camp · What Drey’s mother set aside for him"
+  },
+  "notes": {
+    "family": "Drey remembers trying to save up with his mother. The Chinese edition describes their struggle to get by.",
+    "future": "Mortimus promises to lift the curse. The Chinese edition adds a promise to abolish the class system.",
+    "healing": "Su admires the lights from the spell. In the Chinese edition he praises Papa’s skill.",
+    "mine": "Su sounds out “robot” while Lex tries “machines”. In the Chinese edition Su echoes Lex instead.",
+    "couple": "The mayor identifies the five hundred gold as the price he paid for the man.",
+    "report": "The Chinese reward message comments on what Lex has learned about being a guardian. The original lists the reward alone.",
+    "bridge": "The barrier in the bridge scene covers the party in both editions. In regular battles, the 100 AP Su Barrier protects one ally in Official FINAL and the whole party in the Chinese edition.",
+    "saveRed": "The reward messages list the item and Su Cannon. The Chinese edition adds a comment on Su growing up and his bond with Drey.",
+    "shop": "",
+    "blush": "Su pronounces “blushing” as “busshing” and later “bussing”.",
+    "cold": "Drey specifically offers to cook for Lex.",
+    "bond": "The item notice simply records the reward. Garet explains his decision in the preceding conversation.",
+    "chat": "Garet says, “Things will be different between us from now on.”",
+    "night": "The conversation about jealousy is also present in Safe Mode.",
+    "snow": "Garet’s apology appears in both versions of the scene, including Safe Mode."
+  },
+  "bios": {
+    "drey": [
+      [0, "Drey", "forest", "Drey wakes in an unfamiliar forest with no idea how he got there. When a monster blocks his path, he discovers he can turn the scraps of wood he picked up into a sword."],
+      [1, "A newcomer to Lemuria", "meal", "Anyone in Lemuria can tell from Drey’s blue eyes that he’s an Alpha. Drey himself has to ask what the word means. When Garet explains how eye colour determines rank, Drey wants to know what happens if someone goes blind and whether an Omega can get the same treatment as anyone else."],
+      [1, "A remedy in the woods", "dog", "Drey’s first thought on finding a badly wounded dog is to look for a vet. Out in the woods, he has to make do with what he can find. The same knack that let him make a sword helps him turn Eltio leaves into a salve."],
+      [2, "Cooking", "meal camp", "Drey picked up a few tricks in the kitchen back home. He has little praise for the food at the Elm inn, though he’s hardly sure what he can make of his own supplies the first time he cooks for Garet. Supper turns out so well that he starts making plans to look for recipes in Dhalium."],
+      [5, "Where to settle", "meal su", "At the inn in Elm Village, Drey is still trying to work out how to get home. By the time he’s travelling with friends, the chance to make a life here has begun to appeal to him. He likes the idea of spending his days adventuring with a sword and magic, and there’s little he wants to go back to."],
+      [5, "A dream at camp", "motherDream", "In Drey’s dream, his father tracks them down and demands something his mother has put aside for her son. By the time Drey comes home she’s badly hurt, but the first thing she does is apologise to him."],
+      [7, "Dreams of his family", "dreams", "In a dream at the new house, Drey learns the doctor couldn’t save his mother. His father still wants to know about the money she left. Drey blames him for her death and refuses to call him Dad."],
+      [13, "Another world", "past", "Drey usually says he grew up a long way away, afraid that anyone who hears the truth will laugh. When Garet confides in him about his childhood, Drey finally tells him he comes from another world."],
+      [13, "A restless night", "restless", "In Artellus, Drey dreams he can’t move as his friends come under threat. All he can do is plead for them to be spared. When Garet complains about his tossing and turning the next morning, Drey apologises and says it must have been a good dream."],
+      [14, "His mother", "family cry hospital", "As a boy, Drey wanted to grow up fast enough to protect his mother from his father’s beatings. She struggled to keep him in school, and he found work so they could save up and move out. He came home from work one day to find her on the floor. He got her to the hospital but the doctors couldn’t save her. He still wonders whether she would have lived if he’d stayed home that day."],
+      [16, "Healing by trial and error", "dog healing", "Drey has always used physical ingredients for healing. When his usual spell fails in Snowbell, he tries the essence left by the Lightspores. The wound heals, though Garet is uneasy about the risk and Drey admits he should have tested the idea first."],
+      ["end", "A new form of contract magic", "end", "Two years on, the king has agreed to try the contract magic Drey has been developing. Drey hopes it will make contracts safer for everyone involved."]
+    ],
+    "garet": [
+      [1, "Garet", "meal", "Garet is a Feraldian Drey meets in Elm Village. Drey has plenty of questions about local customs, but what puzzles Garet is why this stranger would want to share a table with him."],
+      [1, "Life as an Omega", "meal room", "Garet steals on his Alpha’s orders. As an Omega, he can be summoned back however far he runs, and the contract punishes him for disobedience."],
+      [2, "Supper and the first watch", "camp", "Garet used to count himself lucky if he had bread by the end of the day. After one taste of Drey’s cooking he can already suggest where to buy more recipes. With the ruins unsafe at night, he takes the first watch and promises to wake Drey when it’s time to trade places."],
+      [6, "Food for the lower district", "poor", "Garet knows what it’s like to go hungry. When supplies stop reaching Lemuria’s lower district, he shares the party’s provisions and water with the residents. To one boy worrying about his little sister he makes a point of saying there’s food for both of them."],
+      [12, "The hunting festival", "oct", "After beating the Octopus King alone, Garet asks Drey never to make him fight another octopus. The most Drey will promise is that next time they’ll all fight together."],
+      [6, "A child in the lower district", "child jail", "When Judah comes for a child in the lower district, Garet tells Su to hide and offers to go in the child’s place. He has never met the child. It’s Su, the one he sent into hiding, who later brings him the key to his cell."],
+      [13, "His earliest memories", "past", "Garet’s memories begin twenty years ago on the coast near Lemuria. Washed ashore with only his name to go on, he was afraid to approach strangers, especially Alphas. A Feraldian family came across him foraging in the woods and took him in. When the household was captured and sold off separately, Garet ended up with Gerard."],
+      [13, "His father and Mayor Curtis", "curtis", "According to Mayor Curtis, Garet spent part of his childhood in Artellus. His father was in poor shape when he arrived with Garet in his arms, but once they settled in he was always volunteering to help the townspeople. When the hunters looking for Garet discovered their hiding place, his father took him away for fear of bringing trouble on the town. Curtis regrets letting them go, but Garet is grateful for the shelter he gave them and the search he organised afterwards."],
+      [13, "Family by choice", "past house group", "A Feraldian family took Garet in as a child. Years later he shares a home in Lemuria with Drey, Lex and Su. When Curtis talks about raising Ivan and asks if Garet knows what it means to have family beyond blood, Garet says he does."],
+      [14, "The origins of contracts", "jiru", "When Jiru explains that Feraldians once used contract magic to protect others, Garet wants to know how Alphas came to use it against his people. Jiru can only speculate about how the spell changed over three thousand years. Garet blames the people who turned the spell against those it was meant to protect."]
+    ],
+    "lex": [
+      [2, "Lex", "shop", "Lex is a Drakewolf with a talent for hunting. He usually refers to himself by name. When Drey mistakes him for a dog, Lex explains what he is and offers to hunt for his new master."],
+      [4, "A change of voice", "voice", "Lex usually refers to himself by name, but when the conversation turns to the capital, his tone becomes so formal that Drey mistakes him for Garet. Lex once served as a guardian in Lemuria and knows someone there who ought to hear about what they’ve seen."],
+      [4, "Tracking and jumping", "trail leap", "Lex can pick up a bandit’s scent from a scrap of paper, though the smell of blood can swamp even his nose. He’s also a better jumper than Drey and volunteers to scout ahead when they reach a gap Drey can’t clear."],
+      ["ball", "A new toy", "ball", "The first time Lex sees a ball, he discovers how good it feels to bite down on it. Drey says that makes him rather like a dog. Lex has never met one, but a clever, loyal companion with a taste for play sounds like someone he’d like to know."],
+      [12, "Hunting", "game", "Garet readily admits that Lex can outrun him. Lex fancies his chances in a hunting contest and would gladly win one for Drey. Since the mayor insists on a Feraldian contestant, Lex cheers Garet on instead."],
+      [15, "At sea", "sea", "Lex has been aboard an old ship that belonged to the king’s father. Clyde was with him then, and Lex’s own father taught him how to keep his balance on deck. The rolling of the ship out of Regull Port hardly bothers him."],
+      ["cold", "First snow", "cold", "Lex likes the chill of snow on his fur. When Drey compares the melting snow to a cold bath, Lex admits he usually avoids the subject for fear of being made to take one. Drey offers to cook him something afterwards."],
+      [6, "Clyde’s guardian", "testimony captain returnLex", "As Captain Clyde’s guardian, Lex helped him investigate the chancellor in secret. When they were cornered at the gate, only Lex could squeeze through the bars. Clyde sent him for help, and Lex blamed himself for leaving him to fight alone. He recognises Clyde’s voice in the sewers despite the captain’s denials. When Judah wounds Clyde, Lex offers to protect him."],
+      [7, "The king’s protection", "lex", "In return for their service, the guardians of Lemuria have the king’s word that they won’t be treated like other Omegas. Lex knows what that protection is worth. He chooses to stay with Drey, who has given him a chance to make amends for leaving Clyde behind."],
+      [7, "His father, Terry", "testimony report test father", "Terry initially holds his son responsible for Clyde’s presumed death. Later he takes Lex to task for relying on his Alpha despite his training as a guardian. Lex admits his father’s doubts hurt, though he never resented him. After the trial Terry apologises, tells Lex how proud his mother would be and asks Drey to look after him."],
+      [11, "Following a scent", "sand", "Lex and Terry both know Clyde’s scent well, but even they struggle to follow his trail in a sandstorm. At the Redsea Ruins, Lex picks up an unfamiliar smell near the altar and his father notices it too."],
+      ["end", "Working with Terry", "guardEnd", "Terry tells the king how much they owe to Lex for finding the people using the outlawed spell. When Clyde praises his foresight, Lex says he learned a great deal on the journey with Drey."]
+    ],
+    "su": [
+      [5, "Su", "chef su", "Su is a Slib with a name for each of his companions before he has one of his own. After sharing Drey’s supper at camp he calls him Papa, then greets Garet as Mama and Lex as Uncle. When Drey asks his name and hears “Su?”, he offers it back as a suggestion."],
+      [6, "Growing stronger", "strong jail", "Su wants to grow up to be as strong as Papa and Mama. When Garet is locked up, he doubts Su has understood his plea for help. Su goes off alone, defeats the guard and comes back with the key."],
+      [6, "Picking up words", "echoes", "Su likes to echo the ends of sentences. He picks out “Thousand!” from the price of a pass and repeats “Doing!” when Garet says he knows what he’s doing. The king is astonished to hear a Slib speak, though Drey points out that Su is still learning."],
+      ["clean", "Helping Uncle clean", "clean", "Su finds an Elixir while helping Lex clean their new home. When he hands it to Drey he takes particular care to explain that he was helping Uncle when he found it."],
+      [11, "An appetite for the unfamiliar", "altar", "A stain on the altar in the Redsea Ruins looks like dried blood to Garet and smells dreadful to Lex. Su tries a mouthful before Drey can stop him and announces that he likes it."],
+      [12, "The fruit tree", "fruit altar", "The fruit in Green Valley draws Su away from the party. He understands why Drey was worried once Garet asks him to imagine being left alone with no sign of the others. Lex recognises the scent of the fruit from something Su tasted in the Redsea Ruins."],
+      [13, "Learning words from Uncle", "blush bed", "When Su notices Mama turning red, Lex teaches him the word “blushing”. Su’s first attempt comes out as “busshing”. He tries it again at the inn in Artellus when Drey starts telling the story of how he and Garet met."],
+      [5, "A barrier on Lumbly Bridge", "bridge", "Drey and Garet call Su back when he heads towards a monster on Lumbly Bridge. Su wants to help and puts up a barrier around the party. Even Lex, who knows a fair bit about Slibs, has never heard of one casting a protective spell."],
+      [12, "Another Slib in Green Valley", "saveRed", "Su volunteers to fight when the party comes to a red Slib’s rescue. Garet suspects the attention Drey gives the other Slib might make Su jealous. All Su says to Drey is “Papa”."],
+      ["red", "Finding Slibs", "red", "It’s Su who takes up the red Slib’s cause. After listening to it, he asks Papa to help find its missing friends."],
+      [16, "Protecting his family", "shield", "In Arcius, Lucis demands the last fragment from the party. Lex refuses to hand it over, and Su speaks up beside him. He wants to protect his family."],
+      [17, "Recognising Papa", "mine doubles", "The first time Su sees two Dreys in the mine, his hesitant “Papa?” gives way to anger at seeing his father hurt. In the Fortress of Souls he recognises the impostors straight away, whether there’s one of them or a whole crowd."],
+      ["end", "The pink Slib", "pink", "Su misses Papa, Mama and Uncle and wants to introduce a pink Slib to them. He tells his companion how strong he is now, just like Mama, and promises to keep the Slib safe."]
+    ]
+  },
+  "rel": {
+    "drey": {
+      "garet": [
+        [1, "meal", "Drey has questions about the country, and he’d much rather have company at supper than eat alone."],
+        [2, "gear fight", "Drey sees to it that Garet has a weapon to defend himself with before they’ve even exchanged names. In Dhalium, hurt that Garet blames him for interfering with the contract when he meant to help, Drey tells him to go if he wants to."],
+        [4, "cell bond", "What Drey remembers most fondly about camp is having a friend beside him. He also remembers how badly Garet wanted to be free. Once Gerard’s hold is broken, Drey offers to go back to Dhalium with him to have their own contract lifted."],
+        [14, "family home", "Drey worries he falls short of the kind, strong man he thinks Garet sees in him. Once Garet knows what happened to his mother, Drey apologises for hiding behind a smile when he was afraid to face his past."],
+        ["end", "end", "More than two years into their relationship, Drey still notices when Garet gets jealous and makes a point of telling him that nobody could take his place."]
+      ],
+      "lex": [
+        [2, "shop", "Drey admires the story Lex made up to get out of the shop. When he realises Lex is afraid of being abandoned, he promises never to leave him behind."],
+        [6, "testimony", "When Terry doubts his son, Drey asks why Lex would travel halfway across the country just to lie to his father. Lex has been afraid even Drey would turn him away. Drey apologises for missing the signs that his friend was in trouble."],
+        [7, "lex", "Drey worries their contract may have cost Lex the king’s protection. He’s moved by Lex’s loyalty, though on one occasion he also asks his guardian to keep a small mishap from Garet."]
+      ],
+      "su": [
+        [5, "su bridge", "Drey is so pleased to hear Su call him Papa that he wants the others to hear it too. He plans to let Su go back to the forest once the contract ends, until the little Slib protects the whole party on the bridge and puts his worries to rest."],
+        [6, "report", "Drey credits Garet and Lex with helping him defeat Gerard. A call from Su prompts him to tell Fredrik about a different battle too, the one on the bridge where Su helped them."],
+        [12, "fruit", "When Su thinks Papa is angry with him for wandering off, Drey explains that he was worried. Only once Su promises to stay close does Drey ask what brought him all the way out there."],
+        ["big", "big", "Drey imagines Su finding a family of his own when he grows up. Once Su names the three people he already has, Drey promises they’ll always be his family."]
+      ]
+    },
+    "garet": {
+      "drey": [
+        [1, "meal", "Garet is so surprised by the invitation that he asks Drey if he really means to share a table with him."],
+        [2, "room fight", "What frightens Garet most is losing control of his own body. When Drey describes a stretch of the night in the ruins that Garet can’t remember, Garet suspects that Drey too has used the contract to give him orders."],
+        [5, "cell bond night", "Garet is happy to call Drey his Alpha because Drey lets him make his own decisions. Having chosen to keep their bond, he admits he feels a little jealous when Drey forms another one, even with a Slib they’ve only just met."],
+        [6, "king", "When the king asks whether Garet trusts Drey, Garet finds the word inadequate. He would give his life for Drey of his own free will."],
+        ["chat", "chat", "Garet can look back on their rough start with affection. He tells Drey how glad he is they met and says things will be different between them from now on."],
+        [13, "town group", "When Drey wants to take on the impostor alone, Garet reminds him they’ve fought together all along. He later plans to go to the Emerald Garden alone himself. Lex points out that Drey would want them to travel together, and Garet agrees."],
+        [14, "family home", "Garet once assumed that being an Alpha meant Drey had grown up happy. Now he remembers how readily Drey accepted him, past and all, and gave him a family. He wants Drey to feel he can lean on them in turn."]
+      ],
+      "lex": [
+        [2, "shop", "Garet understands Lex without any trouble. He tells Drey his name and explains that Lex would rather risk his life with them than stay in the shop."],
+        [4, "voice", "Lex admits he once served as a guardian. Garet resents being kept in the dark and says he’ll forgive Lex only because Drey asks him to."],
+        [6, "voice reunite", "At first Garet is wary of how much Lex has kept to himself. By the time Lex tells him what happened in the capital, Garet thinks no apology is needed. Travelling together has given him ample reason to trust Lex."],
+        [14, "wait call", "Garet asks Lex to wait outside with Su in case something goes wrong. When he pleads with Drey to come back, it’s clear he worries about Lex as well. He can’t look after both of them on his own."]
+      ],
+      "su": [
+        [5, "su bridge", "Garet keeps protesting when Su calls him Mama, even as he answers to it. He once thought Su would be safer back in the forest. Lumbly Bridge gives him reason to reconsider."],
+        [6, "pass child jail reunite", "When Drey worries about leaving him on his own, Garet reminds him that he’ll have Su for company. He sends Su into hiding when Judah arrives. Later, telling Drey how he escaped from his cell, he gives Su the credit."],
+        [12, "fruit", "When Su wanders off and thinks Drey is angry, Garet asks him to imagine looking around and finding everyone he loves gone, with no idea where to look for them."]
+      ]
+    },
+    "lex": {
+      "drey": [
+        [2, "shop", "Fresh out of the shop, Lex worries that Drey might send him away. The moment Drey calls him clever, he’s eager to put his hunting skills to work for his new master."],
+        [4, "trail voice", "It matters to Lex that he can help. He apologises when he loses the trail at the farm, and even after the victory over Gerard he asks Drey, “Was I useful?”"],
+        [6, "testimony returnLex", "Lex intends to leave once he’s delivered his message to Fredrik. He’s afraid of endangering his friends and of what Drey might think when he learns the truth. By the time he meets Clyde again, Lex is asking Drey if he can stay."],
+        [7, "returnLex lex", "Staying with Drey was Lex’s own decision. Whatever becomes of his title in Lemuria, he intends to remain Drey’s guardian."],
+        ["end", "guardEnd", "Lex hasn’t seen Drey for a while. He still calls him master when he tells Clyde how much he learned on their journey."]
+      ],
+      "garet": [
+        [2, "shop", "Lex lets Garet relay his claim that he once belonged to Gerard. Outside the shop he admits to Drey that he invented the story to get away."],
+        [6, "reunite", "When the party reunites, Lex insists on telling Garet about his past himself. He says meeting them made it much easier to bear."],
+        [13, "group", "When Garet proposes looking for help alone, Lex insists on coming. His duty as a guardian includes looking after Garet and Su as well as Drey."],
+        [14, "wait", "Lex wants to stay beside Drey. He agrees to take Su outside when Garet explains his fears, but what Lex wants from Garet is a promise that both of them will come back safely."]
+      ],
+      "su": [
+        [5, "su bridge", "Knowing how shy Slibs usually are, Lex advises Drey to let Su go. After seeing the barrier on the bridge, he tells Drey that Su can look after himself."],
+        [6, "bridge missing", "When Garet and Su go missing, Drey takes his fear out on the witness. Lex, who once doubted Su could look after himself, reminds Drey how strong both Garet and Su are."],
+        [14, "wait", "When Su asks what a kiss is, Lex puts it in terms he can understand. It’s a way to show someone you love them and make them happy."]
+      ]
+    },
+    "su": {
+      "drey": [
+        [5, "chef su", "Drey shares his supper with Su at camp. When Drey wants the others to hear his new name, Su obliges with several more cries of Papa."],
+        [12, "fruit tool", "Su is upset at the thought that Papa might be angry. Once he understands how worried Drey was, he promises to stay close. When Drey needs to mend a mine cart, Su is the first to offer help."],
+        [13, "town", "Hearing Drey praise Lex for picking up a scent, Su offers to help find the next fragment. Papa says he’ll be counting on him too."],
+        [14, "wait", "When Drey wakes, Su wants Papa to know he did just as he was asked and waited for him."],
+        ["big", "big", "As far as Su is concerned, he doesn’t have to grow up to find a family. Papa, Mama and Uncle are right here."]
+      ],
+      "garet": [
+        [5, "su bridge", "Garet objects to being called Mama, but the name sticks. When danger comes, Su calls out for Papa and Mama together."],
+        [6, "strong jail", "To Su, Papa and Mama are equally strong. When Garet needs a way out of his cell, Su understands enough to set out on his own and bring him the key."],
+        [14, "strong forestFight", "In Lemuria, Mama told Su he’d grow up strong. When Garet worries that he may have hurt Drey during a fight in the Emerald Forest, Su finds his own way to reassure him. “Papa safe! Mama strong!”"],
+        ["end", "pink", "When Su has a companion of his own to protect, it’s Mama he measures his strength against."]
+      ],
+      "lex": [
+        [5, "su", "Lex is still laughing at Garet being called Mama when Su gives him a name of his own, Uncle."],
+        [6, "reunite", "When Lex apologises for keeping his past from the party, Su joins Garet in telling Uncle he believes him."],
+        ["clean", "clean", "Su is happy to help Uncle clean and takes the Elixir he finds straight to Papa."],
+        [13, "blush bed", "Su picks up “blushing” from Uncle. By the next time Mama looks embarrassed, he knows just when to use it, even if he hasn’t quite got the pronunciation right."]
+      ]
+    }
+  },
+  "groups": {
+    "family": [
+      [5, "Names", "Papa, Mama and Uncle", "su", "Drey coaxes Su into saying Papa again so the others can hear. Garet thinks he’s given too little thought to Su’s name, but Drey likes how easy it is to remember, and Su seems happy with it.", "Garet objects that Drey can’t be a Slib’s father, only to find that Su calls him Mama and won’t take correction.", "Lex has never heard a Slib speak. He’s still laughing at Garet being called Mama when Su calls him Uncle.", "Su has a name for each of the three by the time Papa asks what to call him. He makes a familiar sound, “Su”, and Drey offers it back to him as a name."],
+      [6, "Two passes", "Two passes to the upper district", "pass child missing jail", "With only two passes to go round, Drey asks if Garet will be all right on his own while he and Lex go ahead.", "Garet wants Lex to go because he knows the city. As for being alone, he reminds Drey that he’ll have Su with him.", "Lex is reluctant to leave the other two behind. When word comes that they’re in trouble, he’s the one who reminds Drey how capable both of them are.", "Su calls after Papa as the others leave. Garet promises to look after him, and when Garet is locked up, Su brings back the key."],
+      [7, "Time for a rest", "Heading home after the trial", "father", "Drey feels fit to travel further. Hearing that Su is hungry makes him realise it’s time to head back to their new home.", "Garet asks Drey if he’s tired. When Drey says he’s fine, Garet puts in a word for the rest of the party.", "Fresh from his trial, Lex is quick to reassure Drey that he can keep going.", "Su is the one who finally gets Drey to change his mind, simply by saying he’s hungry."],
+      [13, "Old stories", "The story of Elm Village", "bed blush", "The double bed in Artellus reminds Drey of their first night at an inn. Telling the story of the stolen gold, he makes sure the others know Garet had been acting under orders.", "Garet would happily leave certain details of that first night out of the story, especially with Su listening.", "Lex wants to hear how the two met. When the story catches up with him, he calls forming his bond with Drey the best thing that ever happened to him.", "Su tries out the word Uncle taught him for blushing. When Lex lists the monsters they’ve fought, Su pipes up to say he helped too."],
+      [13, "Going together", "Plans to go alone", "mine town group", "Drey snaps at his friends for urging him to rest after he’s hurt, then apologises. Back in town he wants to face the impostor alone. This time he thanks Garet for reminding him he has help.", "Garet insists they’ll fight together as they always have. Yet when Drey needs rescuing, he plans to go alone and tells Lex and Su to stay behind.", "Lex explains to Drey in the mine that Garet is worried about him. He feels much the same when Garet insists on going alone, afraid that he might never return.", "When Su offers to help find the fragment, Drey says he’s counting on him. Garet asks him to stay behind later, but Su wants to help Mama search too."],
+      [14, "Waiting", "Outside the laboratory", "wait home", "Drey wakes to tears he doesn’t understand. When Su tells him how patiently he waited, Drey apologises for frightening him.", "Garet promises to bring Drey back. Afraid of what Su might see if he fails, he asks Lex to wait outside with him.", "Lex wants to stay with Drey and fears for Garet’s safety too. He asks them both to come back safely and takes Su outside.", "Su would like to help, but he agrees to wait for Papa and Mama. He can’t wait to tell Drey he kept his word."],
+      [14, "Looking after one another", "Someone to lean on", "call home group strong forestFight", "For a while Drey doesn’t recognise Garet. As Garet describes their travels, Drey echoes two names from the story, Lex and Su.", "Pleading with Drey to come back, Garet asks who will look after Su, then who will look after Lex. He admits he can’t do it on his own.", "Lex includes Garet and Su in his duties as a guardian. When Garet proposes going alone, Lex worries that he might never make it back.", "In Lemuria, Garet comforted Su by telling him he’d grow up strong. In the Emerald Forest it’s Su who reassures him, in words he learned from Mama."],
+      [16, "In the snow", "Another family", "meal fatherSon healing", "The injured father fears an Alpha will take his son away. Drey promises them safety and helps carry him home. When it comes to finding the boy’s mother, Drey says rank has no bearing on who deserves help.", "In Elm Village, Garet had to make sure an Alpha really meant to share a meal with him. Now, when the father says he has no right to ask an Alpha for help, Garet offers on everyone’s behalf to find the boy’s mother.", "Lex is afraid the wounded father will freeze if they stay outside. Once indoors he explains that the creatures they fought smelled different from the Darkspores he knows so well.", "Su speaks up for Papa when the boy’s father is afraid of him. He admires the lights from Drey’s spell. Later, when Lex says his master can save the boy’s mother, Su adds, “Papa strong!”"],
+      ["ring", "Celebration", "A feast for later", "ring", "Drey wants to celebrate the occasion properly. With a battle still ahead, he suggests a feast once the fighting is over.", "Garet hasn’t forgotten what lies ahead either. With Lex and Su already eager for the meal, he suggests they get moving.", "Lex congratulates Drey. At the mention of a feast, he wants to know if his master will be cooking.", "Su is happy for Papa and Mama. He volunteers both to protect his family and to help Papa in the kitchen."],
+      [17, "Change", "From their home in Lemuria", "house lex bridge future", "In Lemuria, Drey wanted the neighbours to see how an Alpha and an Omega could live together. In the fortress he still believes there are others willing to make the same choices.", "Garet once doubted two people could change the way Omegas are treated. Now he’s ready to help change the world, though he won’t sacrifice innocent people to lift the curse as Mortimus proposes.", "Lex made his own choice to stay with Drey. He speaks up when Mortimus claims the strong have a right to rule the weak.", "Su wants to stay with Papa, Mama and Uncle. When the others talk about changing the world, he makes the same offer he made on the bridge. “Su help!”"],
+      ["end", "Epilogue", "Time apart", "end guardEnd pink", "Drey wonders how the others have been and thinks it might be time to pay them a visit.", "More than two years into their relationship, Garet still gets jealous when Drey’s gaze lingers on someone else.", "Lex hasn’t seen Drey in a while. Praised by the king, he tells Clyde how much of his skill he owes to his master.", "Su wants the pink Slib to meet Papa, Mama and Uncle. He says he’s strong like Mama now and promises to keep his companion safe."]
+    ],
+    "dg": [
+      [1, "First meeting", "An invitation in Elm Village", "meal", "Drey offers to buy supper in exchange for a little local knowledge. Far from familiar surroundings, he’s glad of the company as much as the chance to ask questions.", "Garet expects them to part ways once they reach the village. Before he accepts, he has to make quite sure Drey really means to sit down and eat with him."],
+      [1, "The inn", "A room for the night", "meal", "When Garet says he has nowhere to go, Drey offers to share his room. He takes it for granted that the innkeeper will find Garet a bed of his own.", "Garet is surprised an Alpha would share a room with him at all. Expecting to be summoned back at any moment, he accepts the offer and volunteers to sleep on the floor."],
+      [2, "Names", "What to call each other", "meal gear", "Drey learns the difference between Alphas and Omegas over dinner. By the time he thinks to ask his companion’s name the next day, he’s already found him clothes and a weapon.", "Even when Drey asks whether the clothes are a little tight, Garet says they fit. In his experience an Omega has no say in what he’s given. Once he knows Drey’s name, he still prefers to call him Alpha."],
+      [4, "The contract", "A chance to end the contract", "fight cell bond", "Drey remembers what they fought about in Dhalium. Once Gerard’s contract is gone, he offers to go back. When Garet asks to keep their own bond, Drey checks that he’s sure.", "Garet was eager to be rid of the contract until he realised that with Drey he’d been free to choose all along. He wants to keep it. Besides, Drey owes him a feast, and he has his heart set on tender meat and a whole pot of stew."],
+      [5, "Cooking", "Supper at camp", "camp chef", "When Drey first cooks for Garet, he apologises for complaining about the inn’s food once he learns how little Garet used to eat. Now he sends his companions out for firewood while he cooks enough for three.", "The smell from the pot has Garet asking how much longer supper will take. When Lex suggests a career as a court chef, Garet’s first concern is who would cook for them."],
+      [7, "A new home", "A home in the upper district", "house", "Drey hopes that seeing him and Garet together every day might change how their neighbours think an Alpha and an Omega can live. He’s willing to make a start with just the two of them.", "Garet grew up sleeping outdoors. He never imagined setting foot in the upper district, let alone living there. He thinks of the other Omegas who would feel just as out of place and doubts two people can change how the world sees them."],
+      [7, "A release", "Five hundred gold coins", "couple", "The mayor brings up the five hundred gold he paid. Drey asks what he would do if someone took a member of his own family and forced them into a contract.", "Garet remembers growing up unsure of his next meal, where he’d sleep or who might force a contract on him. No amount the mayor paid could put a price on someone’s life."],
+      [13, "Origins", "What they remember of home", "past", "Drey knows where he comes from but expects to be laughed at if he says so. When he finally tells Garet, his friend takes it for a joke meant to cheer him up.", "Artellus feels familiar to Garet, though his memories go back only as far as the coast of Lemuria. He finds it hard to believe another world exists, but if Drey is right he’d like to see it for himself."],
+      [14, "Family", "What makes a family", "family home", "Drey still thinks he failed his mother. It’s hard for him to see himself as the kind, strong man Garet describes.", "Garet knows what it meant to be taken in by someone who knew his past. He loves Drey for giving them a family and wants him to know he can count on that family too."],
+      [14, "Tears", "Growing up quickly", "strong cry", "As a boy, Drey was afraid his tears would make his mother sad. He wanted to grow up quickly so he could protect her.", "When Su missed Papa, Garet told him he’d have to stop crying if he wanted to grow strong. Hearing young Drey insist he must be strong for his mother, Garet tells him it’s all right to cry sometimes."],
+      [15, "At sea", "A promise on the beach", "oct sea", "When Garet falls quiet on the crossing, Drey remembers what he promised at the festival. If they run into an octopus, he’ll be right there to fight beside him.", "After beating the Octoking alone, Garet had wanted a promise that he’d never have to fight another octopus. Even with help at hand, he’d rather they didn’t meet one."],
+      ["ring", "Union Link", "A pair of rings", "ring", "Drey loves the ring Garet made, but it hardly seems fair that he should be the only one to receive one. He copies the design and asks if he can slip the second ring onto Garet’s finger.", "Garet chooses Elm Village because it’s where they met. This ceremonial bond calls for mutual affection, with vows exchanged in combat. He’s made just one ring, for Drey, expecting nothing in return."],
+      ["snow", "Snowbell", "Before the final battle", "snow", "Drey admits he’s afraid and wonders why he, of all people, came here. The last time he tried to explain where he came from, Garet thought he was joking.", "Having experienced Drey’s memories, Garet apologises for doubting him. He believes Drey was sent to help them and give them another chance to save their future."],
+      ["end", "Epilogue", "Two years later", "end", "Drey is pleased the king is willing to try his new contract magic. Closer to home, after more than two years together, he assures Garet that no one could take his place.", "Garet catches Drey looking at someone else and asks him to make it up to him and promise it won’t happen again."]
+    ],
+    "dl": [
+      [3, "The trail", "The note at the farmhouse", "trail", "Hearing Lex apologise for losing Garet’s trail, Drey suggests they look around for another lead.", "The smell of blood masks the Feraldian scent, but Lex can still pick out the bandits’ scent on a note and follow that instead."],
+      [6, "Staying", "A decision at the palace", "testimony returnLex", "Drey offers to help and reminds Lex that Garet and Su would be upset if he disappeared without a word. Even after Clyde asks him to look after Lex, Drey checks what Lex himself wants.", "Lex plans to slip away after delivering his message to Fredrik, afraid of putting his friends in danger. By the time he sees Clyde again, he’s asking Drey if he can stay with them."],
+      [7, "A guardian", "A guardian with or without a title", "lex", "Drey fears that he’s cost Lex both his freedom and the king’s protection. For all that Lex calls him master, Drey thanks him as a friend.", "Lex has just had to warn Drey about touching unfamiliar objects. As far as he’s concerned, his duty to keep Drey and the others safe holds regardless of his official title."],
+      ["ball", "The ball", "The dogs Drey remembers", "ball", "Watching Lex chew on a ball reminds Drey of dogs back home. The best example he can give of what a dog is like is Lex himself.", "Lex loves the feel of the ball between his teeth. He likes the sound of these clever, loyal, playful animals and hopes to meet one."]
+    ],
+    "ds": [
+      [5, "Staying", "Beyond the bridge", "su bridge", "Drey had planned to release Su in the forest for his own safety. After the crossing, he trusts Su to hold his own on the road.", "Even with Papa calling him back, Su runs towards the danger. Alongside Papa and Mama, one of his earliest words is “help”."],
+      [12, "Worry", "A promise under the fruit tree", "fruit", "Before asking what drew Su away, Drey wants him to understand that he was worried about him, not angry with him.", "Su thinks he’s upset Papa. Once he imagines how it would feel to lose everyone, he promises to stay close."],
+      ["big", "Family", "The family Su already has", "big", "Drey imagines Su will find a family of his own when he’s older. Su’s answer prompts a promise that the four of them will always be family.", "Su already knows who belongs in his family. Papa is right in front of him, and then there’s Mama and Uncle."]
+    ],
+    "gl": [
+      [2, "Interpreting", "A go-between in Dhalium", "shop", "Garet relays Lex’s name and his wish to leave. Drey is surprised that he can understand Lex at all, but Garet takes it for granted.", "To get out of the shop, Lex passes himself off as Gerard’s former property. Only outside does he tell Drey the story was a ruse."],
+      [6, "Trust", "Telling Garet the truth", "voice reunite", "Garet once wondered what else Lex was keeping from them. By the time Lex tells his story, Garet knows enough about his companion to take him at his word.", "Lex asks to tell Garet himself. He wants him to know that meeting the others has made his past much easier to live with."],
+      [12, "The contest", "Choosing a contestant", "game", "Once Garet hears the contest is timed, he recommends a faster runner than himself, Lex.", "Lex is certain he can win a hunt. When the mayor insists on sending a Feraldian, he throws his support behind Garet."],
+      [14, "Promises", "Coming back together", "wait", "Garet promises Lex and Su that whatever it takes, he’ll bring Drey back.", "Lex is as worried about losing Garet as he is about Drey. He asks for both of them to come back safely."]
+    ],
+    "gs": [
+      [5, "Mama", "Answering to Mama", "su bridge", "Even as they discuss whether Su should stay, Garet is still trying to persuade him to stop saying Mama.", "Su calls for Papa and Mama together in danger. Even when Drey praises him for being dependable, his reply is “Mama!”"],
+      [6, "The cell", "The key to the cell", "jail reunite", "Garet explains twice that he needs help opening the door. When Su answers with Mama, he thinks he hasn’t understood. Later he credits Su with getting him out.", "Su understands what Mama needs. He defeats the guard alone, brings the key back and proudly announces, “Su strong!”"],
+      [14, "Comfort", "What Su learned from Mama", "strong forestFight", "In Lemuria, Garet reassures a tearful Su that he’ll be as strong as Papa and Mama one day. Later, in the forest, Su calls him strong and Garet laughs and thanks him.", "Su has picked up the word “strong” from Mama. When Garet worries that he may have hurt Drey during the fight, Su reassures him. “Papa safe! Mama strong!”"],
+      ["end", "Growing up", "Strong like Mama", "strong pink", "Waiting for Drey in the capital, Garet once comforted a tearful Su with the promise that he’d grow up as strong as Garet and Drey.", "When Su wants a pink Slib to feel safe, he promises to protect it. He can fight now, and he’s strong like Mama."]
+    ],
+    "ls": [
+      [5, "Barrier", "A first for Lex", "chef su bridge", "The Slibs Lex knows shy away from people. After seeing the barrier on the bridge, he tells Drey that Su can defend himself.", "Su says he wants to help and casts a protective spell that Uncle has never heard of a Slib using."],
+      [6, "Trust", "Back together", "reunite", "Lex apologises for what he kept from his friends. He thanks them for believing him as Garet and Su speak up in turn.", "When Garet says he believes Lex, Su adds, “Su believe uncle!”"],
+      [12, "Echoes", "A new word in the mine", "mine", "Drey explains what a robot is. Lex tries to pronounce the unfamiliar word “machines”.", "Su picks out a different word from Drey’s explanation and tries it out syllable by syllable. “Row bot!”"],
+      [13, "New words", "A word from Uncle", "blush bed", "When Su notices the colour in Mama’s cheeks, Lex supplies the word “blushing”.", "Su tries “busshing” and gives the word another go when Mama blushes over a story at the inn."],
+      [14, "Questions", "Su’s question", "wait", "Lex explains a kiss as a way to show someone you love them and make them happy.", "Su takes his questions to Uncle. Even after the two of them leave the laboratory, he keeps asking about kisses."]
+    ]
+  }
+}
