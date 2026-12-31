@@ -9,17 +9,33 @@ include-after-body:
 
 This page tracks changes to the *My Time at Etheria* walkthrough for **Official FINAL**.
 
-## Layout and navigation {#layout-updates .update-group}
+## Search and collectibles {#collection-updates .update-group}
 
 ### <time datetime="2026-12-31">31 December 2026</time> {#search-history}
 
-- The main walkthrough and side quests now share the Quests menu.
 - **Save search history** is off by default. When it’s on, this browser remembers your last eight searches. A term is saved only when you select a result or press Enter. The two editions keep separate histories. Turning off search history clears the list.
 
 ### <time datetime="2026-12-30">30 December 2026</time> {#collection-checks}
 
 - The [crafting calculator](equipment.qmd) adds up the Mythril and Diamond Ore needed for several pieces of equipment, including multiple copies. It counts the crystals, bars and ore in your inventory using the Official FINAL recipes of 4 ore per bar and 2 bars per crystal.
-- The [block puzzles](journey.qmd) now explain how to read the sliding distances and where each block should end up.
+
+### <time datetime="2026-12-29">29 December 2026</time> {#search-matches}
+
+- **Guide search** recognises common aliases and Traditional Chinese characters. Filter results by page or expand a page to see more matches. If nothing matches, try one of the suggested terms.
+
+### <time datetime="2026-12-15">15 December 2026</time> {#recipe-search}
+
+- Search [Equipment & Crafting](equipment.qmd#weapon-index) by name or ingredient to see how many recipes match. Choose a category below the filters to jump to its recipes.
+
+### <time datetime="2026-12-14">14 December 2026</time> {#search-suggestions}
+
+- If a full question brings up no results, the guide suggests searching for the item name. Keep any number, version or word like “not” that changes the meaning.
+
+## Reading and navigation {#layout-updates .update-group}
+
+### <time datetime="2026-12-31">31 December 2026</time> {#navigation}
+
+- The main walkthrough and side quests now share the Quests menu.
 
 ### <time datetime="2026-12-29">29 December 2026</time> {#reader-tools}
 
@@ -28,34 +44,26 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 - Under **On device**, you can review drafts or hide **Continue reading** on the home page without pausing your reading history.
 - Official FINAL and the Chinese edition keep separate bookmarks and reading histories. To **switch devices**, export your history, bookmarks and notes, then preview and import the file in the same edition. You can undo the import until you close the panel or make another change. Drafts stay on the original device.
 - **Reading settings** let you adjust text size and line spacing, plus column width on desktop. On a phone, you can switch between light, dark and system themes.
-- **Guide search** recognises common aliases and Traditional Chinese characters. Filter results by page or expand a page to see more matches. If nothing matches, try one of the suggested terms.
 - Use **Give feedback here** to send a private message to the maintainer with or without a link to the passage.
 
 ### <time datetime="2026-12-27">27 December 2026</time> {#q12-map-fit}
 
 - The [Q12 mine maps](journey.qmd#femura) now fit narrow screens without sideways scrolling.
+- You can **share a link** to a page, a section with a share button or a single comment or reply. Links to individual posts take readers straight to them.
 
 ### <time datetime="2026-12-15">15 December 2026</time> {#equipment-and-links}
 
-- Search [Equipment & Crafting](equipment.qmd#weapon-index) by name or ingredient to see how many recipes match. Choose a category below the filters to jump to its recipes.
 - The blue crystal cursor turns into a white glove over links. To use your system cursor in both languages, turn off “Themed cursor” in the footer.
 
 ### <time datetime="2026-12-14">14 December 2026</time> {#guide-layout}
 
 - Main quest numbers now appear beside the stage headings. Look for Q7–10 to find [Our New Home and the three household requests](journey.qmd#home).
-- If a full question brings up no results, the guide suggests searching for the item name. Keep any number, version or word like “not” that changes the meaning.
 
-## Guide releases {#guide-versions .update-group .major-update}
+### <time datetime="2026-11-25">25 November 2026</time> {#memory-spoilers}
 
-### Official FINAL · First guide edition {#first-edition}
+- The home page now warns you about late-game spoilers and unlock requirements before you open [Story & Memories](memories.qmd).
 
-**Guide published on 23 November 2026.**
-
-- The [walkthrough](journey.qmd) covers Q1–17 from Elm Village through the ending. Check [Side Quests](quests.qmd#by-stage) to see which quests you can pick up along the way.
-- [Story & Memories](memories.qmd) explains how to continue after the ending and unlock all three memories.
-- With [Quest Assist](journey.qmd#quest-assist) for Official FINAL (English Beta 2) installed, press H for hints or N to toggle navigation on maps where you can move freely. The download is on the home page.
-
-## Discussions and spoiler warnings {#discussions .update-group}
+## Discussions {#discussions .update-group}
 
 ### <time datetime="2026-12-30">30 December 2026</time> {#discussion-source}
 
@@ -77,12 +85,21 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 - **Spoiler warnings** for story events or endings carry over to replies, so readers can choose when to reveal them.
 - In each **thread**, guests who post without a nickname are identified by number. The original poster has a separate label. You can add several emoji or emoticons in a row when writing a post.
 - This browser keeps your **draft** for 7 days. You can withdraw a post in the same browser within 15 minutes of posting it. Replies from other readers stay visible.
-- You can **share a link** to a page, a section with a share button or a single comment or reply. Links to individual posts take readers straight to them.
-
-### <time datetime="2026-11-25">25 November 2026</time> {#memory-spoilers}
-
-- The home page now warns you about late-game spoilers and unlock requirements before you open [Story & Memories](memories.qmd).
 
 ### <time datetime="2026-11-24">24 November 2026</time> {#discussion-opening}
 
 - Discussions opened on the English guide. You can comment below each walkthrough or browse recent discussions from the home page.
+
+## Guide content and releases {#guide-versions .update-group .major-update}
+
+### <time datetime="2026-12-30">30 December 2026</time> {#block-puzzles}
+
+- The [block puzzles](journey.qmd) now explain how to read the sliding distances and where each block should end up.
+
+### Official FINAL · First guide edition {#first-edition}
+
+**Guide published on 23 November 2026.**
+
+- The [walkthrough](journey.qmd) covers Q1–17 from Elm Village through the ending. Check [Side Quests](quests.qmd#by-stage) to see which quests you can pick up along the way.
+- [Story & Memories](memories.qmd) explains how to continue after the ending and unlock all three memories.
+- With [Quest Assist](journey.qmd#quest-assist) for Official FINAL (English Beta 2) installed, press H for hints or N to toggle navigation on maps where you can move freely. The download is on the home page.
