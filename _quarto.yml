@@ -25,15 +25,17 @@ website:
     left:
       - text: 首页
         href: index.qmd
-      - text: 主线与解谜
-        href: journey.qmd
-      - text: 支线任务
-        href: quests.qmd
-      - text: 探索与竞技场
+      - text: 任务
+        menu:
+          - text: 主线与解谜
+            href: journey.qmd
+          - text: 支线任务
+            href: quests.qmd
+      - text: 秘境与竞技场
         href: exploration.qmd
-      - text: 装备与合成
+      - text: 装备
         href: equipment.qmd
-      - text: 剧情与回忆
+      - text: 回忆
         href: memories.qmd
       - text: 版本与 Q66
         href: gm-differences.qmd

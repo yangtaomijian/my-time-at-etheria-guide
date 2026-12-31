@@ -13,6 +13,7 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 
 ### <time datetime="2026-12-31">31 December 2026</time> {#search-history}
 
+- The main walkthrough and side quests now share the Quests menu.
 - **Save search history** is off by default. When it’s on, this browser remembers your last eight searches. A term is saved only when you select a result or press Enter. The two editions keep separate histories. Turning off search history clears the list.
 
 ### <time datetime="2026-12-30">30 December 2026</time> {#collection-checks}

@@ -26,10 +26,12 @@ website:
     left:
       - text: Home
         href: index.qmd
-      - text: Walkthrough
-        href: journey.qmd
-      - text: Side Quests
-        href: quests.qmd
+      - text: Quests
+        menu:
+          - text: Main Walkthrough
+            href: journey.qmd
+          - text: Side Quests
+            href: quests.qmd
       - text: Realms & Arena
         href: exploration.qmd
       - text: Equipment
