@@ -56,7 +56,7 @@ for page in files:
     locale = 'en_US' if path.startswith('en/') else 'zh_CN'
     if page.name == 'index.html':
         # The homepage page title already identifies both the game and scope.
-        site_suffix = 'My Time at Etheria Guide' if locale == 'en_US' else 'Etheria · 全汉化版攻略'
+        site_suffix = 'My Time at Etheria' if locale == 'en_US' else 'Etheria'
         marker = ' – ' + site_suffix
         compiled_title = title[1]
         if compiled_title.endswith(marker):

@@ -1,14 +1,14 @@
 ---
 title: My Time at Etheria
-pagetitle: "《我的艾瑟瑞尔时光》全汉化版攻略 | My Time at Etheria"
-subtitle: 全汉化版 · 中文攻略
-description: "《我的艾瑟瑞尔时光》（My Time at Etheria）全汉化版攻略：查主线 Q1–17、支线与解谜，了解竞技场、装备合成和通关后回忆的解锁方法。"
+pagetitle: "我的艾瑟瑞尔时光 · 全汉化版攻略与资料"
+subtitle: "全汉化版 · 攻略与资料"
+description: "《我的艾瑟瑞尔时光》全汉化版人物志、主线与支线任务、解谜、装备合成和回忆解锁条件。"
 toc: false
 page-layout: full
 ---
 
 ::: {.lead}
-按任务编号或所在地点查主线，遇到机关可以直接看解法。想做武器、打秘境或补剧情，下面也有对应的入口。
+主线按任务编号和地点编排，人物志收录了四位家人的经历与相处细节。
 :::
 
 ::: {.preview-note #gm-edition-entry}

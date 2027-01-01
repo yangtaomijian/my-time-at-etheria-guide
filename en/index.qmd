@@ -1,14 +1,14 @@
 ---
 title: My Time at Etheria
-pagetitle: "My Time at Etheria Walkthrough for the Official FINAL Release"
-subtitle: Official FINAL walkthrough
-description: "My Time at Etheria walkthrough for Official FINAL, with main quests Q1–17, puzzles, side quests, arena, crafting, and how to unlock all three memories."
+pagetitle: "My Time at Etheria · Guide & Reference"
+subtitle: "Official FINAL · Guide & Reference"
+description: "Character profiles, quest walkthroughs, puzzle solutions, crafting and memories for My Time at Etheria, Official FINAL."
 toc: false
 page-layout: full
 ---
 
 ::: {.lead}
-This walkthrough covers **Official FINAL** from the opening quests through the ending. Choose your current quest or location below, or pick up a puzzle from the last step you completed.
+Find quests by number or location, look up a puzzle solution or explore the four characters’ family ties.
 :::
 
 ```{=html}

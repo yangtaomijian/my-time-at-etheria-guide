@@ -76,11 +76,11 @@
       const panel = document.querySelector('.aa-DetachedContainer');
       panel?.setAttribute('role', 'dialog');
       panel?.setAttribute('aria-modal', 'true');
-      panel?.setAttribute('aria-label', 'Search the guide');
+      panel?.setAttribute('aria-label', 'Search');
       const input = panel?.querySelector('.aa-Input');
       stopWatching = watchEmptyResults(panel);
       input?.removeAttribute('aria-labelledby');
-      input?.setAttribute('aria-label', 'Search the guide');
+      input?.setAttribute('aria-label', 'Search');
     }
     if (!open && searchWasOpen) stopWatching?.();
     if (!open && searchWasOpen &&

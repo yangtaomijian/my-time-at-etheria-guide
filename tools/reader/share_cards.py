@@ -41,7 +41,7 @@ def transform(k, rel, html):
     alt = ALT[k][en] if k in ALT else old['og:image:alt']
     values = {
         'og:type':'website', 'og:url':old['og:url'],
-        'og:site_name':old.get('og:site_name') or ('My Time at Etheria · Official FINAL' if en else '我的艾瑟瑞尔时光 · 全汉化版'),
+        'og:site_name':old.get('og:site_name') or 'My Time at Etheria',
         'og:locale':'en_US' if en else 'zh_CN',
         'og:title':title, 'og:description':desc, 'og:image':image,
         'og:image:type':'image/png', 'og:image:width':'1200', 'og:image:height':'630', 'og:image:alt':alt,

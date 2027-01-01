@@ -76,11 +76,11 @@
       const panel = document.querySelector('.aa-DetachedContainer');
       panel?.setAttribute('role', 'dialog');
       panel?.setAttribute('aria-modal', 'true');
-      panel?.setAttribute('aria-label', '搜索攻略');
+      panel?.setAttribute('aria-label', '站内搜索');
       const input = panel?.querySelector('.aa-Input');
       stopWatching = watchEmptyResults(panel);
       input?.removeAttribute('aria-labelledby');
-      input?.setAttribute('aria-label', '搜索攻略');
+      input?.setAttribute('aria-label', '站内搜索');
     }
     if (!open && searchWasOpen) stopWatching?.();
     if (!open && searchWasOpen &&

@@ -114,7 +114,7 @@ def enhance(text, page):
     button = toggler[0].replace(' data-bs-toggle="collapse"', '').replace(' data-bs-target="#navbarCollapse"', '')
     button = button.replace(' role="menu"', '').replace('aria-label="展开或折叠导航栏"', 'aria-label="打开导航"')
     brand = ('<div id="kt-publication-brand"><span class="kt-brand-name">Etheria</span>'
-             '<span class="kt-brand-edition">攻略 · 全汉化版</span></div>')
+             '<span class="kt-brand-edition">全汉化版</span></div>')
     text = once(text, toggler[0], button + '\n' + brand, page)
     collapse = '<div class="collapse navbar-collapse" id="navbarCollapse">'
     toolbar = ('<div id="kt-global-nav-toolbar"><span id="kt-global-nav-title">导航</span>'
@@ -137,7 +137,7 @@ def enhance(text, page):
         controls += ('<button id="kt-page-toc-trigger" type="button" aria-controls="kt-page-toc-panel" '
             'aria-expanded="false" aria-label="本页目录">本页</button>')
     controls += ('<button id="kt-search-launcher" type="button" aria-haspopup="dialog" '
-        'aria-label="搜索" title="搜索"><svg class="kt-search-icon" viewBox="0 0 24 24" '
+        'aria-label="站内搜索" title="站内搜索"><svg class="kt-search-icon" viewBox="0 0 24 24" '
         'width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" '
         'stroke-linecap="round" aria-hidden="true"><circle cx="10.75" cy="10.75" r="6.5"/>'
         '<path d="m16 16 4.25 4.25"/></svg></button>')
