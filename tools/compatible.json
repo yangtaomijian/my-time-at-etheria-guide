@@ -91,7 +91,9 @@
     "assets/reader/navigation.c1d0be8ae2a9.js": "c1d0be8ae2a98dafae33a421dae8fad1364b45144b172ee95637dc4d151755bd",
     "assets/reader/search.a7ed396a7ee8.css": "a7ed396a7ee8270e96db0efb2c712e9f26cabc9c9d8c81df3be2daabea387efc",
     "assets/reader/search.dbfce180389a.js": "dbfce180389abedc1b94e44c01fcb0d705e9714fabc567c7620d5c47c42fe3b6",
-    "assets/reader/search.6ed6bcd14af4.js": "6ed6bcd14af4d5f6b68c3882b3505de3a827aeabd0d95c5f6cafc4f99159666d"
+    "assets/reader/search.6ed6bcd14af4.js": "6ed6bcd14af4d5f6b68c3882b3505de3a827aeabd0d95c5f6cafc4f99159666d",
+    "assets/discussion/ui.4bb21524c4e8.js": "4bb21524c4e84fd66cda474e5d4884ec1dbb8c83f7d724b95ea2e8ae91003731",
+    "en/assets/discussion/ui.4bb21524c4e8.js": "4bb21524c4e84fd66cda474e5d4884ec1dbb8c83f7d724b95ea2e8ae91003731"
   },
   "scripts": {
     "assets/discussion/hub.js": [
@@ -104,7 +106,7 @@
     ],
     "assets/discussion/ui.js": [
       "6847848ceaa59ad9cd701caded56f2e876ac81fa71db2aa29d1705ef0a02637c",
-      "4bb21524c4e84fd66cda474e5d4884ec1dbb8c83f7d724b95ea2e8ae91003731"
+      "ea7ab3ddf8852f248b38d8469594f74cd04cd4dca2e7b9544589adda4886e9bc"
     ],
     "assets/share.js": [
       "f2e95a4887dfde4028081c669f3f37c5bb85d07120918f7f8ac229a08dd40aba",

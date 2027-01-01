@@ -1609,7 +1609,7 @@
   }
   window.addEventListener('hashchange', followLocation); window.addEventListener('popstate', followLocation);
   more.addEventListener('click', loadMore);
-  if (discussionLink() || typeof IntersectionObserver !== 'function') {
+  if (document.currentScript?.dataset?.requested || discussionLink() || typeof IntersectionObserver !== 'function') {
     startDiscussion();
   } else {
     // Observe the live mount: opening a journey stage moves it without a scroll.

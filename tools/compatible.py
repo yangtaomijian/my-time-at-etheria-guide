@@ -64,6 +64,11 @@ def prepare_scripts(aliases):
             matches = 0
             before = f'src="./{name}?v={current[:12]}"'
             after = f'src="./{hashed}?v={current[:12]}"'
+            # Article tools are requested by the loader, never as eager script tags.
+            attribute = {'assets/discussion/ui.js': 'data-article',
+                         'assets/discussion/composer.js': 'data-composer'}.get(name, 'src')
+            before = before.replace('src=', attribute + '=')
+            after = after.replace('src=', attribute + '=')
             if shell:
                 before, after = f'src="{name}"', f'src="{hashed}"'
             for page in directory.glob('*.html'):
@@ -72,7 +77,7 @@ def prepare_scripts(aliases):
                 text = changes[page] if page in changes else page.read_text(encoding='utf-8')
                 if before in text:
                     text = changes[page] = text.replace(before, after)
-                if f'src="./{name}' in text:
+                if any(f'{attr}="./{name}' in text for attr in ('src', attribute)):
                     raise ValueError(f'Unexpected script reference: {name}')
                 matches += text.count(after)
             if not matches:

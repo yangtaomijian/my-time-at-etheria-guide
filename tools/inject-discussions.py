@@ -56,13 +56,20 @@ def install(html, root, scripts):
     if 'ui' in scripts:
         head += f'<link rel="stylesheet" href="{versioned("style.css")}">\n'
         head += f'<link rel="stylesheet" href="{versioned("composer.css")}">\n'
-        scripts = ['composer', *scripts]
+
     extras = ()
     if community and ('ui' in scripts or 'hub' in scripts):
         head += f'<link rel="stylesheet" href="{versioned("community.css")}">\n'
         extras = ('community',)
-    boot = ''.join(f'<script src="{versioned(name + ".js")}"></script>\n'
-                   for name in (*extras, 'transport', 'runtime', *scripts, 'feedback'))
+    boot = ''
+    for name in (*extras, 'transport', 'runtime', *scripts, 'feedback'):
+        src = versioned(name + '.js')
+        if name == 'ui':
+            loader = Path('tools/article-loader.js').read_text()
+            boot += (f'<script data-article="{src}" data-composer="{versioned("composer.js")}">'
+                     + loader + '</script>\n')
+        else:
+            boot += f'<script src="{src}"></script>\n'
     return html.replace('</head>', head + '</head>').replace('</body>', boot + '</body>')
 
 
