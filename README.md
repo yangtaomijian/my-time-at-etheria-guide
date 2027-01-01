@@ -1,10 +1,10 @@
-# My Time at Etheria 玩家攻略 / Player Guide
+# My Time at Etheria 攻略与资料 / Guide & Reference
 
-[中文攻略](https://etheria.carambi.com/) · [English guide](https://etheria.carambi.com/en/)
+[中文站](https://etheria.carambi.com/) · [English site](https://etheria.carambi.com/en/)
 
-《我的艾瑟瑞尔时光》（*My Time at Etheria*）是 **Bara-Diction** 创作的 RPG。本项目由 [Carambi](https://carambi.com/zh/) 维护，中文攻略对应 **超级小黑发布的全汉化版**。
+《我的艾瑟瑞尔时光》（*My Time at Etheria*）是 **Bara-Diction** 创作的 RPG。本项目由 [Carambi](https://carambi.com/zh/) 维护，中文攻略与人物志对应 **超级小黑发布的全汉化版**。
 
-*My Time at Etheria* is an RPG by **Bara-Diction**. The unofficial English player guide covers **Official FINAL** and is maintained by [Carambi](https://carambi.com/).
+*My Time at Etheria* is an RPG by **Bara-Diction**. [Carambi](https://carambi.com/) maintains the unofficial English guide and character profiles for **Official FINAL**.
 
 ## 从哪里开始 / Where to start
 
@@ -15,9 +15,11 @@
 | 四处秘境、竞技场和奖牌商店 | [探索与竞技场](https://etheria.carambi.com/exploration.html) | [Realms & arena](https://etheria.carambi.com/en/exploration.html) |
 | 武器、防具、核心和料理 | [装备与合成](https://etheria.carambi.com/equipment.html) | [Equipment & crafting](https://etheria.carambi.com/en/equipment.html) |
 | 通关后保存、三段回忆及回放 | [剧情与回忆](https://etheria.carambi.com/memories.html) | [Scenes & memories](https://etheria.carambi.com/en/memories.html) |
+| 德雷、加雷特、莱克斯和小水的生平与家庭生活 | [人物志](https://etheria.carambi.com/profiles.html) | [Character Profiles](https://etheria.carambi.com/en/profiles.html) |
 
-本站两版均可按任务、地点、道具和具体卡点搜索。攻略包含剧情与结局剧透。  
-Search either guide by quest, location, item, or the step you’re stuck on. The walkthrough contains story and ending spoilers.
+两版均可按任务、地点、道具或人物搜索。攻略、人物志和搜索结果含剧情与结局剧透。
+
+Search either edition by quest, location, item or character. The guide, profiles and search results contain story and ending spoilers.
 
 ## 阅读与收藏 / Reading & bookmarks
 
@@ -27,9 +29,9 @@ Bookmark a quest step and make a note of any quests you still need to turn in. T
 
 ## 讨论与反馈 / Discussion & feedback
 
-页顶搜索查攻略正文，[全站讨论](https://etheria.carambi.com/discussions.html)可以查玩家的评论和回复。发言无需账号，涉及后续剧情请标记剧透。发现攻略有误时，可以点对应段落的「反馈此处」，也可以用页脚的「私下反馈」。两种反馈都只发给维护者。
+页顶搜索涵盖攻略和人物志全文，[全站讨论](https://etheria.carambi.com/discussions.html)可以查玩家的评论和回复。发言无需账号，涉及后续剧情请标记剧透。发现攻略有误时，可以点对应段落的「反馈此处」，也可以用页脚的「私下反馈」。两种反馈都只发给维护者。
 
-Use the search at the top for guide content or [search discussions](https://etheria.carambi.com/en/discussions.html) for player comments and replies. You can post publicly without an account. Please mark spoilers. To report a mistake privately, tap the passage and choose **Give feedback here**, or use **Private feedback** in the footer. Only the maintainer receives these reports.
+Use the search at the top to find passages in the guide and character profiles or [search discussions](https://etheria.carambi.com/en/discussions.html) for player comments and replies. You can post publicly without an account. Please mark spoilers. To report a mistake privately, tap the passage and choose **Give feedback here**, or use **Private feedback** in the footer. Only the maintainer receives these reports.
 
 ## 游戏内提示 / Quest Assist
 

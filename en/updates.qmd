@@ -94,10 +94,8 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 
 ### <time datetime="2027-01-01">1 January 2027</time> {#character-profiles}
 
-- The new [Character Profiles](profiles.html) explore the lives and relationships of Drey, Garet, Lex and Su. Search by name in English or Chinese, or [compare perspectives](profiles.html#compare-family-0) to read about the same event from two or all four points of view.
-- Choose the last main quest you finished to keep later events hidden. Side quests, optional conversations and the epilogue have separate controls. Your browser saves progress for Official FINAL and the Chinese edition separately.
-- A link to a locked comparison now shows which quest it requires and keeps that topic selected. Changing your quest progress also keeps your place in the text whenever possible.
-- The character index at the bottom of [Character Profiles](profiles.html) includes a short introduction and a link to each profile.
+- The [profiles](profiles.html) of Drey, Garet, Lex and Su explore their backgrounds and life together as a family. Each character’s memories of shared events now appear under **Biography** or **Relationships** in their own profile.
+- Site search now finds passages throughout the profiles as well as names in English and Chinese. Profiles and search results can reveal later events and the epilogue regardless of your main quest progress.
 
 ### <time datetime="2026-12-30">30 December 2026</time> {#block-puzzles}
 
