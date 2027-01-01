@@ -96,6 +96,7 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 
 - The [World Guide](world.html) covers eight topics in Official FINAL, including the Great Catastrophe, contract magic and the Feraldians.
 - Links connect passages in the World Guide with the corresponding [character profiles](profiles.html) in both directions. Site search now includes the articles and their sources.
+- You can share an entire entry or link directly to a section in either guide. A link to **Relationships** keeps the selected character in view.
 
 ### <time datetime="2027-01-01">1 January 2027</time> {#character-profiles}
 
