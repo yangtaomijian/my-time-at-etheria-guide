@@ -24,7 +24,7 @@ page-layout: full
 <a class="section-entry" href="exploration.html"><span class="section-num">03</span><span><span class="section-label">探索与竞技场</span><span class="section-description">四处遗忘秘境、远古之灵、竞技场报名与奖牌商店。</span></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="section-entry" href="equipment.html"><span class="section-num">04</span><span><span class="section-label">装备与合成</span><span class="section-description">常规与终极武器、防具饰品、升级材料、灵魂石、核心与食物。</span></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="section-entry" href="memories.html"><span class="section-num">05</span><span><span class="section-label">剧情与回忆</span><span class="section-description">雪铃村的第三段剧情、三个回忆条目，以及通关后继续。含后期剧情与解锁条件。</span></span><span class="entry-arrow" aria-hidden="true">→</span></a>
-<a class="section-entry" href="profiles.html"><span class="section-num">06</span><span><span class="section-label">人物志</span><span class="section-description">按主线进度查阅四人的经历和人物关系，对照他们眼中的同一件事。</span></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="section-entry" href="profiles.html"><span class="section-num">06</span><span><span class="section-label">人物志</span><span class="section-description">德雷、加雷特、莱克斯和小水的身世、经历与家庭生活。</span></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 </nav>
 ```
 

@@ -1,310 +1,364 @@
 ;(() => {
-'use strict'
-const {sources,notes,bios,rel,groups}=window.etheriaCast
-const cast=Object.keys(bios), pageTitle=document.title
-const root=document.documentElement, en=root.lang.startsWith('en')
-const system=matchMedia('(prefers-color-scheme: dark)')
-const progressKey='etheria.profiles.v1.'+(en?'official-final':'zh')
-const $=s=>document.querySelector(s), main=$('main'), popup=$('#regions')
-const ico=id=>'<svg aria-hidden="true" class="ico"><use href="#'+id+'"/></svg>'
-const face=id=>'<svg aria-hidden="true" class="sprite" viewBox="0 0 64 64"><use href="#face-'+id+'" width="64" height="64"/></svg>'
-function art(id){
- const ticks=Array.from({length:40},(_,i)=>'<path transform="rotate('+9*i+' 140 119)" d="M140 20v'+(i%5?4:11)+'"/>').join('')
- return '<div class="art"><svg aria-hidden="true" class="sky" viewBox="0 0 280 238" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" opacity=".55"><circle cx="140" cy="119" r="91"/><circle cx="140" cy="119" r="83" opacity=".42"/>'+ticks+'<path d="M140 6l8 14-8 14-8-14zM140 204l8 14-8 14-8-14zM29 119l13 6 14-6-14-6zM251 119l-13 6-14-6 14-6z"/></g><g fill="#130214" opacity=".19"><path d="M0 238V98l19 16 14 52 22-16 28 84 85-9 67-52 6-28 14 15 25-70v148Z"/><path d="M0 238v-87l26 34 3-17 41 52 61 12 87-24 25-41 4 24 33-50v97Z"/></g></svg>'+face(id)+'</div>'
-}
-const levels=[0,1,2,3,4,5,6,7,11,12,13,14,15,16,17]
-const extras={chat:[7,'新家 · 加雷特','Home · Garet'],ball:[7,'新家 · 莱克斯','Home · Lex'],clean:[7,'新家 · 小水','Home · Su'],red:[11,'Q56 · 接下《寻找史莱姆》','Q56 · Accepted Finding Slibs'],cold:[15,'雪铃村 · 莱克斯','Snowbell · Lex'],big:[15,'雪铃村 · 小水','Snowbell · Su'],ring:[16,'Q64 · 仪式结束','Q64 · After the ceremony'],snow:[16,'雪铃村 · 第三段回忆','Snowbell · Third memory'],end:[17,'后日谈','Epilogue']}
-let peer='',group='family'
-let who='drey',mode=false,idx=0,progress,more,requested=null
-const t=(zh,english)=>en?english:zh
-const name=id=>({drey:'Drey',garet:t('加雷特','Garet'),lex:t('莱克斯','Lex'),su:t('小水','Su')})[id]
-const edition=()=>t('全汉化版','Official FINAL')
-const eligible=(gate,q=progress,x=more)=>typeof gate==='number'?q>=gate:q>=extras[gate][0]&&x.includes(gate)
-const label=n=>n===0?t('开篇','Start'):typeof n==='number'?'Q'+n:extras[n][en?2:1]
-const stat=()=>progress===17&&Object.keys(extras).every(x=>eligible(x))?t('全部剧透','All spoilers'):progress===0?t('剧透保护','Spoilers off'):t('已完成 ','Through ')+label(progress)
-function source(key){
- return '<details class="source"><summary>'+t('出处','Sources')+ico('down')+'</summary>'+key.split(' ').map(k=>'<div>'+sources[k]+(notes[k]?'<br>'+notes[k]:'')+'</div>').join('')+'</details>'
-}
-function gate(n){
- const min=typeof n==='number'?n:extras[n][0]
- const hint=typeof n==='number'?t('完成 Q'+min+' 后','After Q'+min)
-  :progress<min?t('完成 Q'+min+' 后另行展开','After Q'+min+' · Extra scene'):label(n)
- return '<button class="gate" data-settings="'+n+'" aria-haspopup="dialog">'+ico('lock')+t('后续资料','More entries')+'<small>'+ hint+'</small>'+ico('down')+'</button>'
-}
-function rows(list,fn){
- const visible=list.filter(r=>eligible(r[0])),next=list.filter(r=>!eligible(r[0])&&typeof r[0]==='number').sort((a,b)=>a[0]-b[0])[0]
- return visible.map(fn).join('')+(next?gate(next[0]):'')+list.filter(r=>typeof r[0]==='string'&&!eligible(r[0])&&progress>=extras[r[0]][0]).map(r=>gate(r[0])).join('')
-}
-const full=id=>id==='drey'?t('德雷','Drey'):name(id)
-const idsFor=k=>k==='family'?cast:Array.from(k,c=>cast.find(id=>id[0]===c))
-const pairKey=(a,b)=>cast.filter(id=>id===a||id===b).map(s=>s[0]).join('')
-const groupName=k=>k==='family'?(progress>=5?t('家庭对读','Family'):t('四人对读','All four')):idsFor(k).map(full).join(t('与',' & '))
-const compareLink=k=>'<a class="more" href="#compare-'+k+'-0">'+ico('pair')+(k==='family'?groupName('family'):t('两人对读','Read together'))+ico('arrow')+'</a>'
-const link=(id,to)=>'<a class="name" href="#'+id+(to?'-'+to:'')+'">'+face(id)+name(id)+ico('arrow')+'</a>'
-const story=r=>'<div class="entry"><h3>'+r[1]+'<small>'+label(r[0])+'</small></h3><p>'+r[3]+'</p>'+source(r[2])+'</div>'
-function perspective(a,b){
- return rows(rel[a][b],r=>'<div class="branch">'+(r[0]?'<div class="stage">'+label(r[0])+'</div>':'')+'<p>'+r[2]+'</p>'+source(r[1])+'</div>')
-}
-function profile(){
- const d=who==='drey',base=bios[who], titles=[t('人物关系','Relationships'),t('日常生活','Daily life'),t('个人经历','Background')]
- const start=base.slice(0,2).filter(r=>eligible(r[0]))
- const daily=base.slice(2,{drey:5,garet:5,lex:7,su:7}[who]),history=base.slice(2+daily.length)
- const facts={
- drey:[[t('默认名','Default name'),'Drey'],[t('登场','First seen'),t('未知的森林','Forest')],[t('特长','Skill'),t('合成','Synthesis')]],
- garet:[[t('种族','People'),t('费拉迪安','Feraldian')],[t('登场','First seen'),t('榆树村','Elm Village')],[t('同行者','Companion'),'Drey']],
- lex:[[t('种族','Species'),t('龙狼','Drakewolf')],[t('相遇','First meeting'),t('达利姆镇','Dhalium')],[t('特长','Skill'),t('狩猎','Hunting')]],
- su:[[t('种族','Species'),t('史莱姆','Slib')],[t('取名人','Named by'),t('德雷','Drey')],[t('法术','Magic'),t('屏障','Barrier')]]}[who]
- if(progress>=1&&(d||who==='garet'))facts.splice(1,0,[t('阶级','Class'),d?t('阿尔法','Alpha'):t('欧米伽','Omega')])
- if(progress>=6&&who==='lex')facts.push([t('父亲','Father'),t('特瑞','Terry')])
+'use strict';
+const en=FOLIO.lang==='en', tr=(zh,eng)=>en?eng:zh
+const directoryLabel=tr('人物一览','Characters'),tocLabel=tr('本页目录','Contents'),settingsLabel=tr('阅读设置','Reading settings'),searchLabel=tr('站内搜索','Search')
+const relationLabel=tr('人际关系','Relationships')
 
- const meta='<div class="meta"><b>My Time at Etheria</b> '+edition()+'</div>'
- const nav='<nav class="nav" aria-label="'+t('人物','Characters')+'">'+cast.map(id=>'<a href="#'+id+'" data-c="'+id+'" '+(id===who?'aria-current="page"':'')+'>'+face(id)+name(id)+(en?'':'<small>'+({drey:'主角',garet:'Garet',lex:'Lex',su:'Su'}[id])+'</small>')+'</a>').join('')+'</nav>'
- const title='<h1>'+name(who)+(en?'':' <small>'+({drey:'德雷',garet:'Garet',lex:'Lex',su:'Su'}[who])+'</small>')+'</h1>'
- if(!start.length){
-  main.innerHTML=nav+'<div class="sealed" data-c="'+who+'"><div class="card">'+art(who)+'</div><article>'+meta+title+gate(base[0][0])+'</article></div>'
-  return
- }
- const opts=cast.filter(id=>id!==who)
- const other=peer||(who==='su'?'lex':who==='lex'&&progress>=5?'su':opts[0])
- const picks=opts.map(id=>'<a href="#'+who+'-'+id+'" '+(id===other?'aria-current="true"':'')+'>'+face(id)+name(id)+'</a>').join('')
- const flip=rel[other][who].some(r=>eligible(r[0]))?'<details class="flip"><summary class="turn">'+ico('down')+t('从'+full(other)+'这边看',name(other)+'’s view')+'</summary><div class="other" data-c="'+other+'">'+perspective(other,who)+'</div></details>':''
- main.innerHTML=nav+
- '<div class="layout" data-c="'+who+'"><aside><div class="card">'+art(who)+'<dl>'+facts.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></div><div class="links">'+titles.map((s,i)=>'<button class="jump" data-jump="'+i+'">'+s+ico('down')+'</button>').join('')+'</div></aside><article>'+
- '<div class="article"><div class="introbar">'+meta+source(start.map(r=>r[2]).join(' '))+'</div>'+title+start.map(r=>'<p>'+r[3]+'</p>').join('')+'</div>'+
- '<section class="article" id="part0"><h2>'+titles[0]+'</h2><nav class="relpick" aria-label="'+titles[0]+'">'+picks+'</nav><div class="box"><div class="row">'+link(other,who)+'<span class="tag">'+t(full(who)+'的视角',name(who)+'’s view')+'</span></div>'+perspective(who,other)+flip+'</div>'+
- '<div class="duets">'+compareLink(pairKey(who,other))+compareLink('family')+'</div></section>'+
- '<section class="article" id="part1"><h2>'+titles[1]+'</h2>'+rows(daily,story)+'</section><section class="article" id="part2"><h2>'+titles[2]+'</h2>'+rows(history,story)+'</section></article></div>'
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),root=document.documentElement,modal=$('dialog')
+const icon=k=>'<svg class="icon" aria-hidden="true"><use href="#'+k+'"/></svg>', art=k=>'<img class="face" alt="" src="'+ART[k]+'">'
+const text=HEAD,people=Object.keys(DATA)
+root.dataset.site=FOLIO.site
+$('.brand').href=FOLIO.home
+$('.wordmark').textContent=SITE
+$('.home').textContent=tr('首页','Home')
+$('footer span').textContent=SITE+' · '+VERSION
+$('#directory').textContent=$('#people span').textContent=directoryLabel
+$('#people').title=directoryLabel
+for(const [id,label] of Object.entries({cast:tr('切换人物','Select a character'),earlier:tr('向左浏览','Previous characters'),later:tr('向右浏览','Next characters'),people:directoryLabel,close:tr('关闭','Close')})){
+ document.getElementById(id).setAttribute('aria-label',label)
 }
-function lockedLabel(list,gate,i){
- const optional=typeof gate==='string'
- const base=!optional||progress>=extras[gate][0]?label(gate):gate==='end'?label('end'):gate==='ring'?'Q64':t('额外剧情','Extra scene')
- const count=list.filter(x=>x[0]===gate).length
- return count>1?base+' · '+list.slice(0,i+1).filter(x=>x[0]===gate).length:base
-}
-function compare(){
- const bundle=groups[group],r=bundle[idx],visible=eligible(r[0])
- const select='<nav class="groups" aria-label="'+t('对读人物','Compare characters')+'">'+Object.keys(groups).map(k=>'<a href="#compare-'+k+'-0" '+(k===group?'aria-current="page"':'')+'>'+groupName(k)+'</a>').join('')+'</nav>'
- const topics=bundle.map((x,i)=>eligible(x[0])?'<a class="topic" href="#compare-'+group+'-'+i+'" '+(idx===i?'aria-current="page"':'')+'>'+x[1]+'</a>':'<button class="topic" '+(idx===i?'aria-current="page" ':'')+'aria-haspopup="dialog" data-settings="'+x[0]+'" data-index="'+i+'">'+ico('lock')+lockedLabel(bundle,x[0],i)+'</button>').join('')
- main.innerHTML='<article class="compare"><div class="meta">My Time at Etheria　·　'+edition()+'</div><h1>'+t('人物对读','Compare')+'</h1>'+select+
- (bundle.some(row=>eligible(row[0]))?'<nav class="topics" aria-label="'+t('对读主题','Topics')+'">'+topics+'</nav>':'')+
- (visible?'<section class="read"><h2>'+r[2]+'</h2><div class="band"><small>'+label(r[0])+'</small>'+source(r[3])+'</div><div class="cards">'+idsFor(group).map((id,i)=>'<section data-c="'+id+'">'+link(id)+'<p>'+r[4+i]+'</p></section>').join('')+'</div></section>':'<div class="read">'+gate(r[0])+'</div>')+'</article>'
-}
-function selectTopic(i){
- const list=groups[group]
- idx=Number.isInteger(i)&&list[i]?i:0
-}
-function render(top=false){
- document.title=location.hash
-  ? (mode?t('人物对读','Compare'):name(who))+t(' · Etheria 人物志',' · Etheria Character Profiles')
-  : pageTitle
- $('#picker').innerHTML=(mode?t('人物对读','Compare'):name(who))+ico('down')
- $('#modes').ariaLabel=t('阅读方式','View')
- $('#modes').innerHTML='<a href="#'+who+(peer?'-'+peer:'')+'" '+(!mode?'aria-current="page"':'')+'>'+ico('book')+t('人物资料','Profiles')+'</a><a href="#compare-'+group+'-'+Math.max(0,idx)+'" '+(mode?'aria-current="page"':'')+'>'+ico('pair')+t('人物对读','Compare')+'</a>'
- $('#region').innerHTML=ico('lock')+'<span>'+stat()+'</span><small>'+(progress===0?'':stat()===t('全部剧透','All spoilers')?t('全部','All'):label(progress))+'</small>'+ico('down')
- $('#region').ariaLabel=t('剧透设置，','Spoiler settings, ')+stat()
- $('footer span').textContent=edition()
- $('#reset').textContent=t('恢复剧透保护','Hide spoilers')
- if(mode)compare();else profile()
- if(top)window.scrollTo(0,0)
- if(!mode&&peer&&top)$('#part0')?.scrollIntoView()
- meter()
-}
-function load(){
- let pref
- try{pref=JSON.parse(read(progressKey))}catch{}
- if(!pref||!Array.isArray(pref.x))pref={q:0,x:[]}
- progress=levels.includes(pref.q)?pref.q:0
- more=Object.keys(extras).filter(x=>pref.x.includes(x)&&progress>=extras[x][0])
-}
-function route(){
- const sameGroup=mode&&location.hash.startsWith('#compare-'+group+'-')
- load()
- const [a,b,c]=location.hash.slice(1).split('-')
- mode=a==='compare'
- if(mode){
-  group=Object.hasOwn(groups,b)?b:'family'
-  selectTopic(Number(c))
- }else{
-  who=cast.includes(a)?a:'drey'
-  peer=cast.includes(b)&&b!==who?b:''
- }
- render(true)
- if(sameGroup)showResult()
-}
-function showResult(){
- if(matchMedia('(max-width:780px)').matches)$('.read').scrollIntoView()
-}
-// Keep the same passage in view when earlier entries appear or disappear.
-function readingPosition(){
- const y=scrollY,top=$('header').getBoundingClientRect().bottom
- const items=()=>Array.from(main.querySelectorAll('.entry,.branch,.article h2,.read h2'))
- const detailKey=d=>d.classList.contains('flip')?'flip':d.textContent
- const open=new Set(Array.from(main.querySelectorAll('details[open]'),detailKey))
- const anchors=items().filter(el=>el.getClientRects().length).map(el=>({text:el.textContent,rect:el.getBoundingClientRect()}))
- const distance=({rect})=>Math.max(top-rect.bottom,rect.top-top,0)
- anchors.sort((a,b)=>distance(a)-distance(b))
- return ()=>{
-  for(const d of main.querySelectorAll('details'))if(open.has(detailKey(d)))d.open=true
-  const current=items().filter(el=>el.getClientRects().length)
-  if(y>0)for(const anchor of anchors){
-   const el=current.find(row=>row.textContent===anchor.text)
-   if(el){window.scrollBy(0,el.getBoundingClientRect().top-anchor.rect.top);return}
-  }
-  window.scrollTo(0,y)
- }
-}
-function save(q,x){
- const restore=readingPosition()
- const showTopic=mode&&(requested!==null||!eligible(groups[group][idx][0]))
- progress=q;more=x.filter(id=>q>=extras[id][0]);store(progressKey,q?JSON.stringify({q:progress,x:more}):null)
- selectTopic(requested??idx)
- if(mode)history.replaceState(null,'','#compare-'+group+'-'+Math.max(idx,0))
- render()
- if(showTopic&&eligible(groups[group][idx][0]))$('.read').scrollIntoView()
- else restore()
- meter()
-}
-function settings(target='',wish=null){
- requested=wish
- let q=progress,x=more.slice()
- popup.innerHTML='<div class="inside"><div class="ds"><h2 id="dialogtitle">'+t('剧透保护','Spoiler settings')+'</h2><button id="close" aria-label="'+t('关闭','Close')+'">'+ico('cross')+'</button></div><p>'+edition()+t(' · 本浏览器分别保存两版的进度',' · Each edition has its own progress in this browser.')+'</p><h3>'+t('已完成的主线任务','Last completed main quest')+'</h3><div class="qgrid">'+levels.map(n=>'<button data-q="'+n+'">'+(n===7?'Q7–10':label(n))+'</button>').join('')+'</div><p>'+t('Q8 至 Q10 顺序不限，完成 Q7 后即可选「Q7–10」。','Q8–10 can be done in any order. Select Q7–10 once Q7 itself is complete.')+'</p><label class="all"><input type="checkbox" id="all">'+t('显示全部剧透（含结局）','Show all spoilers, including the ending')+'</label><h3>'+t('另行展开','Other scenes')+'</h3><div id="extras"></div></div><div class="acts"><button id="cancel">'+t('取消','Cancel')+'</button><button class="yes" id="apply">'+t('应用','Apply')+'</button></div>'
- function update(){
-  popup.querySelectorAll('[data-q]').forEach(b=>{b.setAttribute('aria-pressed',Number(b.dataset.q)===q);b.classList.toggle('past',Number(b.dataset.q)<q);b.classList.toggle('hint',b.dataset.q===(extras[target]?String(extras[target][0]):target))})
-  $('#extras').previousElementSibling.hidden=q<7;$('#extras').innerHTML=Object.entries(extras).filter(([,v])=>q>=v[0]).map(([id,[min,zh,eng]])=>'<label class="'+(id===target?'hint':'')+'"><input type="checkbox" data-x="'+id+'" '+(q<min?'disabled':x.includes(id)?'checked':'')+'><span>'+(q<min?(id==='end'?label(id):id==='ring'?'Q64':t('额外对话','Extra scene'))+' · Q'+min:label(id))+'</span></label>').join('')
-  $('#all').checked=q===17&&x.length===Object.keys(extras).length
- }
- update()
- popup.onclick=e=>{
-  const b=e.target.closest('button')
-  if(!b)return
-  if(b.dataset.q){q=+b.dataset.q;x=x.filter(id=>extras[id][0]<=q);update();popup.querySelector('#extras .hint')?.scrollIntoView({block:'nearest'})}
-  else if(b.id==='apply'){popup.close();save(q,x)}
-  else if(['close','cancel'].includes(b.id))popup.close()
- }
- popup.onchange=e=>{
-  const b=e.target
-  if(b.id==='all'){q=b.checked?17:0;x=b.checked?Object.keys(extras):[];update()}
-  else if(b.dataset.x){x=b.checked?[...x,b.dataset.x]:x.filter(i=>i!==b.dataset.x);$('#all').checked=q===17&&x.length===Object.keys(extras).length}
- }
- popup.showModal();$('.inside').scrollTop=0;(popup.querySelector('#extras .hint')||popup.querySelector('.hint'))?.scrollIntoView({block:'nearest'})
-}
-function meter(){
- document.body.classList.toggle('down',scrollY>145)
- const max=document.documentElement.scrollHeight-innerHeight
- const ratio=Math.max(0,Math.min(1,scrollY/Math.max(1,max)))
- const bar=$('#bar')
- bar.hidden=!$('#showProgress').checked||max<innerHeight*.45
- bar.setAttribute('aria-valuenow',Math.round(100*ratio))
- bar.style.transform='scaleX('+ratio+')'
-}
-$('#region').onclick=()=>settings()
-$('#reset').onclick=()=>{requested=null;save(0,[])}
-main.onclick=e=>{
- const topic=e.target.closest('a.topic')
- if(topic&&topic.hash===location.hash)showResult()
- const b=e.target.closest('button')
- if(b?.dataset.jump)$('#part'+b.dataset.jump).scrollIntoView()
- if(b?.dataset.settings)settings(b.dataset.settings,b.dataset.index?+b.dataset.index:null)
-}
-window.addEventListener('hashchange',route)
-window.addEventListener('scroll',meter,{passive:true})
-window.addEventListener('resize',meter)
-document.addEventListener('toggle',meter,true)
-window.addEventListener('pageshow',e=>{if(e.persisted)route()})
-const displayKey='carambi.display.v1.et', themeKey='quarto-color-scheme'
 
-const fallback=new Map()
-function read(key){
- if(fallback.has(key))return fallback.get(key)
- try{return localStorage.getItem(key)}catch{return null}
-}
-function store(key,value){
- try{
-  if(value===null)localStorage.removeItem(key)
-  else localStorage.setItem(key,value)
-  fallback.delete(key)
- }catch{
-  fallback.set(key,value)
-  $('#status').textContent=t('设置仅在本页生效','Settings apply to this page only')
-  setTimeout(()=>$('#status').textContent='',2500)
- }
-}
+const linkNames=new Map(people.flatMap(k=>[NAMES[k],text[k][1],text[k][5]].filter(Boolean).map(n=>[n,k])))
+const namePattern=new RegExp([...linkNames.keys()].sort((a,b)=>b.length-a.length).map(n=>{
+ const literal=n.replace(/[.*+?^$()|[\]\\]/g,'\\$&')
+ return /^[A-Za-z]/.test(n)?'\\b'+literal+'(?![a-zA-Z])':literal
+}).join('|'),'g')
+const displayKey='carambi.display.v1.'+(FOLIO.site==='eth'?'et':FOLIO.site)
+const themeKey='quarto-color-scheme'
 function display(){
+ try{return JSON.parse(localStorage.getItem(displayKey))||{}}catch{return {}}
+}
+function preferences(){
+ const d=display()
+ let theme
+ try{theme=localStorage.getItem(themeKey)}catch{}
+ return {theme:theme==='alternate'?'dark':theme==='default'?'light':'auto',
+  size:d.size==='larger'?21:d.size==='large'?19:17,lh:d.spacing==='loose'?2.1:1.88,bar:d.progress!==false}
+}
+let state=preferences()
+function save(k){
  try{
-  const d=JSON.parse(read(displayKey))
-  if(d && typeof d==='object' && !Array.isArray(d))return d
- }catch{}
- return {}
-}
-function saveSetting(key,value){
- if(key==='theme')store(themeKey,value==='auto'?null:value)
- else store(displayKey,JSON.stringify({...display(),[key]:value}))
-}
-function appearance(){
- const pref={...display(),theme:read(themeKey)}
- const light=pref.theme==='default'||(pref.theme!=='alternate'&&!system.matches)
- root.classList.toggle('light',light)
- for(const field of document.querySelectorAll('[data-setting]')){
-  const key=field.dataset.setting
-  const value=pref[key]||(key==='theme'?'auto':'default')
-  for(const b of field.querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===value)
-  if(key!=='theme'){
-   if(value==='default')delete root.dataset[key]
-   else root.dataset[key]=value
+  if(k==='theme'){
+   if(state.theme==='auto')localStorage.removeItem(themeKey)
+   else localStorage.setItem(themeKey,state.theme==='dark'?'alternate':'default')
+  }else{
+   const d=display()
+   if(k==='size')d.size=state.size===21?'larger':state.size===19?'large':'default'
+   if(k==='lh')d.spacing=state.lh===2.1?'loose':'default'
+   if(k==='bar')d.progress=state.bar
+   localStorage.setItem(displayKey,JSON.stringify(d))
   }
+ }catch{}
+}
+addEventListener('storage',e=>{
+ if(!e.key||e.key===displayKey||e.key===themeKey){state=preferences();style();progress()}
+})
+const media=matchMedia('(prefers-color-scheme:dark)')
+function style(){root.classList.toggle('dark',state.theme==='dark'||state.theme==='auto'&&media.matches);root.style.setProperty('--text',state.size+'px');root.style.setProperty('--lh',state.lh);$('#progress').hidden=!state.bar}
+media.addEventListener('change',style);style()
+let key,refs,links,selected,contents,sections
+const meta=k=>text[k][0]
+const uniq=a=>Array.from(new Set(a))
+const rail=$('#roster'),cast=$('#cast')
+rail.innerHTML=people.map(k=>'<a href="#'+k+'">'+art(k)+NAMES[k]+'</a>').join('')
+const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+function railEdges(){
+ const left=rail.scrollLeft, max=rail.scrollWidth-rail.clientWidth
+ $('#earlier').disabled=left<1
+ $('#later').disabled=left>=max-1
+ cast.classList.toggle('before',left>1)
+ cast.classList.toggle('after',left<max-1)
+}
+function revealPerson(current,smooth){
+ const outer=rail.getBoundingClientRect(),item=current.getBoundingClientRect()
+ const edge=innerWidth>800?8:19
+ if(item.left<outer.left+edge||item.right>outer.right-edge){
+  const left=rail.scrollLeft+item.left-outer.left+(item.width-outer.width)/2
+  rail.scrollTo({left,behavior:smooth&&!reduce.matches?'smooth':'instant'})
  }
- $('#showProgress').checked=pref.progress!==false
- meter()
+ railEdges()
 }
-$('#settings').onclick=()=>{
- $('#sample').textContent=bios.drey[0][3]
- $('#options').showModal()
+function selectPerson(){
+ const old=rail.querySelector('[aria-current]')
+ const current=rail.querySelector('a[href="#'+key+'"]')
+ if(current===old)return
+ old?.removeAttribute('aria-current')
+ current.setAttribute('aria-current','page')
+ revealPerson(current,!!old)
 }
-$('#options').onclick=e=>{
- const field=e.target.closest('fieldset')
- if(!field||!e.target.matches('button'))return
- saveSetting(field.dataset.setting,e.target.value)
- appearance()
+function sizeRail(){
+ const span=()=>rail.lastElementChild.getBoundingClientRect().right-rail.firstElementChild.getBoundingClientRect().left
+ cast.classList.remove('compact')
+ if(span()>cast.clientWidth)cast.classList.add('compact')
+ const overflow=span()>cast.clientWidth
+ cast.classList.toggle('overflow',overflow)
+ if(overflow)cast.classList.remove('compact')
+ const current=rail.querySelector('[aria-current]')
+ if(current)revealPerson(current,false)
 }
-$('#showProgress').onchange=e=>{saveSetting('progress',e.target.checked);meter()}
+new ResizeObserver(sizeRail).observe(cast)
+document.fonts.ready.then(sizeRail)
+rail.addEventListener('scroll',railEdges,{passive:true})
+rail.addEventListener('focusin',e=>{if(e.target.matches('a:focus-visible'))revealPerson(e.target,false)})
+for(const [id,dir] of [['earlier',-1],['later',1]]){
+ $('#'+id).onclick=()=>rail.scrollBy({left:dir*rail.clientWidth*.78,behavior:reduce.matches?'instant':'smooth'})
+}
+function directory(){
+ dialog(directoryLabel, '<div class="library">'+people.map(k=>'<a href="#'+k+'" '+(key===k?'aria-current="page"':'')+'>'+art(k)+NAMES[k]+'</a>').join('')+'</div>','shelf')
+}
+function related(){
+ return uniq(DATA[key].map(r=>r.other).filter(k=>DATA[k])).slice(0,3)
+}
+function wheel(){
+ let ticks=Array.from({length:48},(_,i)=>'<path transform="rotate('+i*7.5+' 100 100)" d="M100 4v'+(i%6===0?10:4)+'"/>').join('')
+ return '<svg viewBox="0 0 200 200" class="wheel" fill="none" stroke="currentColor"><circle cx="100" cy="100" r="85" opacity=".8"/><circle cx="100" cy="100" r="79" opacity=".25"/>'+ticks+'<path fill="currentColor" stroke="none" d="M100 0l4 10-4 12-4-12zM0 100l10-4 12 4-12 4zM200 100l-10 4-12-4 12-4zM100 200l4-10-4-12-4 12z"/></svg>'
+}
+function sidebar(){
+ let facts=text[key][4]
+ const image=wheel()+art(key)
+ return '<aside class="'+key+'"><div class="info"><div class="art">'+image+'</div><div class="facts"><div class="name">'+NAMES[key]+'</div><dl>'+facts.map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></div></div>'+(text[key][6]?'<div class="note">'+text[key][6]+'</div>':'')+'<div class="listcap">'+tr('相关条目','Related profiles')+'</div><nav class="more">'+related().map(k=>'<a class="crosslink" href="#'+k+'">'+art(k)+NAMES[k]+icon('arrow')+'</a>').join('')+'</nav></aside>'
+}
+function ref(src){
+ let n=refs.push(src)
+ return '&NoBreak;<sup><button data-ref="'+n+'" id="cite'+n+'" aria-label="'+tr('出处','Source')+' '+n+'">['+n+']</button></sup>'
+}
+function linkText(t){
+ return t.replace(namePattern,(v,i)=>{
+  if((v==='狮子堂'&&t.slice(i+3,i+5)==='建设')||(v==='斑'&&'点纹驳'.includes(t[i+1]||' '))||v==='监督'&&t[i+2]==='员')return v
+  const k=linkNames.get(v)
+  if(!k||k===key||links.has(k))return v
+  links.add(k)
+  return '<a class="inline" href="#'+k+'">'+v+'</a>'
+ }).replaceAll('\n','<br>')
+}
+function paragraph(r,reverse=false){
+ const badge=r.opt?'<div class="route">'+r.opt+'</div>':''
+ const b=r.other?r.body.replaceAll('\n','</p><p>'):linkText(r.body)
+ return '<div class="segment" id="'+(reverse?'v':'r')+r.id+'">'+badge+'<p>'+b+ref(r.src)+'</p></div>'
+}
+function renderRows(rows,idx){
+ let prev=''
+ return rows.map(r=>{
+   const newTitle=r.title!==prev
+   prev=r.title
+   if(newTitle&&idx!=='notes')contents.push(['t'+r.id,r.title,idx])
+   return (newTitle?'<h3 id="t'+r.id+'">'+r.title+'</h3>':'')+paragraph(r)
+ }).join('')
+}
+function relation(rows,i){
+ const options=uniq(rows.map(r=>r.other))
+ if(!options.includes(selected))selected=options[0]
+ const choices='<div class="paired">'+options.map(v=>'<button data-other="'+v+'" aria-pressed="'+(v===selected)+'">'+(DATA[v]?art(v):'')+NAMES[v]+'</button>').join('')+'</div>'
+ const otherName=NAMES[selected]||selected
+ const ours=rows.filter(r=>r.other===selected)
+ const theirs=DATA[selected]?.filter(r=>r.other===key)||[]
+ const other=DATA[selected]?'<a class="inner" href="#'+selected+'">'+(en?'Profile of '+otherName:otherName+' 的人物资料')+' '+icon('arrow')+'</a>':''
+ function parts(list,who,v){
+  let prev=''
+  return list.map(r=>{
+   let title=r.title===who||r.title.startsWith(who+' ')||r.title.startsWith(who+'·')?r.title.slice(who.length).trim():r.title
+   title=title.replace(/^[·、— ]+/,'')
+   const h=title&&title!==prev&&title!==r.opt?'<h4>'+title+'</h4>':''
+   prev=title
+   return h+paragraph(r,v)
+  }).join('')
+ }
+ const direct=parts(ours,otherName,false)
+ const back=theirs.length?parts(theirs,NAMES[key],true):ours.filter(r=>r.reverse).map(r=>paragraph({...r,body:r.reverse},true)).join('')
+ const fi=uniq(DATA[key].map(r=>r.sec)).findIndex(s=>/^(家庭背景|家庭生活|Family background|Family life|Family)$/i.test(s))
+ const family=fi<0?'':'<a class="inner family" href="#'+key+'/s'+fi+'">'+tr('家庭资料','Family')+' '+icon('arrow')+'</a>'
+ return choices+family+'<div class="reldetail"><h3>'+otherName+'</h3>'+direct+(back?'<details class="flip"><summary>'+icon('down')+' '+(en?'From '+otherName+'’s perspective':otherName+' 的视角')+'</summary>'+back+'</details>':'')+other+'</div>'
+}
+function nav(){
+ return contents.map(([id,t,i])=>'<a href="#'+key+'/'+id+'" class="'+(i!=null?'sub':'sect')+'" data-parent="'+(i??id)+'">'+(i==null?'<span>'+(id==='start'?'':sections.indexOf(id)+1)+'</span>':'')+t+'</a>').join('')
+}
+function render(){
+ document.title=NAMES[key]+' · '+meta(key)+' · '+SITE
+ selectPerson()
+ if(!$('#find'))$('#actions').innerHTML='<button id="navpick" aria-label="'+tocLabel+'">'+icon('list')+'</button><button id="find" aria-label="'+searchLabel+'">'+icon('search')+'</button><button id="settings" aria-label="'+settingsLabel+'">'+icon('sliders')+'</button>'
+ let sec=uniq(DATA[key].map(r=>r.sec)),t=text[key]
+ links=new Set();refs=[];contents=[['start',tr('概述','Overview')]];sections=[]
+ let intro='<div class="crumb"><i></i>'+meta(key)+'<span>'+VERSION+'</span><span>'+tr('含剧情内容','Contains spoilers')+'</span></div><h1>'+(t[5]||NAMES[key])+(t[1]?'<small>'+t[1]+'</small>':'')+'</h1><p class="intro">'+linkText(t[2])+ref(t[3])+'</p>'
+ function head(id,title){sections.push(id);contents.push([id,title]);return '<h2 id="'+id+'"><em>'+String(sections.length).padStart(2,'0')+'</em>'+title+'</h2>'}
+ let body=sec.map((s,i)=>{
+  const rows=DATA[key].filter(r=>r.sec===s),isRel=s===relationLabel,notes=/^Killigan.*(?:笔记|notes)$/i.test(s),id=isRel?'bond':notes?'notes':'s'+i
+  let h=head(id,s)
+  let c=isRel?relation(rows,id):renderRows(rows,id)
+  return '<section>'+h+(notes?'<div class="journal">'+c+'</div>':c)+'</section>'
+ }).join('')
+ body+=head('sources',tr('参考资料','Sources'))+'<ol class="refs">'+refs.map((s,i)=>'<li><button data-back="'+(i+1)+'">'+s+' ↩</button></li>').join('')+'</ol>'
+ $('#app').innerHTML='<nav id="outline" aria-label="'+tocLabel+'" class="toc"><div class="meta">'+icon('list')+tocLabel+'</div>'+nav()+'</nav><main><article id="start">'+intro+'<div id="mobileCard"></div>'+body+'</article></main>'+sidebar()
+ placeCard();progress()
+}
+function placeCard(){
+ const small=innerWidth<=800, box=$('aside')
+ if(small&&box.parentNode!==$('#mobileCard'))$('#mobileCard').append(box)
+ else if(!small&&box.parentNode!==$('#app'))$('#app').append(box)
+}
+function progress(){
+ if(!contents)return
+ const cutoff=$('header').offsetHeight+55
+ let max=document.documentElement.scrollHeight-innerHeight
+ let cur=contents.filter(([id])=>$('#'+id)?.getBoundingClientRect().top<=cutoff).at(-1)||contents[0]
+ if(max>30&&scrollY>=max-2)cur=contents.at(-1)
+ for(let el of $$('#outline a')){
+  el.classList.toggle('active',el.dataset.parent===(cur[2]||cur[0]))
+  el.classList.toggle('current',el.hash.endsWith('/'+cur[0]))
+ }
+ $('#progress').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,max)))+')'
+}
+function go(id){let el=document.getElementById(id);if(el&&id!=='start')el.scrollIntoView();else window.scrollTo(0,0);progress()}
+function route(){
+ const hash=location.hash.slice(1)
+ let path=hash
+ try{path=FOLIO.legacy?.(hash)||hash}catch{}
+ let [k,id,person,mode]=path.split('/')
+ if(id&&!/^(?:start|sources|notes|bond|[rsvt][0-9]+)$/.test(id))id=''
+ if(!Object.hasOwn(DATA,k))k=people[0]
+ if(key!==k){selected=null;key=k;links=new Set()}
+ if(person&&DATA[k].some(r=>r.other===person))selected=person
+ if(id==='bond'&&!person)selected=null
+ render()
+ const target=document.getElementById(id)
+ if(target?.closest('.flip')){
+   target.closest('.flip').open=true;go(id)
+ }else go(id)
+ if(id&&/^[rv]/.test(id))target?.classList.add('found')
+ if(hash==='search')search()
+}
+function dialog(title,html,cls=''){
+ modal.className=cls;$('#dtitle').textContent=title;$('#drawer').innerHTML=html
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
 
-system.addEventListener('change',appearance)
-window.addEventListener('storage',e=>{if(!e.key||[displayKey,themeKey].includes(e.key))appearance()})
-for(const d of document.querySelectorAll('dialog:not(#regions)')){
- d.addEventListener('click',e=>{
-  if(e.target.closest('.dismiss'))d.close()
-  if(e.target!==d)return
-  const r=d.getBoundingClientRect()
-  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()
- })
+function settings(){
+ let out=''
+ for(let [k,t,choices] of [['theme',tr('外观','Theme'),[['auto',tr('跟随系统','System')],['light',tr('浅色','Light')],['dark',tr('深色','Dark')]]],['size',tr('正文字号','Text size'),[[17,tr('标准','Default')],[19,tr('大','Large')],[21,tr('更大','Larger')]]],['lh',tr('行距','Line spacing'),[[1.88,tr('标准','Default')],[2.1,tr('宽松','Loose')]]],['bar',tr('阅读进度条','Reading progress'),[[true,tr('显示','Show')],[false,tr('隐藏','Hide')]]]]){
+  out+=t+'<div class="choices">'+choices.map(([v,l])=>'<button data-setting="'+k+'" data-v="'+v+'" aria-pressed="'+(state[k]===v)+'">'+l+'</button>').join('')+'</div>'
+ }
+ if(FOLIO.other)out+='<a class="option" href="'+FOLIO.other+'#'+key+(selected&&location.hash.includes('/bond/')?'/bond/'+selected:'')+'">'+tr('English','简体中文')+icon('arrow')+'</a>'
+ dialog(settingsLabel,out)
 }
-$('#picker').onclick=()=>{
- $('#entries').innerHTML=cast.map(k=>'<a '+(!mode&&k===who?'aria-current="page"':'')+' href="#'+k+'">'+face(k)+name(k)+'</a>').join('')+
- '<a href="#compare-'+group+'-'+Math.max(0,idx)+'">'+ico('pair')+t('人物对读','Compare')+'</a>'
- $('#directory').showModal()
+const plain=t=>t.replace(/<[^>]+>/g,'').replace(/\s+/g,' ')
+const canon=t=>plain(t).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").trim()
+const escapeText=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let full
+function buildIndex(){
+ full=[]
+for(const [k,rows] of Object.entries(DATA)){
+ const [,alias,lead,src,facts,name,note]=text[k]
+ const titles=[NAMES[k],name,alias,...facts.filter(([t])=>['本名','别名','称号','Name','Full name','Alias','Also known as','Title'].includes(t)).map(([,v])=>v)].filter(Boolean).map(canon)
+ const add=(to,label,context,rank,uid)=>{
+  const body=plain(context)
+  full.push({k,to,label,body,rank,titles,uid:uid||to,hay:canon([label,body].join(' '))})
+ }
+ add('#'+k,name||NAMES[k],[alias,lead,facts.map(([a,b])=>a+' '+b).join(' · '),note,src].join(' '),0)
+ for(const r of rows){
+  const to='#'+k+'/r'+r.id+(r.other?'/'+r.other:'')
+  const label=NAMES[k]+' · '+(r.other?relationLabel:r.sec)+' · '+r.title
+  const body=[r.opt,r.body,r.src].filter(Boolean).join(' · ')
+  add(to,label,body,1)
+  if(r.other&&DATA[r.other]?.some(v=>v.other===k)){
+   const url='#'+r.other+'/v'+r.id+'/'+k+'/reverse'
+   full.push({k:r.other,to:url,label:NAMES[r.other]+' · '+NAMES[k]+tr(' 的视角','’s perspective'),body,rank:2,titles:[canon(NAMES[r.other])],uid:to,hay:canon([NAMES[k],r.title,body].join(' '))})
+  }else if(r.reverse)add('#'+k+'/v'+r.id+'/'+r.other+'/reverse',label+tr(' · 补充',' · Further details'),r.reverse,2)
+ }
 }
-$('#entries').onclick=e=>{
+}
+let catalog,pending
+function loadGuide(){
+ if(pending||catalog||!FOLIO.guide)return
+ pending=Promise.resolve().then(()=>FOLIO.guide()).then(rows=>{
+  catalog=rows.filter(r=>r.href&&!/^(?:javascript|data):/i.test(r.href)).map(r=>({to:r.href,label:uniq([r.title,r.section].filter(Boolean)).join(' · '),hay:canon([r.title,r.section,r.text].join(' '))}))
+  if(modal.open&&$('#results'))results()
+ }).catch(()=>{pending=null})
+}
+function results(){
+ const value=$('#drawer input').value,q=canon(value),parts=q.split(/\s+/)
+ const out=[],box=$('#results')
+ const show=(items,caption)=>{
+  if(!items.length)return ''
+  return '<div class="listcap">'+caption+' · '+items.length+'</div>'+items.map(({k,to,label,body})=>{
+   let sample=''
+   if(q&&body){
+    const term=[q,...parts.slice().reverse()].find(v=>canon(body).includes(v))||q
+    let pos=Math.max(0,canon(body).indexOf(term))
+    const lo=Math.max(0,pos-20),hi=lo+Math.max(q.length+36,64)
+    let end=hi
+    while(end<body.length && end<hi+24 && /[A-Za-z]/.test(body[end]) && /[A-Za-z]/.test(body[end-1]))end++
+    const cut=body.slice(lo,end),at=cut.toLowerCase().indexOf(term)
+    const marked=at<0?escapeText(cut):escapeText(cut.slice(0,at))+'<mark>'+escapeText(cut.slice(at,at+term.length))+'</mark>'+escapeText(cut.slice(at+term.length))
+    sample='<small>'+(lo?'…':'')+marked+(end<body.length?'…':'')+'</small>'
+   }
+   return '<a class="tool" href="'+escapeText(to)+'">'+(k?art(k):icon('arrow'))+'<span>'+escapeText(label)+sample+'</span></a>'
+  }).join('')
+ }
+ for(const item of full){
+  if(!q&&item.rank)continue
+  if(!parts.every(part=>item.hay.includes(part)||item.titles.some(title=>title.includes(part))))continue
+  if(q&&item.rank&&!parts.some(part=>item.hay.includes(part)))continue
+  const score=!item.rank&&canon(NAMES[item.k])===q?-1:!item.rank&&item.titles.includes(q)?0:!item.rank&&item.titles.some(title=>title.includes(q))?1:canon(item.label).includes(q)?2+item.rank:5+item.rank
+  out.push({...item,score})
+ }
+ out.sort((a,b)=>a.score-b.score)
+ const dedup=new Map()
+ for(const item of out){
+   if(!dedup.has(item.uid)||item.k===key)dedup.set(item.uid,item)
+ }
+ let guides=[]
+ if(q){
+   loadGuide()
+   guides=(catalog||[]).filter(r=>parts.every(p=>r.hay.includes(p))).sort((a,b)=>Number(canon(b.label).includes(q))-Number(canon(a.label).includes(q))).slice(0,10)
+ }
+ const matches=[...dedup.values()]
+ const rows=show(matches,tr('人物志','Profiles')),guide=show(guides,tr('攻略','Guide'))
+ box.innerHTML=(rows+guide)||tr('未找到相关条目','No results found')
+ box.scrollTop=0
+}
+function search(){
+ if(!full)buildIndex()
+ dialog(searchLabel,'<input type="search" autocomplete="off" placeholder="'+tr('搜索人物、经历和攻略','Search profiles and guides')+'" aria-label="'+searchLabel+'"><div id="results"></div>','finder')
+ results();const input=$('#drawer input');input.oninput=results;input.focus({preventScroll:true})
+}
+
+function navigate(h){if(modal.open)modal.close();if(location.hash===h)route();else location.hash=h}
+document.addEventListener('click',e=>{
  const a=e.target.closest('a')
- if(!a)return
- $('#directory').close()
- if(a.hash===location.hash){e.preventDefault();scrollTo(0,0)}
-}
-window.addEventListener('storage',event=>{
- if(event.key===null||event.key===progressKey){
-  if(popup.open)popup.close()
-  const restore=readingPosition()
-  load();render();restore();meter()
+ if(a&&a.getAttribute('href').startsWith('#')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault()
+  if(a.closest('.library')&&a.hash==='#'+key){modal.close();revealPerson(rail.querySelector('[aria-current]'),true);return}
+  navigate(a.hash);return}
+ if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}
+ const b=e.target.closest('button');if(!b)return
+ let d=b.dataset
+ if(b.id==='people'||b.id==='directory')directory()
+ if(b.id==='close')modal.close()
+ if(b.id==='settings')settings()
+ if(b.id==='navpick')dialog(tocLabel,'<nav class="toc">'+nav()+'</nav>')
+ if(b.id==='find')search()
+
+ if(d.ref)dialog(tr('出处','Source')+' ['+d.ref+']','<p>'+refs[d.ref-1]+'</p><small>'+SITE+' · '+VERSION+'</small>')
+ if(d.back){const el=$('#cite'+d.back);if(el.closest('details'))el.closest('details').open=true;go('cite'+d.back)}
+
+ if(d.setting){state[d.setting]=d.setting==='theme'?d.v:JSON.parse(d.v);style();save(d.setting);settings();progress()
+   $('#drawer [data-setting="'+d.setting+'"][aria-pressed=true]').focus({preventScroll:true})}
+ if(d.other&&selected!==d.other){
+   selected=d.other
+   const top=scrollY
+   history.replaceState(null,'','#'+key+'/bond/'+selected)
+   render()
+   $('[data-other="'+selected+'"]').focus({preventScroll:true})
+   if(scrollY!==top)window.scrollTo(0,top)
  }
 })
-appearance()
+modal.onclose=()=>{if(!modal.open)$('#drawer').replaceChildren()}
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!modal.open&&!e.metaKey&&!e.ctrlKey){e.preventDefault();search()}})
+history.scrollRestoration='manual'
+addEventListener('scroll',progress,{passive:true})
+addEventListener('hashchange',route)
+addEventListener('resize',()=>{placeCard();progress()})
+document.addEventListener('toggle',progress,true)
 route()
-// Once the reader owns fragment navigation, keep native scrolling out of the index.
-const index=$('#cast-index')
-index.querySelectorAll('section[id]').forEach(section=>section.removeAttribute('id'))
-index.open=false
-index.onclick=e=>{
- const a=e.target.closest('a')
- if(a&&a.hash===location.hash){e.preventDefault();scrollTo(0,0)}
-}
-new ResizeObserver(meter).observe(document.body)
-})();
+
+
+})()

@@ -42,7 +42,6 @@
     // Chinese-only quest is treated as an English quest.
     et: [
       ['德雷','Drey'], ['人物志','Character Profiles','人物资料','cast','profiles'],
-      ['人物对读','Compare characters','家庭对读','compare','side by side'],
       ['克莱德','Clyde'], ['加雷特','Garet'], ['莱克斯','Lex'], ['小水','Su'], ['犹大','Judah'],
       ['雷鸥港','Regull Port'], ['雪铃村','Snowbell Village'], ['榆树村','Elm Village'],
       ['达利姆镇','Dhalium Town'], ['利莫里亚','Lemuria'], ['天堂岛','Paradise Isle'],
