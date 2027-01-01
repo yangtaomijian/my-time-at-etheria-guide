@@ -78,8 +78,14 @@ def build(preview):
             href = 'profiles.html' + ('#'+key if key else '')
             records.append(dict(href=href, objectID=href, title=name, section=label, text=label or name))
         index.write_text(json.dumps(records, ensure_ascii=False, indent=2)+'\n')
-        anchors = ''.join(f'<span hidden id="{k}"></span>' for k in labels)
-        body = (HERE / f'{lang}.html').read_text().replace('ANCHORS', anchors)
+        links = ''.join(f'<a href="#{key}">{label}</a>' for key, label in labels.items())
+        entries = {'links': links}
+        for key, label in labels.items():
+            face = (f'<svg class="sprite" aria-hidden="true" viewBox="0 0 64 64">'
+                    f'<use href="#face-{key}" width="64" height="64"/></svg>' if key in CAST else '')
+            entries[key] = f'<a href="#{key}">{face}{label}</a>'
+        body = (HERE / f'{lang}.html').read_text().format_map(entries)
+        assert all(body.count(f'id="{key}"') == 1 for key in labels)
         (folder / 'profiles.html').write_text(f'''<!doctype html>
 <html lang="{'en' if en else 'zh-Hans'}">
 <head>

@@ -339,3 +339,19 @@ html[data-spacing=loose] :is(.article,.read) p,html[data-spacing=loose] #sample{
  .tools #region{margin-right:4px}
 }
 @media(max-width:350px){body:not(.down) .guide-home::after{font-size:15px}.tools #settings,.tools #cast-search{width:40px}}
+
+/* The directory also serves as the reader while scripts are unavailable. */
+main:has(.cast-links){min-height:0;margin-top:22px}
+body:has(.cast-links) :is(.tools,#modes,#reset){display:none}
+body:has(.cast-links) .top{display:flex;min-height:54px;padding:0}
+.cast-links{display:flex;flex-wrap:wrap;gap:0 1em;margin-top:12px}
+.cast-links a,#cast-index h2 a,#cast-index summary{display:flex;align-items:center;min-height:44px;gap:9px;color:var(--gold)}
+.cast-links a,#cast-index h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+#cast-index{margin-top:24px;border-top:1px solid var(--line)}
+#cast-index summary{padding:8px 0;font-weight:600}
+#cast-index[open] summary .ico{transform:rotate(180deg)}
+#cast-index section{padding:12px;border-top:1px solid var(--line)}
+#cast-index section:target{background:var(--pale)}
+#cast-index h2{display:flex;align-items:center;gap:10px;font-size:21px}
+#cast-index h2 small{font:500 15px system-ui}
+#cast-index noscript p{margin:12px;color:var(--dim)}

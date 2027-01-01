@@ -1,7 +1,7 @@
 ;(() => {
 'use strict'
 const {sources,notes,bios,rel,groups}=window.etheriaCast
-const cast=Object.keys(bios)
+const cast=Object.keys(bios), pageTitle=document.title
 const root=document.documentElement, en=root.lang.startsWith('en')
 const system=matchMedia('(prefers-color-scheme: dark)')
 const progressKey='etheria.profiles.v1.'+(en?'official-final':'zh')
@@ -94,7 +94,9 @@ function selectTopic(i){
  idx=Number.isInteger(i)&&list[i]?i:0
 }
 function render(top=false){
- document.title=(mode?t('人物对读','Compare'):name(who))+t(' · Etheria 人物志',' · Etheria Character Profiles')
+ document.title=location.hash
+  ? (mode?t('人物对读','Compare'):name(who))+t(' · Etheria 人物志',' · Etheria Character Profiles')
+  : pageTitle
  $('#picker').innerHTML=(mode?t('人物对读','Compare'):name(who))+ico('down')
  $('#modes').ariaLabel=t('阅读方式','View')
  $('#modes').innerHTML='<a href="#'+who+(peer?'-'+peer:'')+'" '+(!mode?'aria-current="page"':'')+'>'+ico('book')+t('人物资料','Profiles')+'</a><a href="#compare-'+group+'-'+Math.max(0,idx)+'" '+(mode?'aria-current="page"':'')+'>'+ico('pair')+t('人物对读','Compare')+'</a>'
@@ -296,5 +298,13 @@ window.addEventListener('storage',event=>{
 })
 appearance()
 route()
+// Once the reader owns fragment navigation, keep native scrolling out of the index.
+const index=$('#cast-index')
+index.querySelectorAll('section[id]').forEach(section=>section.removeAttribute('id'))
+index.open=false
+index.onclick=e=>{
+ const a=e.target.closest('a')
+ if(a&&a.hash===location.hash){e.preventDefault();scrollTo(0,0)}
+}
 new ResizeObserver(meter).observe(document.body)
 })();
