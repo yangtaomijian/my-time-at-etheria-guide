@@ -72,6 +72,9 @@ for page in files:
     }
     tag = f'<link rel="canonical" href="{escape(canonical)}">\n'
     icon_href = ("../" if locale == "en_US" else "./") + icon_path
+    if page.name == 'profiles.html':
+        assert document.count('<img data-site-icon ') == 1, page
+        document = document.replace('<img data-site-icon ', f'<img src="{escape(icon_href)}" ', 1)
     assert (page.parent/icon_href).resolve() == (public/icon_path).resolve()
     assert not re.search(r'<link[^>]*\brel=["\'](?:shortcut )?icon["\']', document), page
     tag += f'<link rel="icon" type="image/svg+xml" href="{escape(icon_href)}">\n'
