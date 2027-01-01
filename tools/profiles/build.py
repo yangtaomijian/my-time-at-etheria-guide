@@ -176,6 +176,8 @@ def build(preview):
         js_data = asset(folder, lang, payload)
         css = asset(folder, 'profiles', style, 'css')
         js = asset(folder, 'profiles', reader)
+        locale = HERE.parents[1] / 'en' if en else HERE.parents[1]
+        analytics = (locale / 'assets/cloudflare-web-analytics.html').read_text()
         for page, title, description, content in [
             ('profiles', title, description, fallback), ('world', world_title, world_desc, plain)
         ]:
@@ -191,6 +193,7 @@ def build(preview):
 <script defer src="{js_data}"></script>
 <script defer src="{js}"></script>
 </head>
-<body data-reader="{page}">{layout}{content}</body></html>
+<body data-reader="{page}">{layout}{content}
+{analytics}</body></html>
 ''')
     assert lengths[0] == lengths[1]

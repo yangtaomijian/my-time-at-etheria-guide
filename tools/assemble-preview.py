@@ -61,6 +61,8 @@ def verify(out):
         assert ('lang="en"' if f.parent.name=='en' else 'lang="zh-Hans"') in s
         assert '<meta name="quarto:offset" content="./">' in s
         assert 'nav-language' not in s and 'language-control' not in s
+        if f.name in ('profiles.html', 'world.html'):
+            assert s.count('data-etheria-analytics') == s.count('static.cloudflareinsights.com/beacon.min.js') == 1, f
         if f.parent.name=='en':
             assert not any(x in s for x in ('gm-differences','Q66','全汉化')),f
     n=0
