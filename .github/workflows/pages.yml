@@ -23,7 +23,7 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: '1.9.38'
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - name: Render and verify public pages
         env:
           ETHERIA_SITE_URL: ${{ vars.ETHERIA_SITE_URL }}
@@ -35,7 +35,7 @@ jobs:
           sh build.sh
           test -f public/robots.txt && test -f public/sitemap.xml
           git diff --exit-code
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: public
   deploy:
@@ -49,4 +49,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
