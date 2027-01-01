@@ -1,0 +1,760 @@
+{
+  "catastrophe": {
+    "title": "The Great Catastrophe",
+    "intro": "The Great Catastrophe was a war between humans and Darkspores more than three thousand years ago. In the story passed down through Lemuria’s royal family, no one knew where the Darkspores came from. Jiru, who witnessed the outbreak of the war, traced their appearance to experiments his brother Lucis conducted on the surface.",
+    "source": "Lemuria Castle · King Valec’s family history / Emerald Lab · Jiru’s recollections",
+    "facts": [
+      [
+        "Date",
+        "Over 3,000 years ago"
+      ],
+      [
+        "Combatants",
+        "Humans and Darkspores"
+      ],
+      [
+        "Witnesses",
+        "Jiru, Lucis and Reiner"
+      ]
+    ],
+    "rows": [
+      {
+        "sec": "The legend in Lemuria",
+        "body": "When Drey told Fredrik Wynn how the priest had taken a dark crystal and turned into a monster, Fredrik shared what Terry had found in the private quarters of Lucis, the chancellor. There were traces of Omega remains everywhere and scriptures depicting an ancient war lay scattered around the room. Fredrik suspected Lucis of sacrificing slaves. Drey wondered if he needed the sacrifices to make the crystals.",
+        "source": "Lemuria · Fredrik on Terry’s findings / Throne room · Drey’s account"
+      },
+      {
+        "sec": "The legend in Lemuria",
+        "body": "Drey’s account reminded King Valec Alexander of the legendary Corrupt Core. Captain Clyde still doubted whether Darkspores existed until he fought them in the Redsea Ruins, where they proved stronger than he had expected.",
+        "source": "Lemuria Castle · Clyde and the king on Darkspores and Corrupt Cores / Redsea Ruins · Clyde’s account of the battle"
+      },
+      {
+        "sec": "Lucis’s experiments",
+        "body": "Jiru and Lucis often went up to the surface together to gather materials for their research into the origins of magic. They competed to show Reiner their findings. When Lucis discovered a way to control other creatures through a magical bond, Reiner forbade him to pursue it. According to Jiru, Lucis stole his teacher’s Emerald Shard to supply the mana for further experiments on the surface.",
+        "source": "Emerald Lab · Jiru on studying under Reiner"
+      },
+      {
+        "sec": "Lucis’s experiments",
+        "body": "Jiru recalled how Lucis extracted Soulstones from the creatures he controlled. One of the stones came from a surface dweller. Jiru tried to stop his brother, who hardly seemed himself, but Lucis fused the stones with the Emerald Shard to create the Catalyst Soulstone. In Jiru’s account, the Great Catastrophe began when Lucis consumed the stone and became a demon of destruction capable of turning living things into Darkspores.",
+        "source": "Emerald Lab · Jiru on the creation of the Catalyst Soulstone"
+      },
+      {
+        "sec": "The Feraldians at war",
+        "body": "Jiru remembered a war that seemed to last forever as wave after wave of Darkspores attacked. Many died and the survivors lost their homes. Reiner altered his people’s Soulstones to help them withstand the curse, creating the first Feraldians. Jiru himself took shelter in the Emerald Gardens and never fought the Darkspores.",
+        "source": "Emerald Lab · Jiru recalls the fighting and those who stayed in the gardens"
+      },
+      {
+        "sec": "The Feraldians at war",
+        "body": "In Jiru’s account, Reiner finally defeated Lucis with synthesis magic. Fearing that the warriors exposed to the curse might still turn into monsters, the people of the surface remained wary of them. It was then that Reiner taught the Feraldians contract magic.",
+        "source": "Emerald Lab · Jiru on the end of the war and the first postwar contracts"
+      },
+      {
+        "sec": "The seals and the three treasures",
+        "body": "According to Jiru, the curse on the Catalyst Soulstone was too powerful for Reiner to destroy the stone, and his first attempt to seal it was incomplete. Reiner drew on his own life force to seal away Lucis’s body and used the Emerald Medallion to seal the stone. The medallion broke into three pieces in the process. Jiru believed his brother had escaped as the seal weakened and was seeking the pieces to break the last seal and recover the stone.",
+        "source": "Emerald Lab · Jiru on Reiner’s seals"
+      },
+      {
+        "sec": "The seals and the three treasures",
+        "body": "In the Fortress of Souls, the soul of Lucis told Drey what had happened on a research trip to the surface with Jiru. When Lucis touched a Corrupt Core, a demon named Mortimus took over his body and gained access to his memories. When Reiner sealed away that body with Mortimus inside, Lucis’s soul became trapped in the Catalyst Soulstone. Only as the seal weakened could his soul emerge.",
+        "source": "Fortress of Souls · Lucis on how Mortimus took his body"
+      },
+      {
+        "sec": "The seals and the three treasures",
+        "body": "Clyde recognised the symbols on the altar in the Redsea Ruins from his old map. A note signed by Reiner in the abandoned house in Green Valley described an unbreakable mechanism guarding each of three sacred treasures. Lex noticed that the piece from the mines in Balora bore the same scent as the notes in the house. In the Emerald Gardens he recognised a similar scent on Jiru, who identified the three hiding places from the initials beside Reiner’s signature. Arc stood for Arcius, Fem for Femura and Lem for Lemuria.",
+        "source": "Redsea Ruins · Clyde’s map / Abandoned house · Old notes / Emerald Lab · Jiru identifies the place names / Balora Town · Lex compares the scents"
+      },
+      {
+        "sec": "The seals and the three treasures",
+        "body": "Posing as Lucis, Mortimus took the first piece from the altar in the Redsea Ruins and announced that he still needed two more pieces and a vessel. Drey and his companions reached the second piece first, fighting off two Cybot Guardians when they took it from the Abandoned Mines in Balora Town. In the Deep Canyons, Mortimus singled out a Darkspore that looked just like Drey as the perfect vessel and seized the second piece from Drey.",
+        "source": "Redsea Ruins · The altar / Abandoned Mines · Cybot Guardians and Darkspore Drey / Deep Canyons · The loss of the second piece / Fortress of Souls · Lucis’s account"
+      },
+      {
+        "sec": "Mortimus and the Catalyst Soulstone",
+        "body": "After activating both switches in the Arcius Ruins, Drey and his companions entered the temple and found the last piece. Outside, Mortimus was holding the villagers hostage. Lex refused to surrender the piece and Su stood up for his family. When Mortimus threatened to kill a child, Drey handed over the last piece of the Emerald Medallion.",
+        "source": "Arcius Ruins · Switches and temple doors / Arcius Temple · The last piece / Lost City of Arcius · The hostages / Fortress of Souls · Lucis on the Emerald Medallion"
+      },
+      {
+        "sec": "Mortimus and the Catalyst Soulstone",
+        "body": "Mortimus promised a world free of the curse. Convinced that Alphas would never accept those they saw as inferior, he claimed that only those who rose above everyone else deserved to rule and that the Catalyst Soulstone would give him that power. Garet refused to sacrifice innocent lives for that cause, and Lex objected to using power to control others.",
+        "source": "Fortress of Souls · The confrontation with Mortimus"
+      },
+      {
+        "sec": "Mortimus and the Catalyst Soulstone",
+        "body": "After Mortimus fell, Lucis stopped Drey from touching the Catalyst Soulstone. The energy that had built up inside the stone during its confinement could still destroy the world if released. As the fortress began to crumble, Jiru promised to protect Drey and his companions, and the brothers said goodbye.",
+        "source": "Fortress of Souls · Jiru and Lucis say goodbye"
+      }
+    ],
+    "aliases": [
+      "Great Catastrophe"
+    ]
+  },
+  "souls": {
+    "title": "Souls and Soulstones",
+    "intro": "Jiru describes the Soulstone found in people and monsters alike as a protective shell the soul needs to function. The curse of the Darkspores corrupts this shell.",
+    "source": "Emerald Lab · Jiru examines Drey and recalls the Great Catastrophe",
+    "facts": [
+      [
+        "Function",
+        "Houses and protects the soul"
+      ],
+      [
+        "Known repair",
+        "Drey’s Soulstone"
+      ],
+      [
+        "Protection against the curse",
+        "Jiru’s Ring"
+      ]
+    ],
+    "rows": [
+      {
+        "sec": "Drey’s shattered Soulstone",
+        "body": "Garet and Su saw something fly out of Drey’s body and shatter. The man calling himself Lucis claimed that Drey’s soul had broken, leaving only an empty shell, but Mayor Curtis found that all three companions were still bound to Drey by their contracts.",
+        "source": "Deep Canyons · The second piece of the artifact / Artellus Town House · Garet and Su describe what they saw to Curtis"
+      },
+      {
+        "sec": "Drey’s shattered Soulstone",
+        "body": "Jiru thought it was probably the Soulstone that Garet had seen shatter. Something seemed to be holding Drey’s soul captive, and his ties to his three companions had kept him alive a little longer. To bring Drey back, Garet would have to enter his body through their contract, piece the stone back together and free his soul.",
+        "source": "Emerald Lab · Jiru examines Drey and explains the procedure to Garet"
+      },
+      {
+        "sec": "Memory and the soul",
+        "body": "In Drey’s memories, Garet met him as a child and learnt why he still blamed himself for his mother’s death. Drey had found her on the floor after work and believed she might have lived if he had stayed home that day. Darkspore Drey claimed that he and Drey were one and the same, yet threatened to take his soul. Garet kept calling out until he heard Drey answer him by name.",
+        "source": "Drey’s memories · His mother’s death and Garet’s encounter with Darkspore Drey"
+      },
+      {
+        "sec": "Memory and the soul",
+        "body": "Garet only came to believe that Drey was from another world when their souls were linked. He saw the places Drey had visited there and felt what Drey had felt at the time. He tells Drey about the experience if you choose “Get some rest” in Snowbell Village after completing Union Link and The King’s Request.",
+        "source": "Snowbell Village · Garet and Drey’s late-night conversation"
+      },
+      {
+        "sec": "The companions’ Soulstones",
+        "body": "Drey’s Memory Soulstone holds the soul of his former self. The morning Su first calls him Papa, Drey begins to consider making a life in this world. At the forest campsite he receives the Adventurer Soulstone in place of Memory.",
+        "source": "Forest Campsite · Su’s first words / Memory and Adventurer Soulstone descriptions"
+      },
+      {
+        "sec": "The companions’ Soulstones",
+        "body": "Garet’s Slave Soulstone holds the soul of a prisoner. The Unbinding Soulstone replaces it when Gerard’s main contract ends and Garet chooses to keep his bond with Drey.",
+        "source": "Bandit’s Cave · Garet’s decision / Slave and Unbinding Soulstone descriptions"
+      },
+      {
+        "sec": "The companions’ Soulstones",
+        "body": "Lex had already served in the Lemuria Guardians when he met Drey, but he still carried the Cub Soulstone. The Guardian Soulstone replaces it when the party reports to Fredrik about the priest’s transformation into a monster.",
+        "source": "Bandit’s Cave · Lex on his past / Captain’s quarters · The report to Fredrik / Cub and Guardian Soulstone descriptions"
+      },
+      {
+        "sec": "The companions’ Soulstones",
+        "body": "Su’s Monster Soulstone holds the soul of a small monster. The Growing Soulstone replaces it when the red Slib they rescue in Green Valley gives Drey the Abandoned House Key. Su and Drey also learn Su Cannon.",
+        "source": "Green Valley · The red Slib outside the abandoned house / Monster and Growing Soulstone descriptions"
+      },
+      {
+        "sec": "The Darkspore curse",
+        "body": "Jiru gives Drey an emerald ring made by the ancients, saying it will protect him and his friends from Darkspores. The ring’s description mentions only the wearer’s protection against the curse and lists 15% Dark resistance. When a second attack on his soul fails in Arcius, Drey credits the ring.",
+        "source": "Emerald Lab · Jiru’s parting gift / Jiru’s Ring description / Lost City of Arcius · Drey’s explanation"
+      },
+      {
+        "sec": "The Catalyst Soulstone",
+        "body": "Lucis’s soul was once trapped in the Catalyst Soulstone. When Drey asks why anyone would go to such lengths to recover the stone instead of making another, Jiru explains that the fusion requires an Emerald Shard as well as the Soulstones of many creatures. Only Reiner knew how to make the shard.",
+        "source": "Emerald Lab · Drey asks about the recipe / Fortress of Souls · The soul of Lucis"
+      }
+    ],
+    "aliases": [
+      "Soulstone"
+    ]
+  },
+  "synthesis": {
+    "title": "Synthesis and Cores",
+    "intro": "The spells Garet knows about come from Magic Cores fitted to armour. When Drey casts a spell in Fara Cave, he has never even heard of a Magic Core. As far as he can tell, putting ingredients together to cast a spell works much like making a sword or mixing a salve.",
+    "source": "Unknown Forest · The sword and the salve / Fara Mountain · Drey’s demonstration / Fara Cave · The transformed thief / Forgotten Ruins · Equipping cores",
+    "facts": [
+      [
+        "Practitioners",
+        "Drey and Reiner"
+      ],
+      [
+        "Weapon Cores",
+        "Physical skills"
+      ],
+      [
+        "Magic Cores",
+        "Spells"
+      ]
+    ],
+    "rows": [
+      {
+        "sec": "Orbs and recipes",
+        "body": "In the Unknown Forest, Drey fits a piece of wood to a Wooden Hilt to make a sword for protection. He puts synthesis to work again when he finds a wounded animal, mixing two Eltio Leaves into a salve that heals its wounds.",
+        "source": "Unknown Forest · Wooden Sword and Eltio Salve recipes / The injured animal"
+      },
+      {
+        "sec": "Orbs and recipes",
+        "body": "Garet thinks the orbs on Fara Mountain are only good for lighting the way. By touching one, Drey learns the recipe for a Wooden Greatsword. Garet knows how much work goes into forging a weapon. After seeing how quickly Drey can do it, he suggests looking for more orbs and selling the goods. Drey says some of the objects he picks up along the way work much like the orbs.",
+        "source": "Fara Mountain · The Wooden Greatsword Recipe and Garet’s suggestion"
+      },
+      {
+        "sec": "Crystal essences and cores",
+        "body": "When Drey finds the core recipes, he tells Garet they can both use magic now. Knowing that a slave needs permission to cast spells, Garet asks if Drey is giving him his consent.",
+        "source": "Fara Cave · Garet on crystal essences / Forgotten Ruins · Drey gives Garet permission to use magic"
+      },
+      {
+        "sec": "Crystal essences and cores",
+        "body": "Cores are crystals imbued with elemental properties. Fitting a Strike Core into a weapon’s core slot gives the wielder Swift Strike. Magic Cores fit into armour, and changing the core changes the spell available to the wearer. A Blaze Core made from a Fire Shard grants Fireball, while a Healing Core made from a Water Shard grants Heal.",
+        "source": "Forgotten Ruins · Equip Core tutorial and Beginner Core Recipes"
+      },
+      {
+        "sec": "Synthesis in battle",
+        "body": "When Lex asks if Drey used healing magic to treat Earl Clort, Drey says it only looked like magic. Yet he uses the word himself when he explains to Clyde how he fights monsters. Synth can also heal an ally in battle. Mixing an Eltio Leaf with the finished Eltio Salve gives Drey a more potent Healing Salve.",
+        "source": "Unknown Forest · Eltio Salve / Fara Cave · Synth and Healing Salve / Sunkurst Farm · Earl’s injuries / Lemuria Castle · Drey explains synthesis to Clyde"
+      },
+      {
+        "sec": "Synthesis in battle",
+        "body": "Ten Wind Essences yield a Wind Shard, which Drey can fashion into a Wind Core to grant the spell Wind Blade. In battle he can also combine Wind Essence with Fire Essence to cast Wind Burst on the spot. The Ancient Spirit of wind in the Forgotten Realm absorbs both attacks to recover health. Each of the other three spirits can absorb its own element from either a core spell or Synth.",
+        "source": "Fara Cave · Synth / Forgotten Ruins · Magishard Recipes and Beginner Core Recipes / Forgotten Realm · The four Ancient Spirits"
+      },
+      {
+        "sec": "Synthesis in battle",
+        "body": "Drey and Garet recall that their weapons and ordinary spells barely hurt the Darkspores, while Synth proved remarkably effective. The king of Lemuria has never heard of such magic. Jiru recognises the power his teacher Reiner used to fight the Darkspores and calls synthesis the origin of magic.",
+        "source": "Bandit cave · After the battle / Captain’s quarters · Lex and Garet’s testimony / Royal court · Drey’s account / Emerald Lab · Jiru on Reiner"
+      },
+      {
+        "sec": "Synthesis in battle",
+        "body": "Synth Soul Breaker is a joint attack by Drey, Garet, Lex and Su. After completing “Union Link” and “The King’s Request!”, Drey can take Garet up on his offer to rest in the empty house in Snowbell Village. He learns the move at the end of their conversation that night. Even if they miss that chance, the four still use it to finish the final battle.",
+        "source": "Snowbell Village · A night in the empty house / Final battle · The party’s finishing move"
+      },
+      {
+        "sec": "Lightspore essence",
+        "body": "Drey’s usual way of treating wounds calls for physical ingredients. When it fails to heal a badly wounded Feraldian in Snowbell Village, Garet suspects a Darkspore attack. Lex knows the scent of Darkspores well enough to rule them out, and the wounded man’s son identifies the creatures as Lightspores.",
+        "source": "Snowbell Village · Lex and the boy identify the attackers"
+      },
+      {
+        "sec": "Lightspore essence",
+        "body": "The father’s wounds close completely when Drey tries the essence left behind by the Lightspores. Garet is uneasy about the risk of trying an unknown spell on a patient, and Drey agrees he should have tested it first. At the Snow Forest Campsite, the depth of another man’s wounds leads Garet to suspect a second Lightspore attack.",
+        "source": "Snowbell Village · Healing the boy’s father / Snow Forest Campsite · Garet examines another survivor"
+      },
+      {
+        "sec": "Corrupt Cores",
+        "body": "The king of Lemuria suspects the dark crystal Drey describes may be a Corrupt Core. According to the king, the elders made these forbidden cores long ago. Legend holds that no weapon or spell can destroy one and that using one costs a person their soul. In Snowbell Village, Drey thinks he may have spotted one in the direction the Darkspores are coming from.",
+        "source": "Lemurian court · The king on dark crystals / Snowbell Village · Lex points out the direction of the attack"
+      },
+      {
+        "sec": "Corrupt Cores",
+        "body": "Garet accuses Lucis of making Corrupt Cores. The soul of Lucis says he found an unfamiliar core on the surface. By his account, touching it trapped his soul inside his body and allowed the demon Mortimus to take possession of both his body and his memories.",
+        "source": "Fortress of Souls · Garet confronts the soul of Lucis"
+      }
+    ],
+    "aliases": [
+      "Synthesis"
+    ]
+  },
+  "class": {
+    "title": "Class and slavery",
+    "intro": "In Lemuria, class is fixed at birth, and every Omega is born a slave. Over dinner at the Elm Inn, Garet explains the three classes to Drey by pointing out that there’s one of each in the room. By local custom, Drey’s blue eyes mark him as an Alpha. The innkeeper is a Beta and Garet himself is an Omega.",
+    "source": "Elm Village · Dinner with Garet at the inn",
+    "facts": [
+      [
+        "Classes",
+        "Alpha, Beta, Omega"
+      ],
+      [
+        "Identified by",
+        "Eye colour or a magical test of bloodline"
+      ],
+      [
+        "Omega status",
+        "Slave at birth"
+      ]
+    ],
+    "rows": [
+      {
+        "sec": "Eye colour and class",
+        "body": "Garet says Alphas hold the most power, and Betas rank above Omegas and receive better treatment. If someone goes blind or loses their eyes, magical items can reveal their class by tracing their bloodline. Alphas and Betas can also have their eyes treated. When Drey asks about Omegas, Garet tells him they are slaves from birth.",
+        "source": "Elm Inn · Garet on eye colour and bloodlines"
+      },
+      {
+        "sec": "Eye colour and class",
+        "body": "The shopkeeper in Elm Village once kept a suit of armour left behind by an adventurer whose Omega had died on the road. He thought it might be worth something, but he felt uneasy about charging an Alpha for armour an Omega might have worn. When Drey came looking for clothes, the shopkeeper gave it to him for free.",
+        "source": "Elm Village · The shopkeeper’s spare armour"
+      },
+      {
+        "sec": "Eye colour and class",
+        "body": "Garet says people who see a curse in the Feraldians’ resemblance to monsters call them the Tainted. Knight Captain Clyde knows of Alphas who use that belief to justify sending Feraldians to fight and die for them. He believes Alphas have a duty to protect those weaker than themselves. A Feraldian in the slums remembers Clyde stepping in when an Alpha soldier was tormenting him.",
+        "source": "Elm Inn · Garet on the Tainted / Lemuria Castle · Clyde’s request / The slums · A Feraldian remembers Clyde"
+      },
+      {
+        "sec": "Life as a Beta",
+        "body": "Betas outnumber Alphas in Windmill Village. Evan Walsh puts that down to the number of Alphas who hope to make their fortune in the capital. He’d like to move to Lemuria himself if he can save enough gold. Amy Silversteen, a Beta who already owns a shop in the lower district of the capital, is considering opening a second one in Windmill Village.",
+        "source": "Windmill Village · Evan Walsh on moving to Lemuria / Upper district · Amy Silversteen’s plans"
+      },
+      {
+        "sec": "Life as a Beta",
+        "body": "Garet has heard that only Alphas and Betas have permission to use crystal essences. He can cast spells himself, but he says magic costs more than a slave can afford. Even if he could pay for it, he’d still need permission to use it. In the upper district, Maxime Lovell thinks only Alphas and Betas deserve to use magic and any spell given to a slave would go to waste.",
+        "source": "Fara Cave · Garet on crystal essences / Upper district · Maxime Lovell on the magic shop"
+      },
+      {
+        "sec": "The two districts of Lemuria",
+        "body": "Daisy Dew has visited Lemuria several times from Windmill Village and dreams of living in the upper district. Nate Wes imagines life must be easy up there, especially now that higher taxes have made it harder to get by in the lower district. Garet grew up as a slave, sleeping outdoors. He never expected to set foot in the upper district and still feels out of place in the house the king gives the party there.",
+        "source": "Windmill Village · Daisy Dew / Lemuria Market · Nate Wes / The palace · The king’s gift / Upper district · Garet at home"
+      },
+      {
+        "sec": "The two districts of Lemuria",
+        "body": "Soldiers check passes at the lift between the two districts. Garet says the upper district is open only to nobles and people with royal passes. When Lex tells him the quartermaster charges 100,000 gold for a single pass, Garet doubts they could earn half that much in a lifetime.",
+        "source": "Lemuria lift · The guard and the price of a royal pass"
+      },
+      {
+        "sec": "The two districts of Lemuria",
+        "body": "The quartermaster tells Drey that during the hunt for a prisoner, the king requires a royal pass for everyone coming or going. He says the Omega, the Drakewolf and Su won’t be allowed in. When he lets slip that he has temporary passes, Drey talks him into handing over two. Garet asks Lex to show Drey the way and stays below with Su. Later, Captain Fredrik gives Drey a Lemuria Medal that admits all four to the upper district and the castle.",
+        "source": "Soldiers Quarter · Temporary passes / Lower district · The party splits up / Lemuria lift · Drey and Lex go up / Captains Quarter · The Lemuria Medal"
+      },
+      {
+        "sec": "The slave trade",
+        "body": "In his twenty years working in the lower district, the quartermaster has helped bring Omegas from outside the capital to its slave market. The king put the new chancellor in charge of this work. Once the local slave merchant has sold the last Omega in his shop, he has to wait for the chancellor to bring him more.",
+        "source": "Soldiers Quarter · The quartermaster’s duties / Lemuria · The slave merchant’s shop"
+      },
+      {
+        "sec": "The slave trade",
+        "body": "A Feraldian in the slums tells Garet the knight captain used to send food regularly. In his view, the point was to keep them alive until someone bought them. There was never enough to go around, and deliveries stopped altogether when the chancellor took charge. One mother, whom Garet helps with food and water for herself and her son, hopes someone will buy them so they can stop worrying about their next meal.",
+        "source": "The slums · A Feraldian on the food shortage / A mother and son receive help from Garet"
+      },
+      {
+        "sec": "The slave trade",
+        "body": "Garet knows Judah Chandler, the king’s priest, by his reputation for blessing the sick and the poor. Lex has heard that Judah helps Omegas for free. In the slums, one Omega says many have died in the past week and the priest has taken others away. He hopes there’s some truth to the priest’s talk of turning Omegas into Betas.",
+        "source": "Lemuria lift · Garet and Lex on Judah Chandler / The slums · An Omega on the people the priest took away"
+      },
+      {
+        "sec": "The slave trade",
+        "body": "A boy hiding in the slums says soldiers took him from his parents in Windmill Village, claiming he needed the priest to cleanse him. When Judah comes to give the boy his blessing, a Feraldian bars his way and accuses him of treating the Omegas he takes away as playthings. Garet goes to prison in the boy’s place, and the Feraldian gets the boy home to his parents in Windmill Village.",
+        "source": "The slums · The boy in hiding and Judah’s visit / Lemuria Prison · Judah’s plans / The slums · The Feraldian’s account / Windmill Village · The family reunited"
+      },
+      {
+        "sec": "The slave trade",
+        "body": "The Alpha at the inn in Windmill Village bought a Feraldian in Lemuria. After the hardships of the slums, the Feraldian is glad to eat almost every day. Lewis Finly, a visitor from Lemuria, says he bought a slave to keep his business running while he takes a holiday in the village.",
+        "source": "Windmill Village · Lewis Finly’s holiday / The Feraldian from the inn"
+      },
+      {
+        "sec": "The slave trade",
+        "body": "A slave merchant in Dhalium paid hunters to capture Lex, broke the Drakewolf’s contract and hoped to sell him at a handsome profit. To get out of the shop, Lex lied about having belonged to the bandit Gerard. Fearing reprisals, the merchant offered to let Drey take Lex for free if he kept the deal a secret.",
+        "source": "Dhalium · The bargain in the slave shop and Lex’s account outside"
+      },
+      {
+        "sec": "The slave trade",
+        "body": "Dhalium depends on Sunkurst Farm for all its food. When bandits occupied the farm, Mayor Heath Clort argued that sending townspeople to fight would be suicide and that his duty as an Alpha was to protect them. He bought every slave in town and sent them out under his eldest son Earl. Only Earl survived the monster that attacked them at the farm. He considered the Omegas easy to replace and felt they had done their duty by protecting an Alpha.",
+        "source": "Dhalium · The mayor’s request / The farm · Earl’s rescue / Near camp · Drey tells Garet what happened at the farm"
+      },
+      {
+        "sec": "The Lemuria Guardians",
+        "body": "The Lemuria Guardians serve under the kingdom’s soldiers. As Knight Captain Clyde’s guardian, Lex helped him secretly follow the chancellor into the slums. When monsters surrounded them, Clyde sent Lex through the bars of the city gate to find help.",
+        "source": "Bandit’s Cave · Garet on the Guardians / Captains Quarter · Lex’s account of the investigation / The palace · Clyde’s testimony"
+      },
+      {
+        "sec": "The Lemuria Guardians",
+        "body": "Lex says the Guardians put their abilities at the king’s service in exchange for his protection. Under that arrangement they should be spared the treatment other Omegas receive. His father Terry warns him that many people still treat them as slaves because their eyes look just like an Omega’s.",
+        "source": "Guardian Grounds · Lex on royal protection / Captains Quarter · Terry’s warning"
+      },
+      {
+        "sec": "Lemuria two years later",
+        "body": "Even before the defeat of Mortimus, Clyde would bring food to the Omegas in the lower district, spend time with them and intervene when others mistreated them. According to Fredrik, some Alpha soldiers thought this made Clyde unfit to be their captain. Clyde believes that one day Alphas, Betas and Omegas will stand as equals.",
+        "source": "Captains Quarter · Fredrik on the soldiers’ objections / Lemuria Castle · Clyde’s hopes"
+      },
+      {
+        "sec": "Lemuria two years later",
+        "body": "Two years after the defeat of Mortimus, several Alphas stand accused of trying to cast the old contract spell. One insists before the king that Omegas were born to serve Alphas. The king reaffirms the ban on the spell and orders the prisoners taken away. The epilogue leaves open whether the ban extends to the slave trade itself.",
+        "source": "Epilogue · Drey in Elm Village / The Alphas before the king"
+      }
+    ],
+    "aliases": [
+      "Omega"
+    ]
+  },
+  "contract": {
+    "title": "Contract magic",
+    "intro": "In Lemuria, an Alpha can use a contract to compel an Omega to obey. Garet says his Alpha could force him to return however far he ran, and the spell punished disobedience. The bond Garet chooses to keep with Drey later gives him a way into Drey’s body when his Soulstone shatters.",
+    "source": "Elm Inn · Garet on escape / Bandit’s Cave · After Gerard’s defeat / Emerald Lab · Jiru’s plan to save Drey",
+    "facts": [
+      [
+        "Usual caster",
+        "Slave merchant"
+      ],
+      [
+        "Override item",
+        "Magistone Override"
+      ],
+      [
+        "New spell devised by",
+        "Drey"
+      ]
+    ],
+    "rows": [
+      {
+        "sec": "Orders and protection",
+        "body": "Even when his Alpha sent him out to steal, Garet couldn’t escape. He says he lost control of his own body and needed his Alpha’s permission to break the contract. Even if he went free, he feared someone else would force another contract on him.",
+        "source": "Elm Inn · Garet on stealing and escape / Bandit hideout · Why Garet wants to find Gerard"
+      },
+      {
+        "sec": "Orders and protection",
+        "body": "One of the many Omegas bound to Mayor Curtis of Artellus is a Feraldian who feels safe precisely because of that bond. He says he is always in danger outside town, but Curtis treats his people well.",
+        "source": "Artellus · A Feraldian Omega and Mayor Curtis on their contracts"
+      },
+      {
+        "sec": "Making and overriding contracts",
+        "body": "Garet and Lex both assume that only a slave merchant could make a contract. Garet has heard that even a fortune in gold and fifteen years of training won’t guarantee that a merchant can master the spell. Those who do still need the right materials to make or break a contract.",
+        "source": "Elm Inn · Garet learns of the override / Forest camp · A conversation about slave merchants after supper"
+      },
+      {
+        "sec": "Making and overriding contracts",
+        "body": "The instructions say the Magistone Override can overwrite a contract in any state, provided there is a particular kind of physical contact. Laying a hand on Garet has no effect. When the stone does work, Drey becomes Garet’s second Alpha and, according to Garet, alerts the bandit who held the contract.",
+        "source": "Elm Inn · The stone’s instructions and Garet’s warning / Bandit’s Cave · Garet on his other Alpha"
+      },
+      {
+        "sec": "Making and overriding contracts",
+        "body": "The slave merchant in Dhalium says he broke Lex’s previous contract before binding him to Drey. With Su the bond forms spontaneously after supper, and Drey can neither control the spell nor undo it. He plans to seek help from a slave merchant in Lemuria until he sees that Su can defend himself.",
+        "source": "Dhalium · The merchant casts the spell for Lex / Forest campsite · Su’s first supper with the party / Lumbly Bridge · Su joins the party"
+      },
+      {
+        "sec": "Making and overriding contracts",
+        "body": "Judah Chandler wants Garet as a follower. Finding him already under contract, he proposes asking the chancellor to persuade Garet’s owner to release him. In his cell, Garet accuses Judah of trying to force a contract on him. Later he tells Drey the priest tried to break his existing contract.",
+        "source": "Lemuria Prison · Judah visits Garet’s cell / Lemuria · Garet confronts Judah again"
+      },
+      {
+        "sec": "Main contracts and subcontracts",
+        "body": "The Dhalium merchant explains that the holder of a main contract can create subcontracts. According to Garet, the stone overwrote only the subcontract held by a member of the gang. Gerard, its leader, still held the main contract. Garet says the usual order is to lift the subcontract first, then the main one.",
+        "source": "Elm Inn · Garet on the bandit and his leader / Dhalium · The merchant examines the contract and Garet explains it outside / Bandit’s Cave · Gerard’s order"
+      },
+      {
+        "sec": "Main contracts and subcontracts",
+        "body": "The merchant tries twice to break Drey’s contract with Garet. He finds two contracts of the same kind in conflict, something he’s never seen before. His best guess is that removing Gerard’s original contract first might give him a chance to break Drey’s.",
+        "source": "Dhalium · The merchant’s two attempts to break the contract"
+      },
+      {
+        "sec": "Ending a contract",
+        "body": "The Omega tending Mayor Heath Clort’s garden in Dhalium says only the mayor can release him to rejoin his lover in the capital. When Clort objects that he paid five hundred gold for the gardener, Drey asks how he would feel if a stranger took his family away and forced a contract on them. Clort says he freed the gardener as a favour to Knight Captain Clyde, though he later admits he couldn’t bear to lose his family that way.",
+        "source": "The Bond Of Two · A request in Lemuria, the garden in Dhalium and the mayor’s remarks before and after the release"
+      },
+      {
+        "sec": "Ending a contract",
+        "body": "The Dhalium merchant thinks that eliminating the original contractor should release the Omega without a merchant’s help. He advises against it even before he hears Gerard’s name, then urges Drey to find another way.",
+        "source": "Dhalium · The merchant explains how a contract can end"
+      },
+      {
+        "sec": "Ending a contract",
+        "body": "Even before Gerard’s defeat, Garet resists his order to return. He credits his other Alpha, who treats him as an equal. After the fight Drey says the main contract is gone and offers to go back to Dhalium to break theirs. Garet wants to keep it because Drey has always left him free to choose.",
+        "source": "Bandit’s Cave · Gerard’s order and the conversation after the fight"
+      },
+      {
+        "sec": "The bond with the soul",
+        "body": "According to Mayor Curtis, a contract normally ends when the contractor dies. When he examines Garet and finds that all three companions are still bound to Drey, Lex wonders if his master might be alive.",
+        "source": "Artellus · Curtis checks the contracts"
+      },
+      {
+        "sec": "The bond with the soul",
+        "body": "When Curtis learnt to form contracts, he was taught that body and soul must be in harmony for a contract to take effect. He admits he never quite understood what that meant. He traces the art of making and breaking contracts back to the ancients, whom Ivan’s parents hoped to find in the Emerald Gardens.",
+        "source": "Artellus · Curtis recalls the ancients and the Emerald Gardens"
+      },
+      {
+        "sec": "The bond with the soul",
+        "body": "Jiru tells Garet he can reach Drey through their contract but warns him that once inside Drey’s body he cannot turn back. The bond requires closer contact than holding hands, so Garet chooses to kiss Drey.",
+        "source": "Emerald Lab · Jiru explains the risks and Garet enters Drey’s body"
+      },
+      {
+        "sec": "Origins of the spell",
+        "body": "Jiru traces contract magic back to his brother’s experiments before the Great Catastrophe. He recalls that Lucis defied Reiner’s orders, binding forest creatures to his will and learning to extract their Soulstones. In Lucis’s own account, Mortimus took possession of his body during that period.",
+        "source": "Emerald Lab · Jiru on the discovery of contract magic / Fortress of Souls · Lucis recalls touching the Core"
+      },
+      {
+        "sec": "Origins of the spell",
+        "body": "After the Great Catastrophe, surface dwellers feared that Feraldians exposed to the Darkspore curse would eventually turn into monsters. Jiru says Reiner taught the Feraldians contract magic to protect them and keep those around them safe. If a Feraldian under contract ever turned into a monster, the spell would activate and kill them.",
+        "source": "Emerald Lab · Jiru on the Feraldians after the Great Catastrophe"
+      },
+      {
+        "sec": "Origins of the spell",
+        "body": "Jiru has no certain answer for how Alphas came to use the spell against Feraldians. He suspects someone may have altered it for personal gain in the three thousand years since. Garet holds the people who tampered with the spell responsible for what it has become.",
+        "source": "Emerald Lab · Garet asks Jiru how the spell changed"
+      },
+      {
+        "sec": "Union Link",
+        "body": "A Union Link is a ceremonial contract between partners. Garet says the two must share the same feelings and want to spend their lives together until death parts them. He and Drey already have a contract when a Feraldian admirer of Drey’s in Snowbell asks whether they have a Union Link.",
+        "source": "Union Link · A Feraldian in Snowbell and Garet’s explanation in Elm Village"
+      },
+      {
+        "sec": "Union Link",
+        "body": "The ceremony can usually take place anywhere, but Garet chooses Elm Village, where he first met Drey, and proposes exchanging vows in a duel. Drey can try again if he loses. Once he wins, Garet gives him a handmade ring, and Drey makes a second one to match. They slip the rings on each other’s fingers. On a return visit to Snowbell, the Feraldian recognises their Union Link.",
+        "source": "Union Link · The duel, rematch and rings in Elm Village / A return visit to Snowbell"
+      },
+      {
+        "sec": "The ban and the new spell",
+        "body": "Two years after Mortimus’s defeat, Drey says the king has agreed to try the new contract magic he’s been developing. Drey hopes it will make contracts safer for everyone involved.",
+        "source": "Epilogue · Elm Village two years later"
+      },
+      {
+        "sec": "The ban and the new spell",
+        "body": "At the hearing of several Alphas, the king reiterates that even attempting to cast the old spell is a crime. Fredrik credits Terry with the arrests, and Terry tells the king they would never have found the hideout without his son Lex.",
+        "source": "Epilogue · The king restates the ban and Fredrik and Terry report on the arrests"
+      }
+    ],
+    "aliases": [
+      "Union Link"
+    ]
+  },
+  "feraldian": {
+    "title": "Feraldians",
+    "intro": "Feraldians live both on the surface and in the Emerald Gardens. Some people in Lemuria believe that a curse gave Feraldians their resemblance to monsters and call them “the Tainted”. Jiru, who lived through the Great Catastrophe, remembers how Master Reiner created the first Feraldians over three thousand years ago to withstand the curse of the Darkspores.",
+    "source": "Elm Inn · Dinner with Garet / Emerald Lab · Jiru recalls the Great Catastrophe",
+    "facts": [
+      [
+        "Origins",
+        "Great Catastrophe"
+      ],
+      [
+        "Creator",
+        "Master Reiner"
+      ],
+      [
+        "Derogatory name",
+        "The Tainted"
+      ]
+    ],
+    "rows": [
+      {
+        "sec": "The surface and Emerald Gardens",
+        "body": "Dean Nathus has spent years studying Feraldians in Artellus. He considers them as perceptive as his own people but stronger and more resilient, and notes that they understand the language of Drakewolves.",
+        "source": "Artellus · Dean Nathus on Feraldian strength and language"
+      },
+      {
+        "sec": "The surface and Emerald Gardens",
+        "body": "Garet once told Drey that blue eyes were the mark of an Alpha. He had always believed that all Feraldians were born Omegas, yet the first person to greet him beyond the Emerald Gate was a blue-eyed Feraldian Alpha. Soon he noticed that every other Feraldian in the Gardens had blue eyes too.",
+        "source": "Elm Inn · Garet on eye colour / Emerald Gardens · Beyond the gate and in Jiru’s lab"
+      },
+      {
+        "sec": "The surface and Emerald Gardens",
+        "body": "People on the surface know the inhabitants of Emerald Gardens as the ancients. One Feraldian Alpha explains that the trials were meant to keep surface dwellers out, though he thinks it was a mistake to set them up. Another resident can no longer remember whether the last visitor came five or six centuries ago.",
+        "source": "Emerald Gardens · Residents on the trials and past visitors / Emerald Lab · Jiru introduces the Gardens"
+      },
+      {
+        "sec": "The surface and Emerald Gardens",
+        "body": "The barrier around Emerald Gardens keeps out the Darkspores and has kept Jiru and his companions alive for over three thousand years. Jiru says he would vanish forever if he left. He knows the Gardens will not last forever and is glad to have passed on their history while he still can.",
+        "source": "Emerald Lab · Why Jiru cannot leave"
+      },
+      {
+        "sec": "The Great Catastrophe",
+        "body": "Jiru remembers how the Darkspores kept coming no matter how hard Master Reiner fought back. Their curse corrupted the Soulstones of those it touched. To give his people a way to withstand it, Reiner gathered the Soulstones of all the Drakewolves and Slibs, along with the shattered stones of defeated Darkspores. He fused them with the Soulstones of Jiru and his companions. They became the first Feraldians, able to resist the curse but unable to return to their former shape.",
+        "source": "Emerald Lab · Jiru on Reiner’s defense against the Darkspores"
+      },
+      {
+        "sec": "The Great Catastrophe",
+        "body": "When Garet presses him about his blue eyes, Jiru explains that the Feraldians who fought the Darkspores and survived exposure to the curse developed purple eyes. They gradually grew stronger and more resistant to the curse. The people of the Gardens kept their blue eyes because they never fought the Darkspores. Jiru calls himself a coward for hiding while his teacher fought to save the world.",
+        "source": "Emerald Lab · Jiru explains why his eyes are blue"
+      },
+      {
+        "sec": "Life on the surface",
+        "body": "Even after the war, people on the surface feared the warriors might turn into monsters. When Jiru describes the protection Reiner intended to give the Feraldians, Garet asks how the same spell came to give Alphas power over his people.",
+        "source": "Emerald Lab · Jiru and Garet on the first Feraldian contracts"
+      },
+      {
+        "sec": "Life on the surface",
+        "body": "A Feraldian family took Garet in while he was foraging in the woods of Lemuria. Soon afterwards, a group of Alphas captured them all, split them up and sold them far from home. Garet tells Drey that some Alphas starve Feraldians and force them to steal or kill. Mayor Heath of Dhalium complains that the slaves he sent to fight bandits are less useful than Feraldians. Captain Clyde, who believes Alphas should protect the weak, refuses to send Feraldians to fight for him.",
+        "source": "Elm Inn and Artellus · Garet’s account / Dhalium Town · Heath on the bandits / Lemuria Castle · Clyde asks Drey to visit the Omegas"
+      },
+      {
+        "sec": "Life on the surface",
+        "body": "A Feraldian at Fort Aridale wears a Punishing Harness that his former master put on him for trying to escape. He overheard his master say that a stone from a Cursed Spirit went into the making of the harness. Somehow he can sense the spirit in the Redsea Desert. Once Drey and his companions defeat it, he can finally take the harness off and give it to Drey for safekeeping.",
+        "source": "The Cursed Harness (Q61) · The Feraldian at Fort Aridale"
+      },
+      {
+        "sec": "Life on the surface",
+        "body": "A Feraldian in Artellus credits Mayor Curtis with saving his life. Ever since his former master forced him to wear the Punishing Gloves, he has felt something watching him from the Deep Canyons. In Regull Port, a Feraldian forced to wear the Punishing Boots feels the same gaze from the Infested Cave. Drey and his companions track down and defeat a Cursed Spirit in each place. Both men entrust the items to Drey, and the man in Artellus says he wants to spare other Omegas what he went through.",
+        "source": "The Cursed Gloves (Q62) · The Omega in Artellus / The Cursed Boots (Q63) · The slave in Regull Port"
+      },
+      {
+        "sec": "Life on the surface",
+        "body": "Clyde says that no one governs Femura, which Omegas call the land of freedom. Travellers risk losing their way in the desert or falling prey to monsters. Garet points out that a land full of Omegas would also attract Alphas, and Clyde agrees that the many Omegas without contracts make Femura especially appealing to merchants.",
+        "source": "Redsea Ruins · Clyde and Garet discuss Femura"
+      },
+      {
+        "sec": "Life on the surface",
+        "body": "The letter Rhillis Hart entrusted to Drey in Elm Village was blank from the start. Each Feraldian who received it asked Drey to pass it on until he reached Regull Port, where Rhillis himself invited him to open it. As Rhillis explains, the Feraldians wanted to know whether an Alpha would keep his word and carry the letter all the way without opening it.",
+        "source": "The Messenger (Q49) · Rhillis in Elm Village and Regull Port / The Feraldians along the way"
+      },
+      {
+        "sec": "The sea hunting festival",
+        "body": "One Feraldian slave in Balora Town shudders at the thought of the annual sea hunt on Paradise Isle to the south. On the island, Jeff Arms is confident of victory after training his contestant day and night. One Feraldian describes a life spent training, while another who has won every hunt since coming under contract fears what his master will do after this year’s defeat.",
+        "source": "Balora Town · Asking after the mayor / Paradise Isle · Jeff Arms and the Feraldian slaves on the hunt"
+      },
+      {
+        "sec": "The sea hunting festival",
+        "body": "The hunters race to bring down as many Octopis as they can, with victory going to the first to defeat the Octoking. Mayor Alroy Balora has bet Tim Isles two thousand gold on the outcome and will open the old mine behind town to Drey’s party if Garet wins for him. Garet suggests sending Lex, the faster runner, but Alroy wants to see Tim’s Feraldian lose to one of his own people.",
+        "source": "Paradise Isle · Alroy’s wager with Tim and his choice of contestant"
+      },
+      {
+        "sec": "The sea hunting festival",
+        "body": "Before the hunt, Tom Isles warns Drey that the organisers cannot guarantee Garet’s safety. Garet freezes on the beach and passes out after defeating the Octoking. When he comes to, he explains how much he dreads the tentacles slipping under his clothes. Drey promises they will fight together next time. Tim pays up and threatens to train his contestant until his arms fall off. Alroy repeatedly asks Garet to compete again next year, but Garet refuses.",
+        "source": "Paradise Isle · Tom’s warning and the settling of the wager / Paradise Beach · Garet wakes up after the hunt"
+      },
+      {
+        "sec": "Refuge in Artellus",
+        "body": "Mayor Curtis offers Feraldians work and a place to live in Artellus. To protect them, he rarely lets outsiders into town. Years ago, he sheltered Garet and his father in his own home. Many townspeople were afraid of Garet’s father at first, but they warmed to him as he went out of his way to help his neighbours. When the Alpha hunters tracked them down, Garet’s father took his son and fled for fear of bringing trouble to the town.",
+        "source": "Artellus · Residents on the mayor’s arrangements / Artellus Town House · Curtis remembers Garet and his father"
+      },
+      {
+        "sec": "Refuge in Artellus",
+        "body": "Feraldian guards watch the entrances while Curtis is away. When an earthquake brought rocks down into the canyon, Feraldian workers were prepared to work through the night to clear the road. One guard is so pleased with the meals he gets for protecting Artellus that he says he would do anything for Curtis if he could eat that well every day.",
+        "source": "Artellus · Guards and workers clearing the canyon"
+      },
+      {
+        "sec": "Refuge in Artellus",
+        "body": "Norman Dander takes it for granted that Feraldians live alongside him, as they have for as long as he can remember. Ivan, whom Curtis and his wife raised, cannot understand why his father keeps bringing more of them home. Curtis worries that Ivan has felt neglected as he has taken on more contracts with Omegas.",
+        "source": "Artellus · Norman and Ivan on life in town / Curtis on raising Ivan"
+      },
+      {
+        "sec": "Snowbell Village in Arcius",
+        "body": "Despite the bitter cold, Garet considers Snowbell safer than Lemuria or Femura. One woman recalls that when a stranger entered the village, she expected him to take them away as slaves. A Feraldian father remembers the stranger asking about the treasure of Arcius. When the villagers said they knew nothing about it, he ordered monsters to attack them and took some of the villagers away.",
+        "source": "Snowbell Village · Garet on village life and two survivors on the attack"
+      },
+      {
+        "sec": "Snowbell Village in Arcius",
+        "body": "Badly wounded by Lightspores, the father still tried to keep Drey away from his son, afraid an Alpha would take him. The boy led Drey home, where Drey healed the father. The boy was sure that anyone who could save his father could save his mother too. His father felt he had no right to ask an Alpha for help, but Drey insisted that anyone in need deserved help, whatever their status. After the rescue, the boy tells Drey his mother is home safe and his father thanks Drey for bringing her back.",
+        "source": "Arcius · The father and son in the snow / Snowbell Village · The family at home and the boy outside after the rescue"
+      },
+      {
+        "sec": "Snowbell Village in Arcius",
+        "body": "At a campsite in the snow, one mother hesitates to travel with an Alpha until her child begs to go home out of the cold. Another woman asks whether Drey means to put her under contract. Only when Garet tells her a friend sent them to find her does she realise she can go home. A man rescued in the lost city of Arcius never believed there was any good in Alphas. Back in Snowbell, he hears what Drey did for the village and changes his mind about him.",
+        "source": "Snow Forest Campsite and the lost city of Arcius · Searching for the villagers / Snowbell Village · A rescued man thanks Drey"
+      }
+    ],
+    "aliases": [
+      "Feraldian"
+    ]
+  },
+  "drakewolf": {
+    "title": "Drakewolves",
+    "intro": "Drakewolves have a language of their own and can track people and monsters by scent. In Lemuria, Lex served as Captain Clyde’s guardian. His father Terry is the partner of Fredrik Wynn, second in command of the kingdom’s forces.",
+    "source": "Artellus · Dean’s research / Redsea Desert · Searching for Clyde / Fort Aridale · A guardian on watch / Royal palace · Clyde’s testimony / Captain’s quarters · Fredrik introduces Terry",
+    "facts": [
+      [
+        "Drakewolves",
+        "Lex and Terry"
+      ],
+      [
+        "Skill",
+        "Tracking by scent"
+      ],
+      [
+        "Training site",
+        "Guardian Grounds"
+      ]
+    ],
+    "rows": [
+      {
+        "sec": "Traits and senses",
+        "body": "Lex corrects Drey when he mistakes him for a dog, but only later, as they play with a ball in their new home, does he ask what a dog is. Watching Lex chew on the ball, Drey tells him that the dogs back home are clever, loyal and playful, much like Lex himself.",
+        "source": "Dhalium · Outside the slave shop / New home · Lex and the ball"
+      },
+      {
+        "sec": "Traits and senses",
+        "body": "A Drakewolf on watch at Fort Aridale can smell monsters approaching. At Sunkurst Farm, Lex picks up a Feraldian’s scent, but the stench of blood and other strong smells keep him from following the trail. A note outside the farmhouse gives him the bandits’ scent to follow instead.",
+        "source": "Fort Aridale · A guardian on watch / Sunkurst Farm · The bandits and the missing Feraldian"
+      },
+      {
+        "sec": "Traits and senses",
+        "body": "In the Redsea Desert, a sandstorm makes it hard for Terry and Lex to follow even Clyde’s familiar scent. Both notice an unusual smell by the altar in the Redsea Ruins. When Garet asks whether they might be picking up Lucis’s scent, Lex tells him the two smells are quite distinct.",
+        "source": "Redsea Desert · Searching for Clyde / Redsea Ruins · The scent around the altar"
+      },
+      {
+        "sec": "Language and Crystal Links",
+        "body": "Dean Nathus, who studies Feraldians in Artellus, says they understand the language of Drakewolves. In the slave shop in Dhalium, Garet tells Drey the name of the Drakewolf he has just made a contract with. Drey is surprised that Garet can understand Lex, a skill Garet takes for granted.",
+        "source": "Artellus · Dean’s research on Feraldians / Dhalium · Garet interprets for Lex"
+      },
+      {
+        "sec": "Language and Crystal Links",
+        "body": "Fredrik Wynn and Terry each carry a Crystal Link, which Terry wears on his collar. Fredrik says the Links let them speak to each other and to anyone else who carries one.",
+        "source": "Captain’s quarters · Fredrik explains the Crystal Links"
+      },
+      {
+        "sec": "Language and Crystal Links",
+        "body": "Lex lost his collar when monsters attacked in the capital, and Drey carries no Crystal Link. Outside the shop in Dhalium, the two are equally surprised to find that Drey can understand Lex. When Garet and later Fredrik ask how he does it, Drey has no explanation.",
+        "source": "Captain’s quarters · The missing collar and the Crystal Links / Dhalium · Lex speaks to Drey / Bandit cave · Garet’s question"
+      },
+      {
+        "sec": "The Lemuria Guardians",
+        "body": "Garet describes the Lemuria Guardians as a group led by soldiers. Drakewolves watch for suspicious visitors in the lower district and stand guard with their masters in the castle. At Fort Aridale, one guardian tells Drey that protecting his master is the reason he is there. Armourers in Lemuria Market sell two garments made for Drakewolves, the woollen Woven Drapes and the Lemuria Cape.",
+        "source": "Bandit cave · Garet on the Guardians / Lower district, Lemuria Castle and Fort Aridale · Drakewolves on duty / Lemuria Market · Armour shop and garment descriptions"
+      },
+      {
+        "sec": "The Lemuria Guardians",
+        "body": "Two Drakewolves on duty find the smell of food distracting. One in Lemuria Market struggles to keep his mind off the meat at a stall, while another in the castle catches a whiff from the kitchen and asks when he can eat.",
+        "source": "Lemuria Market · Food stall / Lemuria Castle · The scent from the kitchen"
+      },
+      {
+        "sec": "Guardian Grounds",
+        "body": "The Guardian Grounds are in an old cave in the forest southwest of the capital, where Guardians train alongside their Alphas. Terry traces the trial to the king’s ancestors, who required each Guardian and their Alpha to pass it together without help from their companions.",
+        "source": "Captain’s quarters · Fredrik’s directions and Lex’s account of training / Guardian Grounds · Terry explains the rules"
+      },
+      {
+        "sec": "Guardian Grounds",
+        "body": "Drey and Lex face a Lemurian soldier and a Drakewolf in the trial and learn Rapid Rush on completing it. Drey worries that he has cost Lex his freedom and the king’s protection, but Lex tells him he chose to stay with his companions. Whatever his title, he will always be Drey’s guardian.",
+        "source": "Guardian Grounds · Trial opponents, Lex’s decision and the skill notification"
+      }
+    ],
+    "aliases": [
+      "Drakewolf"
+    ]
+  },
+  "slib": {
+    "title": "Slibs",
+    "intro": "Slibs are shy monsters that live in secluded places and usually hide at the sight of strangers. Garet believes they can neither fight nor communicate, yet Su, the Slib who travels with Drey, can speak and cast barrier magic.",
+    "source": "Forest Campsite · Lex and Garet on Slibs / Lumbly Bridge · Su’s barrier",
+    "facts": [
+      [
+        "Type",
+        "Monster"
+      ],
+      [
+        "Habitat",
+        "Forests, Green Valley"
+      ],
+      [
+        "Traveling companion",
+        "Su"
+      ]
+    ],
+    "rows": [
+      {
+        "sec": "Habitat and behavior",
+        "body": "Purple, pink and red Slibs live near the abandoned house in Green Valley. Garet says red Slibs are rare in Lemuria, and neither he nor Lex has seen one before coming to the valley.",
+        "source": "Green Valley · The red, purple and pink Slibs by the house"
+      },
+      {
+        "sec": "Habitat and behavior",
+        "body": "Drey suspects a Darkspore frightened the red Slib’s friends away. Garet thinks they must be close by because Slibs rarely leave home, while Lex suggests looking in town as well. Only the blue Slib is still in Green Valley Cave. The brown one has reached Artellus Town and the green one is in Regull Port.",
+        "source": "Green Valley · The red Slib’s request / Green Valley Cave, Artellus Town and Regull Port · The three missing Slibs"
+      },
+      {
+        "sec": "Communication and learning",
+        "body": "Su hears a few calls from the red Slib and asks Drey to help find its friends. He exchanges calls with each of the three missing Slibs when the party finds them. Two years later, he tells a pink Slib about his family and promises to introduce it to Papa, Mama and Uncle.",
+        "source": "Green Valley · The red Slib / Green Valley Cave, Artellus and Regull Port · Su’s greetings / Epilogue · The pink Slib"
+      },
+      {
+        "sec": "Communication and learning",
+        "body": "Lex believes Slibs cannot talk until he hears Su call Drey “Papa”. On Lumbly Bridge, Su shields the entire party with a spell Lex has never heard of a Slib casting. In regular battles Su Barrier costs 100 AP and shields one ally.",
+        "source": "Forest campsite · Su’s first words / Lumbly Bridge · Second battle and Su Barrier"
+      },
+      {
+        "sec": "Communication and learning",
+        "body": "The king of Lemuria is surprised to hear a Slib speak, and Drey tells him Su is still learning. When Jiru meets Su, he notes that Su can project a variety of sound waves. He also says the connections Slibs form can greatly improve their ability to learn.",
+        "source": "Royal palace · Su speaks before the king / Emerald Lab · Jiru meets Su"
+      },
+      {
+        "sec": "The Green Valley notes",
+        "body": "The red Slib gives Drey the key to the abandoned house, where he finds two notes. The one about the three sacred treasures bears Reiner’s name. In the unsigned note, the writer remarks that the local Slibs seem unafraid of them. After spending time with the Slibs, the writer decided to leave their possessions in the valley and divided the Cores among the Slibs in the hope that they could put them to better use than the Alphas would.",
+        "source": "Green Valley · The key from the red Slib / Abandoned House · The two notes"
+      },
+      {
+        "sec": "The Green Valley notes",
+        "body": "The note mentions Cores, but the Slibs give Drey recipes for making them. Once the missing Slibs return, Drey can speak to the blue one outside the house for the Mending Core Recipe, the brown one for Tremor and the green one for Rending. The red Slib gives him the Explosive Core Recipe once he has collected the other three.",
+        "source": "Green Valley · Gifts from the four Slibs / Abandoned house · The unsigned note"
+      }
+    ],
+    "aliases": [
+      "Slib",
+      "Slime"
+    ]
+  }
+}

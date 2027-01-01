@@ -93,6 +93,11 @@ include-after-body:
 
 ## 攻略与版本 {#guide-versions .update-group .major-update}
 
+### <time datetime="2027-01-02">2027 年 1 月 2 日</time> {#world-guide}
+
+- [世界志](world.html)收录了大灾变、契约法术、费拉迪安人等八个条目，部分设定在全汉化版和英文原版中有所不同，差异随文注明。
+- 世界志与[人物志](profiles.html)的相关段落可以互相跳转，站内搜索也能直接查到世界志里的正文和出处。
+
 ### <time datetime="2027-01-01">2027 年 1 月 1 日</time> {#character-profiles}
 
 - [人物志](profiles.html)收录了德雷、加雷特、莱克斯和小水的身世与家庭生活，四人对同一段往事的回忆也分别收进了各自的「生平」和「人际关系」。

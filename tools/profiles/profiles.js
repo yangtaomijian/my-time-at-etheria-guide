@@ -1,24 +1,37 @@
 ;(() => {
 'use strict';
 const en=FOLIO.lang==='en', tr=(zh,eng)=>en?eng:zh
-const directoryLabel=tr('人物一览','Characters'),tocLabel=tr('本页目录','Contents'),settingsLabel=tr('阅读设置','Reading settings'),searchLabel=tr('站内搜索','Search')
+const worldPage=document.body.dataset.reader==='world'
+const {books,pairs}=FOLIO
+const directoryLabel=worldPage?tr('全部条目','All entries'):tr('人物一览','Characters'),tocLabel=tr('本页目录','Contents'),settingsLabel=tr('阅读设置','Reading settings'),searchLabel=tr('站内搜索','Search')
 const relationLabel=tr('人际关系','Relationships')
 
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),root=document.documentElement,modal=$('dialog')
 const icon=k=>'<svg class="icon" aria-hidden="true"><use href="#'+k+'"/></svg>', art=k=>'<img class="face" alt="" src="'+ART[k]+'">'
-const text=HEAD,people=Object.keys(DATA)
+const text=HEAD,people=Object.keys(DATA),characters=people.filter(k=>!books.includes(k))
+const entries=worldPage?books:characters
+function target(k){
+ return (books.includes(k)===worldPage?'':worldPage?'profiles.html':'world.html')+'#'+k
+}
+const drawings=['M5 5a10 10 0 0 0 0 14m14 0a10 10 0 0 0 0-14M14 2l-7 11h5l-2 9 7-12h-5Z','M12 2l10 10-10 10L2 12ZM12 7l5 5-5 5-5-5Z','M7 7l3-5h4l3 5-3 5h-4ZM2 17l3-5h4l3 5-3 5H5ZM12 17l3-5h4l3 5-3 5h-4Z','M3 21V8l4-5 4 5v13M13 21V5l4-4 4 4v16M1 21h22M7 11v3m10-6v3','M12 2 5 12l7 10 7-10zM2 12h20M12 2v20','M12 22C2 15 3 10 4 6q6 0 8 6 2-6 8-6c1 4 2 9-8 16Zm0-10v10M8 7l4-5 4 5','M3 3l6 4 3-1 3 1 6-4-1 8 2 3-5 1-5 7-5-7-5-1 2-3ZM7 11l2 1m8-1-2 1m-4 4h2','M12 3C9 9 2 10 2 16q0 5 10 5t10-5C22 10 15 9 12 3ZM9 14v2m6-2v2']
+const glyph=k=>books.includes(k)?'<svg class="icon seal" aria-hidden="true" viewBox="0 0 24 24"><path d="'+drawings[books.indexOf(k)]+'"/></svg>':art(k)
 root.dataset.site=FOLIO.site
 $('.brand').href=FOLIO.home
-$('.wordmark').textContent=SITE
+$('.wordmark').textContent='Etheria'
+$('#swap').href=worldPage?'profiles.html':'world.html'
+$('#swap').textContent=worldPage?tr('人物志','Profiles'):tr('世界志','World')
 $('.home').textContent=tr('首页','Home')
 $('footer span').textContent=SITE+' · '+VERSION
 $('#directory').textContent=$('#people span').textContent=directoryLabel
 $('#people').title=directoryLabel
-for(const [id,label] of Object.entries({cast:tr('切换人物','Select a character'),earlier:tr('向左浏览','Previous characters'),later:tr('向右浏览','Next characters'),people:directoryLabel,close:tr('关闭','Close')})){
+for(const [id,label] of Object.entries({cast:worldPage?tr('切换条目','Select an entry'):tr('切换人物','Select a character'),earlier:tr('向左浏览','Previous entries'),later:tr('向右浏览','Next entries'),people:directoryLabel,close:tr('关闭','Close')})){
  document.getElementById(id).setAttribute('aria-label',label)
 }
 
 const linkNames=new Map(people.flatMap(k=>[NAMES[k],text[k][1],text[k][5]].filter(Boolean).map(n=>[n,k])))
+for(const [k,aliases] of Object.entries(FOLIO.aliases)){
+ for(const alias of aliases)linkNames.set(alias,k)
+}
 const namePattern=new RegExp([...linkNames.keys()].sort((a,b)=>b.length-a.length).map(n=>{
  const literal=n.replace(/[.*+?^$()|[\]\\]/g,'\\$&')
  return /^[A-Za-z]/.test(n)?'\\b'+literal+'(?![a-zA-Z])':literal
@@ -60,7 +73,8 @@ let key,refs,links,selected,contents,sections
 const meta=k=>text[k][0]
 const uniq=a=>Array.from(new Set(a))
 const rail=$('#roster'),cast=$('#cast')
-rail.innerHTML=people.map(k=>'<a href="#'+k+'">'+art(k)+NAMES[k]+'</a>').join('')
+rail.dataset.view=String(worldPage)
+rail.innerHTML=entries.map(k=>'<a href="#'+k+'">'+glyph(k)+NAMES[k]+'</a>').join('')
 const reduce=matchMedia('(prefers-reduced-motion:reduce)')
 function railEdges(){
  const left=rail.scrollLeft, max=rail.scrollWidth-rail.clientWidth
@@ -104,8 +118,40 @@ for(const [id,dir] of [['earlier',-1],['later',1]]){
  $('#'+id).onclick=()=>rail.scrollBy({left:dir*rail.clientWidth*.78,behavior:reduce.matches?'instant':'smooth'})
 }
 function directory(){
- dialog(directoryLabel, '<div class="library">'+people.map(k=>'<a href="#'+k+'" '+(key===k?'aria-current="page"':'')+'>'+art(k)+NAMES[k]+'</a>').join('')+'</div>','shelf')
+ dialog(directoryLabel, '<div class="library">'+entries.map(k=>'<a href="#'+k+'" '+(key===k?'aria-current="page"':'')+'>'+glyph(k)+NAMES[k]+'</a>').join('')+'</div>','shelf')
 }
+function linksFor(){
+ if(books.includes(key))return pairs[key]
+ return books.flatMap(k=>pairs[k].filter(([j])=>j===key).map(([j,i,n])=>[k,n,i]))
+}
+function jump(r,reverse){
+ if(reverse)return ''
+ return linksFor().filter(([k,from,to])=>from===r.id).map(([k,from,to])=>cross(k,to,true)).join('')
+}
+function cross(k,to,inline=false){
+ const row=DATA[k][to]
+ return '<a class="crosslink '+(inline?'jump':'')+'" href="'+target(k)+'/r'+to+'">'+glyph(k)+'<span>'+NAMES[k]+(inline?' · '+(row.title||row.sec):'')+'</span>'+icon('arrow')+'</a>'
+}
+function relatedWorld(){
+ const title=books.includes(key)?tr('相关人物','Related profiles'):tr('世界志','World')
+ return '<div class="listcap">'+title+'</div><nav class="more connected">'+linksFor().filter(([k],i,a)=>a.findIndex(([j])=>k===j)===i).map(([k,from,to])=>cross(k,to)).join('')+'</nav>'
+}
+
+function linkedTopics(){
+ if(!worldPage)return ''
+ const targets={
+  catastrophe:{souls:9,feraldian:4,contract:15,synthesis:10},
+  souls:{contract:12,catastrophe:6,feraldian:4,slib:4},
+  synthesis:{class:4,catastrophe:2,souls:8,slib:6},
+  class:{contract:0,feraldian:8,synthesis:2,drakewolf:8},
+  contract:{class:17,feraldian:4,souls:1,catastrophe:2,drakewolf:4},
+  feraldian:{class:2,contract:15,catastrophe:4,drakewolf:3,slib:4},
+  drakewolf:{feraldian:4,class:16,contract:4,catastrophe:8},
+  slib:{synthesis:3,souls:7,feraldian:4,catastrophe:8}
+ }
+ return '<nav class="see">'+Object.entries(targets[key]).map(([k,id])=>cross(k,id,true)).join('')+'</nav>'
+}
+
 function related(){
  return uniq(DATA[key].map(r=>r.other).filter(k=>DATA[k])).slice(0,3)
 }
@@ -115,8 +161,8 @@ function wheel(){
 }
 function sidebar(){
  let facts=text[key][4]
- const image=wheel()+art(key)
- return '<aside class="'+key+'"><div class="info"><div class="art">'+image+'</div><div class="facts"><div class="name">'+NAMES[key]+'</div><dl>'+facts.map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></div></div>'+(text[key][6]?'<div class="note">'+text[key][6]+'</div>':'')+'<div class="listcap">'+tr('相关条目','Related profiles')+'</div><nav class="more">'+related().map(k=>'<a class="crosslink" href="#'+k+'">'+art(k)+NAMES[k]+icon('arrow')+'</a>').join('')+'</nav></aside>'
+ const image=worldPage?'<img class="scene" alt="" src="'+ART[key]+'">':wheel()+art(key)
+ return '<aside class="'+key+'"><div class="info"><div class="art">'+image+'</div><div class="facts"><div class="name">'+NAMES[key]+'</div><dl>'+facts.map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></div></div>'+(text[key][6]?'<div class="note">'+text[key][6]+'</div>':'')+relatedWorld()+(worldPage?'':'<div class="listcap">'+tr('相关人物','Related profiles')+'</div><nav class="more">'+related().map(k=>'<a class="crosslink" href="#'+k+'">'+glyph(k)+NAMES[k]+icon('arrow')+'</a>').join('')+'</nav>')+'</aside>'
 }
 function ref(src){
  let n=refs.push(src)
@@ -124,17 +170,17 @@ function ref(src){
 }
 function linkText(t){
  return t.replace(namePattern,(v,i)=>{
-  if((v==='狮子堂'&&t.slice(i+3,i+5)==='建设')||(v==='斑'&&'点纹驳'.includes(t[i+1]||' '))||v==='监督'&&t[i+2]==='员')return v
   const k=linkNames.get(v)
   if(!k||k===key||links.has(k))return v
   links.add(k)
-  return '<a class="inline" href="#'+k+'">'+v+'</a>'
+  return '<a class="inline" href="'+target(k)+'">'+v+'</a>'
  }).replaceAll('\n','<br>')
 }
 function paragraph(r,reverse=false){
  const badge=r.opt?'<div class="route">'+r.opt+'</div>':''
  const b=r.other?r.body.replaceAll('\n','</p><p>'):linkText(r.body)
- return '<div class="segment" id="'+(reverse?'v':'r')+r.id+'">'+badge+'<p>'+b+ref(r.src)+'</p></div>'
+ return '<div class="segment" id="'+(reverse?'v':'r')+r.id+'">'+badge+'<p>'+b+ref(r.src)+'</p>'+
+  (r.diff?'<div class="diff"><b>版本差异</b>'+r.diff+'</div>':'')+jump(r,reverse)+'</div>'
 }
 function renderRows(rows,idx){
  let prev=''
@@ -186,7 +232,7 @@ function render(){
   let c=isRel?relation(rows,id):renderRows(rows,id)
   return '<section>'+h+(notes?'<div class="journal">'+c+'</div>':c)+'</section>'
  }).join('')
- body+=head('sources',tr('参考资料','Sources'))+'<ol class="refs">'+refs.map((s,i)=>'<li><button data-back="'+(i+1)+'">'+s+' ↩</button></li>').join('')+'</ol>'
+ body+=linkedTopics()+head('sources',tr('参考资料','Sources'))+'<ol class="refs">'+refs.map((s,i)=>'<li><button data-back="'+(i+1)+'">'+s+' ↩</button></li>').join('')+'</ol>'
  $('#app').innerHTML='<nav id="outline" aria-label="'+tocLabel+'" class="toc"><div class="meta">'+icon('list')+tocLabel+'</div>'+nav()+'</nav><main><article id="start">'+intro+'<div id="mobileCard"></div>'+body+'</article></main>'+sidebar()
  placeCard();progress()
 }
@@ -214,7 +260,7 @@ function route(){
  try{path=FOLIO.legacy?.(hash)||hash}catch{}
  let [k,id,person,mode]=path.split('/')
  if(id&&!/^(?:start|sources|notes|bond|[rsvt][0-9]+)$/.test(id))id=''
- if(!Object.hasOwn(DATA,k))k=people[0]
+ if(!entries.includes(k))k=entries[0]
  if(key!==k){selected=null;key=k;links=new Set()}
  if(person&&DATA[k].some(r=>r.other===person))selected=person
  if(id==='bond'&&!person)selected=null
@@ -237,7 +283,6 @@ function settings(){
  for(let [k,t,choices] of [['theme',tr('外观','Theme'),[['auto',tr('跟随系统','System')],['light',tr('浅色','Light')],['dark',tr('深色','Dark')]]],['size',tr('正文字号','Text size'),[[17,tr('标准','Default')],[19,tr('大','Large')],[21,tr('更大','Larger')]]],['lh',tr('行距','Line spacing'),[[1.88,tr('标准','Default')],[2.1,tr('宽松','Loose')]]],['bar',tr('阅读进度条','Reading progress'),[[true,tr('显示','Show')],[false,tr('隐藏','Hide')]]]]){
   out+=t+'<div class="choices">'+choices.map(([v,l])=>'<button data-setting="'+k+'" data-v="'+v+'" aria-pressed="'+(state[k]===v)+'">'+l+'</button>').join('')+'</div>'
  }
- if(FOLIO.other)out+='<a class="option" href="'+FOLIO.other+'#'+key+(selected&&location.hash.includes('/bond/')?'/bond/'+selected:'')+'">'+tr('English','简体中文')+icon('arrow')+'</a>'
  dialog(settingsLabel,out)
 }
 const plain=t=>t.replace(/<[^>]+>/g,'').replace(/\s+/g,' ')
@@ -248,21 +293,21 @@ function buildIndex(){
  full=[]
 for(const [k,rows] of Object.entries(DATA)){
  const [,alias,lead,src,facts,name,note]=text[k]
- const titles=[NAMES[k],name,alias,...facts.filter(([t])=>['本名','别名','称号','Name','Full name','Alias','Also known as','Title'].includes(t)).map(([,v])=>v)].filter(Boolean).map(canon)
+ const titles=[NAMES[k],name,alias,...(FOLIO.aliases[k]||[]),...facts.filter(([t])=>['本名','别名','称号','Name','Full name','Alias','Also known as','Title'].includes(t)).map(([,v])=>v)].filter(Boolean).map(canon)
  const add=(to,label,context,rank,uid)=>{
   const body=plain(context)
   full.push({k,to,label,body,rank,titles,uid:uid||to,hay:canon([label,body].join(' '))})
  }
- add('#'+k,name||NAMES[k],[alias,lead,facts.map(([a,b])=>a+' '+b).join(' · '),note,src].join(' '),0)
+ add(target(k),name||NAMES[k],[alias,lead,facts.map(([a,b])=>a+' '+b).join(' · '),note,src].join(' '),0)
  for(const r of rows){
-  const to='#'+k+'/r'+r.id+(r.other?'/'+r.other:'')
-  const label=NAMES[k]+' · '+(r.other?relationLabel:r.sec)+' · '+r.title
-  const body=[r.opt,r.body,r.src].filter(Boolean).join(' · ')
+  const to=target(k)+'/r'+r.id+(r.other?'/'+r.other:'')
+  const label=NAMES[k]+' · '+(r.other?relationLabel:r.sec)+(r.title?' · '+r.title:'')
+  const body=[r.opt,r.body,r.diff,r.src].filter(Boolean).join(' · ')
   add(to,label,body,1)
   if(r.other&&DATA[r.other]?.some(v=>v.other===k)){
-   const url='#'+r.other+'/v'+r.id+'/'+k+'/reverse'
+   const url=target(r.other)+'/v'+r.id+'/'+k+'/reverse'
    full.push({k:r.other,to:url,label:NAMES[r.other]+' · '+NAMES[k]+tr(' 的视角','’s perspective'),body,rank:2,titles:[canon(NAMES[r.other])],uid:to,hay:canon([NAMES[k],r.title,body].join(' '))})
-  }else if(r.reverse)add('#'+k+'/v'+r.id+'/'+r.other+'/reverse',label+tr(' · 补充',' · Further details'),r.reverse,2)
+  }else if(r.reverse)add(target(k)+'/v'+r.id+'/'+r.other+'/reverse',label+tr(' · 补充',' · Further details'),r.reverse,2)
  }
 }
 }
@@ -270,7 +315,7 @@ let catalog,pending
 function loadGuide(){
  if(pending||catalog||!FOLIO.guide)return
  pending=Promise.resolve().then(()=>FOLIO.guide()).then(rows=>{
-  catalog=rows.filter(r=>r.href&&!/^(?:javascript|data):/i.test(r.href)).map(r=>({to:r.href,label:uniq([r.title,r.section].filter(Boolean)).join(' · '),hay:canon([r.title,r.section,r.text].join(' '))}))
+  catalog=rows.filter(r=>r.href&&!/^(?:javascript|data):/i.test(r.href)).map(r=>({to:r.href,label:uniq([r.title,r.section].filter(Boolean)).join(' · '),body:plain(r.text||''),hay:canon([r.title,r.section,r.text].join(' '))}))
   const box=$('#results')
   if(modal.open&&box){
    const offset=box.scrollTop
@@ -289,14 +334,16 @@ function results(){
    if(q&&body){
     const term=[q,...parts.slice().reverse()].find(v=>canon(body).includes(v))||q
     let pos=Math.max(0,canon(body).indexOf(term))
-    const lo=Math.max(0,pos-20),hi=lo+Math.max(q.length+36,64)
+    let lo=Math.max(0,pos-20)
+    while(lo>0 && /[A-Za-z]/.test(body[lo]) && /[A-Za-z]/.test(body[lo-1]))lo--
+    const hi=lo+Math.max(q.length+36,64)
     let end=hi
     while(end<body.length && end<hi+24 && /[A-Za-z]/.test(body[end]) && /[A-Za-z]/.test(body[end-1]))end++
     const cut=body.slice(lo,end),at=cut.toLowerCase().indexOf(term)
     const marked=at<0?escapeText(cut):escapeText(cut.slice(0,at))+'<mark>'+escapeText(cut.slice(at,at+term.length))+'</mark>'+escapeText(cut.slice(at+term.length))
     sample='<small>'+(lo?'…':'')+marked+(end<body.length?'…':'')+'</small>'
    }
-   return '<a class="tool" href="'+escapeText(to)+'">'+(k?art(k):icon('arrow'))+'<span>'+escapeText(label)+sample+'</span></a>'
+   return '<a class="tool" href="'+escapeText(to)+'">'+(k?glyph(k):icon('arrow'))+'<span>'+escapeText(label)+sample+'</span></a>'
   }).join('')
  }
  for(const item of full){
@@ -304,9 +351,10 @@ function results(){
   if(!parts.every(part=>item.hay.includes(part)||item.titles.some(title=>title.includes(part))))continue
   if(q&&item.rank&&!parts.some(part=>item.hay.includes(part)))continue
   const score=!item.rank&&canon(NAMES[item.k])===q?-1:!item.rank&&item.titles.includes(q)?0:!item.rank&&item.titles.some(title=>title.includes(q))?1:canon(item.label).includes(q)?2+item.rank:5+item.rank
-  out.push({...item,score})
+  out.push({...item,score,bodyMatch:q&&canon(item.body).includes(q)})
  }
- out.sort((a,b)=>a.score-b.score)
+ // An entry may have several paragraphs under the same heading.
+ out.sort((a,b)=>a.score-b.score||Number(b.bodyMatch)-Number(a.bodyMatch))
  const dedup=new Map()
  for(const item of out){
    if(!dedup.has(item.uid)||item.k===key)dedup.set(item.uid,item)
@@ -317,13 +365,21 @@ function results(){
    guides=(catalog||[]).filter(r=>parts.every(p=>r.hay.includes(p))).sort((a,b)=>Number(canon(b.label).includes(q))-Number(canon(a.label).includes(q))).slice(0,10)
  }
  const matches=[...dedup.values()]
- const rows=show(matches,tr('人物志','Profiles')),guide=show(guides,tr('攻略','Guide'))
+ if(q){
+  for(const [page,label,words] of [
+   ['world',tr('世界志','World Guide'),['世界志','world guide','world']],
+   ['profiles',tr('人物志','Character Profiles'),['人物志','character profiles','profiles','cast']]
+  ]){
+   if(words.includes(q))matches.unshift({to:page+'.html',label})
+  }
+ }
+ const rows=show(matches,tr('人物志与世界志','Profiles and world guide')),guide=show(guides,tr('攻略','Guide'))
  box.innerHTML=(rows+guide)||tr('未找到相关条目','No results found')
  box.scrollTop=0
 }
 function search(){
  if(!full)buildIndex()
- dialog(searchLabel,'<input type="search" autocomplete="off" placeholder="'+tr('搜索人物、经历和攻略','Search profiles and guides')+'" aria-label="'+searchLabel+'"><div id="results"></div>','finder')
+ dialog(searchLabel,'<input type="search" autocomplete="off" placeholder="'+tr('搜索人物、世界设定和攻略','Search characters, lore and guides')+'" aria-label="'+searchLabel+'"><div id="results"></div>','finder')
  results();const input=$('#drawer input');input.oninput=results;input.focus({preventScroll:true})
 }
 

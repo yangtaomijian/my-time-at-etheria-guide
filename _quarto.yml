@@ -41,6 +41,8 @@ website:
         href: gm-differences.qmd
       - text: 人物志
         href: profiles.html
+      - text: 世界志
+        href: world.html
       - text: 更新记录
         href: updates.qmd
   page-footer:

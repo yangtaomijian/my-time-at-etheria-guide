@@ -10,7 +10,7 @@ import struct
 
 public = Path("public")
 files = sorted(list(public.glob('*.html')) + list((public/'en').glob('*.html')))
-assert len(files) == 17, 'Expected the curated 9+8 pages'
+assert len(files) == 19, 'Expected the curated 10+9 pages'
 index = [public/'search.json',public/'en'/'search.json']
 for p in index:
     assert p.is_file(),p
@@ -72,7 +72,7 @@ for page in files:
     }
     tag = f'<link rel="canonical" href="{escape(canonical)}">\n'
     icon_href = ("../" if locale == "en_US" else "./") + icon_path
-    if page.name == 'profiles.html':
+    if page.name in ('profiles.html', 'world.html'):
         assert document.count('<img data-site-icon ') == 1, page
         document = document.replace('<img data-site-icon ', f'<img src="{escape(icon_href)}" ', 1)
     assert (page.parent/icon_href).resolve() == (public/icon_path).resolve()
@@ -88,7 +88,7 @@ for page in files:
     et.SubElement(et.SubElement(sitemap,namespace+"url"),namespace+"loc").text=canonical
 et.ElementTree(sitemap).write(public/"sitemap.xml",encoding="utf-8",xml_declaration=True)
 (public/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {origin}/sitemap.xml\n")
-assert len(set(urls))==17
+assert len(set(urls))==19
 tree = et.parse(public/"sitemap.xml")
 assert [loc.text for loc in tree.findall('.//'+namespace+'loc')]==urls
 for page,c in zip(files,urls):

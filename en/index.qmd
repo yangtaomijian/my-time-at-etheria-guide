@@ -2,13 +2,13 @@
 title: My Time at Etheria
 pagetitle: "My Time at Etheria · Guide & Reference"
 subtitle: "Official FINAL · Guide & Reference"
-description: "Character profiles, quest walkthroughs, puzzle solutions, crafting and memories for My Time at Etheria, Official FINAL."
+description: "World guide, character profiles, quest walkthroughs, puzzle solutions, crafting and memories for My Time at Etheria, Official FINAL."
 toc: false
 page-layout: full
 ---
 
 ::: {.lead}
-Find quests by number or location, look up a puzzle solution or explore the four characters’ family ties.
+Find quests by number or location, look up a puzzle solution or explore the lives of Drey and his family and the history of Etheria.
 :::
 
 ```{=html}
@@ -19,6 +19,7 @@ Find quests by number or location, look up a puzzle solution or explore the four
 <a class="section-entry" href="equipment.html"><span class="section-num">04</span><span><span class="section-label">Equipment &amp; Crafting</span><span class="section-description">Weapons, armor, materials, Soulstones, cores, and food.</span></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="section-entry" href="memories.html"><span class="section-num">05</span><span><span class="section-label">Story &amp; Memories</span><span class="section-description">Snowbell's third scene, all three memories, and what to do after the ending. Contains late-game spoilers and unlock requirements.</span></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 <a class="section-entry" href="profiles.html"><span class="section-num">06</span><span><span class="section-label">Character Profiles</span><span class="section-description">Read about Drey, Garet, Lex and Su, their backgrounds and their life together as a family.</span></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+<a class="section-entry" href="world.html"><span class="section-num">07</span><span><span class="section-label">World Guide</span><span class="section-description">The Great Catastrophe, the origins of the Feraldians, contract magic and life in Lemuria.</span></span><span class="entry-arrow" aria-hidden="true">→</span></a>
 </nav>
 ```
 

@@ -92,6 +92,11 @@ This page tracks changes to the *My Time at Etheria* walkthrough for **Official 
 
 ## Guide content and releases {#guide-versions .update-group .major-update}
 
+### <time datetime="2027-01-02">2 January 2027</time> {#world-guide}
+
+- The [World Guide](world.html) covers eight topics in Official FINAL, including the Great Catastrophe, contract magic and the Feraldians.
+- Links connect passages in the World Guide with the corresponding [character profiles](profiles.html) in both directions. Site search now includes the articles and their sources.
+
 ### <time datetime="2027-01-01">1 January 2027</time> {#character-profiles}
 
 - The [profiles](profiles.html) of Drey, Garet, Lex and Su explore their backgrounds and life together as a family. Each character’s memories of shared events now appear under **Biography** or **Relationships** in their own profile.

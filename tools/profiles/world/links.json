@@ -1,0 +1,10 @@
+{
+  "catastrophe": [["garet", 11, 11], ["lex", 8, 16], ["su", 10, 10], ["drey", 11, 21], ["lex", 11, 6]],
+  "souls": [["drey", 2, 1], ["drey", 3, 6], ["garet", 3, 10], ["lex", 6, 5], ["su", 7, 20], ["garet", 5, 4], ["garet", 2, 7]],
+  "synthesis": [["drey", 0, 20], ["garet", 7, 10], ["lex", 8, 16], ["su", 9, 8]],
+  "class": [["garet", 9, 14], ["garet", 7, 5], ["drey", 7, 11], ["lex", 15, 0], ["drey", 0, 9], ["lex", 13, 1], ["garet", 5, 20]],
+  "contract": [["garet", 10, 4], ["drey", 19, 21], ["su", 4, 1], ["lex", 20, 7], ["garet", 16, 22], ["garet", 17, 9], ["drey", 8, 10], ["garet", 8, 21], ["drey", 18, 7]],
+  "feraldian": [["garet", 15, 0], ["su", 19, 8], ["garet", 13, 6], ["garet", 19, 8], ["drey", 19, 9], ["garet", 17, 16]],
+  "drakewolf": [["lex", 1, 15], ["lex", 2, 16], ["garet", 3, 18], ["drey", 0, 17], ["lex", 5, 1], ["lex", 6, 0], ["lex", 9, 4], ["drey", 9, 4]],
+  "slib": [["su", 0, 5], ["su", 1, 6], ["su", 2, 11], ["su", 3, 19], ["su", 4, 12], ["lex", 3, 10], ["drey", 3, 12], ["garet", 2, 12]]
+}

@@ -1,4 +1,4 @@
-"""Build the two standalone character readers and their local search entries."""
+"""Build the bilingual character and world readers and their local search entries."""
 from base64 import b64encode
 from hashlib import sha256
 from html import escape
@@ -9,6 +9,25 @@ import re
 HERE = Path(__file__).resolve().parent
 CAST = ('drey', 'garet', 'lex', 'su')
 GAME = 'My Time at Etheria'
+WORLD = HERE / 'world'
+
+
+def world_articles(lang, title):
+    entries = json.loads((WORLD / f'{lang}.json').read_text())
+    data, names, heads, aliases = {}, {}, {}, {}
+    if lang == 'en':
+        assert not re.search('[一-鿿]', script_json(entries))
+    for key, entry in entries.items():
+        name = names[key] = entry['title']
+        aliases[key] = entry['aliases']
+        heads[key] = [title, '', entry['intro'], entry['source'], entry['facts'], name, '']
+        rows = data[key] = []
+        for item in entry['rows']:
+            assert item['sec'] and item['body'] and item['source']
+            assert lang == 'zh' or not item.get('diff')
+            rows.append(dict(id=len(rows), sec=item['sec'], title='', opt='',
+                             body=item['body'], src=item['source'], diff=item.get('diff', '')))
+    return data, names, heads, aliases
 
 
 def script_json(value):
@@ -63,14 +82,16 @@ def articles(people, title, en):
     return data, names, heads
 
 
-def index_articles(index, data, names, heads, title, topics, lang):
+def index_articles(index, data, names, heads, title, topics, lang, aliases=None):
     # All links have identical targets in the interactive and plain HTML versions.
+    world = aliases is not None
+    page = "world.html" if world else "profiles.html"
     records = json.loads(index.read_text())
     fragments = set()
     def record(fragment, section, *parts):
         assert fragment not in fragments
         fragments.add(fragment)
-        href = 'profiles.html' + ('#' + fragment if fragment else '')
+        href = page + ('#' + fragment if fragment else '')
         text = ' '.join(part for part in parts if part)
         records.append(dict(href=href, objectID=href, title=title, section=section, text=text))
 
@@ -80,7 +101,7 @@ def index_articles(index, data, names, heads, title, topics, lang):
         _, alias, lead, source, facts, name, _ = heads[key]
         links.append(f'<a href="#{key}">{escape(name)}</a>')
         info = ' · '.join(' '.join(pair) for pair in facts)
-        record(key, name, name, alias, lead, info, source)
+        record(key, name, name, alias, ' '.join(aliases[key]) if world else '', lead, info, source)
         articles.append(f'<section id="{key}"><h2>{escape(name)} {escape(alias)}</h2>'
                         f'<p>{escape(info)}</p><p>{escape(lead)}</p><small>{escape(source)}</small>')
         last = None
@@ -89,31 +110,41 @@ def index_articles(index, data, names, heads, title, topics, lang):
             fragment = f"{key}/r{row['id']}"
             if 'other' in row:
                 fragment += '/' + row['other']
-            label = ' · '.join((name, sec, sub))
-            record(fragment, label, row['opt'], row['body'], row['src'])
+            label = ' · '.join(filter(None, (name, sec, sub)))
+            record(fragment, label, row['opt'], row['body'], row.get('diff'), row['src'])
             if sec != last:
                 articles.append(f'<h3>{escape(sec)}</h3>')
                 last = sec
             articles.extend(f'<span id="{escape(old)}"></span>'
                             for old, target in topics.items() if target == fragment)
-            articles.append(f'<div id="{fragment}"><h4>{escape(sub)}</h4>'
-                            f'<small>{escape(row["opt"])}</small><p>{escape(row["body"])}</p>'
+            heading = f'<h4>{escape(sub)}</h4>' if sub else ''
+            note = f'<p>版本差异　{escape(row["diff"])}</p>' if row.get('diff') else ''
+            articles.append(f'<div id="{fragment}">{heading}'
+                            f'<small>{escape(row["opt"])}</small><p>{escape(row["body"])}</p>{note}'
                             f'<small>{escape(row["src"])}</small></div>')
         articles.append('</section>')
-    assert len(topics) == 45 and set(topics.values()) <= fragments
+    if not world:
+        assert len(topics) == 45 and set(topics.values()) <= fragments
     index.write_text(json.dumps(records, ensure_ascii=False, indent=2)+'\n')
-    # Historic release notes point at the former family comparison.
+    # Keep the same edition available without JavaScript.
     fallback = (HERE / f'{lang}.html').read_text().replace('{links}', ' · '.join(links))
-    return fallback.replace('{articles}', ''.join(articles))
+    peer = 'profiles' if world else 'world'
+    peer_title = ('Character Profiles' if world else 'World Guide') if lang == 'en' else ('人物志' if world else '世界志')
+    return (fallback.replace('{title}', title).replace('{articles}', ''.join(articles))
+            .replace('{peer}', f'<a href="{peer}.html">{peer_title}</a>'))
 
 
 def build(preview):
     editions = [json.loads((HERE / f'{lang}.json').read_text()) for lang in ('zh', 'en')]
     assert structure(editions[0]) == structure(editions[1])
     assert not re.search('[一-鿿]', script_json(editions[1]))
+    pairs = json.loads((WORLD / 'links.json').read_text())
     art = portraits()
+    for key in pairs:
+        art[key] = 'data:image/svg+xml;base64,' + b64encode((WORLD / f'{key}.svg').read_bytes()).decode()
+    lengths = []
     topics = json.loads((HERE / 'legacy.json').read_text())
-    style = (HERE / 'theme.css').read_text() + '\n' + (HERE / 'profiles.css').read_text()
+    style = (HERE / 'theme.css').read_text() + '\n' + (HERE / 'profiles.css').read_text() + (WORLD / 'world.css').read_text()
     reader = '\n;\n'.join((HERE / path).read_text() for path in ('lookup.js', 'profile-search.js', 'profiles.js'))
     layout = (HERE / 'layout.html').read_text()
     for en, people in enumerate(editions):
@@ -124,15 +155,31 @@ def build(preview):
                        if en else '《我的艾瑟瑞尔时光》全汉化版人物志，收录德雷、加雷特、莱克斯和小水的身世、经历与家庭生活。')
         data, names, heads = articles(people, title, en)
         fallback = index_articles(folder / 'search.json', data, names, heads, title, topics, lang)
+        world_title = 'World Guide' if en else '世界志'
+        world_desc = ('The Great Catastrophe, magic, society and the peoples of My Time at Etheria (Official FINAL).'
+                      if en else '《我的艾瑟瑞尔时光》全汉化版世界志，收录大灾变、阶级与奴隶制度、法术和种族设定。')
+        entries, labels, info, aliases = world_articles(lang, world_title)
+        assert len(entries) == 8 and list(entries) == list(pairs)
+        lengths.append([len(rows) for rows in entries.values()])
+        for key, links in pairs.items():
+            for person, row, profile in links:
+                assert 0 <= row < len(entries[key]) and 0 <= profile < len(people[person]['rows'])
+        plain = index_articles(folder / 'search.json', entries, labels, info, world_title, {}, lang, aliases)
+        data.update(entries)
+        names.update(labels)
+        heads.update(info)
         options = dict(home='index.html', lang=lang, site='eth', topics=topics,
-                       other='../profiles.html' if en else 'en/profiles.html')
+                       books=list(entries), aliases=aliases, pairs=pairs)
         payload = (f'const [DATA,NAMES,HEAD]={script_json([data,names,heads])};\n'
                    f'const [SITE,VERSION,ART]={script_json([GAME,version,art])};\n'
                    f'const FOLIO={script_json(options)};\n')
         js_data = asset(folder, lang, payload)
         css = asset(folder, 'profiles', style, 'css')
         js = asset(folder, 'profiles', reader)
-        (folder / 'profiles.html').write_text(f'''<!doctype html>
+        for page, title, description, content in [
+            ('profiles', title, description, fallback), ('world', world_title, world_desc, plain)
+        ]:
+            (folder / f'{page}.html').write_text(f'''<!doctype html>
 <html lang="{'en' if en else 'zh-Hans'}">
 <head>
 <meta charset="utf-8">
@@ -144,5 +191,6 @@ def build(preview):
 <script defer src="{js_data}"></script>
 <script defer src="{js}"></script>
 </head>
-<body>{layout}{fallback}</body></html>
+<body data-reader="{page}">{layout}{content}</body></html>
 ''')
+    assert lengths[0] == lengths[1]

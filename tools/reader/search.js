@@ -41,6 +41,10 @@
     // Paired main walkthrough and equipment pages. No version-specific
     // Chinese-only quest is treated as an English quest.
     et: [
+      ['世界志','World Guide','world','世界设定'], ['大灾变','The Great Catastrophe','Great Catastrophe'],
+      ['费拉迪安人','Feraldians','Feraldian'], ['契约法术','Contract magic'],
+      ['阶级与奴隶制度','Class and slavery'], ['灵魂与灵魂石','Souls and Soulstones'],
+      ['合成术与核心','Synthesis and Cores'], ['龙狼','Drakewolves','Drakewolf'], ['史莱姆','Slibs','Slib','Slime'],
       ['德雷','Drey'], ['人物志','Character Profiles','人物资料','cast','profiles'],
       ['克莱德','Clyde'], ['加雷特','Garet'], ['莱克斯','Lex'], ['小水','Su'], ['犹大','Judah'],
       ['雷鸥港','Regull Port'], ['雪铃村','Snowbell Village'], ['榆树村','Elm Village'],
@@ -518,7 +522,7 @@
   // A name alone opens the profile first. Longer queries keep their walkthrough ranking.
   function prioritizeProfiles(rows, term) {
     if (site !== 'et') return rows;
-    const match = rows.find(r => r.href.startsWith('profiles.html') &&
+    const match = rows.find(r => (r.href.startsWith('profiles.html') || r.href.startsWith('world.html')) &&
       (r.section || r.title).toLowerCase() === term.toLowerCase());
     return match ? [match, ...rows.filter(r => r !== match)] : rows;
   }

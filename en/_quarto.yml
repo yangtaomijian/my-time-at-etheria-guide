@@ -40,6 +40,8 @@ website:
         href: memories.qmd
       - text: Cast
         href: profiles.html
+      - text: World
+        href: world.html
       - text: Updates
         href: updates.qmd
   page-footer:
