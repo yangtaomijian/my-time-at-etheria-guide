@@ -68,3 +68,28 @@ body .aa-DetachedCancelButton:focus-visible, body .aa-Item a:focus-visible { out
     padding-inline: .35rem;
   }
 }
+
+/* Reserve the fixed header until Quarto measures it and sets inline padding. */
+@media (scripting: enabled) and (min-width: 992px) { html body.nav-fixed {padding-top: 67px;} }
+
+/* Keep the breadcrumb's wrapping stable while the share icon and bookmark load. */
+.kt-page-breadcrumb .et-share-page > i { width: 1em; }
+@media (scripting: enabled) {
+  #quarto-document-content .kt-page-breadcrumb:not(:has(> .et-share-page))::before {
+    content: "";
+    order: 1;
+    flex: 0 0 6.4em;
+    font-size: .85rem;
+    height: 2.1em;
+    margin-inline-start: auto;
+  }
+  html[lang^="en"] #quarto-document-content .kt-page-breadcrumb:not(:has(> .et-share-page))::before {
+    flex-basis: 9.6em;
+  }
+  #quarto-document-content .kt-page-breadcrumb:not(:has(> .gr-bookmark))::after {
+    content: "";
+    order: 2;
+    flex: 0 0 2.25rem;
+    height: 2.25rem;
+  }
+}
