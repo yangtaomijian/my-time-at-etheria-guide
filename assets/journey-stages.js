@@ -232,7 +232,15 @@
   addEventListener('resize', queueToc, {passive: true});
   picker.querySelectorAll('.journey-stage-group').forEach(group => group.addEventListener('toggle', queueToc));
   // Quarto measures the authored continuous article; hidden stages need the selected cue.
-  if (toc) new MutationObserver(queueToc).observe(toc, {
+  if (toc) new MutationObserver(() => {
+    // Ignore transient scrollspy hits in hidden panels before the desktop
+    // rail follows the active link on the next animation frame.
+    for (const link of toc.querySelectorAll('a.nav-link.active')) {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target?.closest('.journey-stage-panel[hidden]')) link.classList.remove('active');
+    }
+    queueToc();
+  }).observe(toc, {
     subtree: true, attributes: true, attributeFilter: ['class']
   });
 })();

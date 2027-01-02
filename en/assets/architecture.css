@@ -215,3 +215,41 @@
   height: auto;
 }
 #femura .guide-figure picture { display: block; }
+
+/* Stage cards stay in place while the continuous article becomes panels. */
+@media screen {
+  .et-journey-loading .journey-stage-picker ~ section.level2:not(#basics) {
+    display: none;
+  }
+  /* Bookmark SVGs change which paragraph width rule matches. */
+  #quarto-content #quarto-document-content > .kt-ordinary-page > h1 + p:has(~ .journey-stage-picker) {
+    max-width: 52rem;
+  }
+}
+@media screen and (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  body:not([data-gr-site]) #quarto-document-content > .kt-ordinary-page > h1 + p:has(~ .journey-stage-picker) {
+    padding-inline-end: 2.2rem;
+  }
+}
+@media screen and (max-width: 767.98px), screen and (pointer: coarse) {
+  html:not([data-ra]) #quarto-document-content > .kt-ordinary-page > h1 + p:has(~ .journey-stage-picker)::before {
+    display: none !important;
+  }
+}
+@media screen and (min-width: 992px) {
+  /* Match the desktop toolbar and expanded branches before the TOC mounts. */
+  .et-journey-loading #kt-page-toc-panel:not(:has(.kt-desktop-toc-toolbar))::before {
+    display: block;
+    content: "";
+    height: calc(15px + 2.5rem);
+  }
+  .et-journey-loading #kt-page-toc-panel #TOC:not([data-kt-desktop-branches]) ul ul {
+    display: block;
+  }
+  .et-journey-loading #kt-page-toc-panel #TOC:not([data-kt-desktop-branches]) ul ul a {
+    font-size: .76rem;
+  }
+  .et-journey-loading #kt-page-toc-panel #TOC:not([data-kt-desktop-branches]) li:has(> ul) > a {
+    padding-right: 1.7rem;
+  }
+}

@@ -173,6 +173,15 @@ def enhance(text, page):
     scripts = ['kt-theme.js', 'kt-page-toc.js', 'kt-global-nav.js', 'kt-mobile-header.js', 'kt-adaptive-tables.js']
     stage_script = ''
     if page == 'journey':
+        # Only suppress the continuous fallback during parsing. If the stage
+        # script is unavailable, the original sections must remain readable.
+        init = """<script>
+document.documentElement.classList.add('et-journey-loading');
+document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.classList.remove('et-journey-loading');
+}, {once: true});
+</script>"""
+        text = once(text, '</head>', init + '</head>', page)
         stage_version = hashlib.sha256((ROOT / 'assets/journey-stages.js').read_bytes()).hexdigest()[:12]
         stage_script = f'\n<script src="assets/journey-stages.js?v={stage_version}"></script>'
     finder_script = ''
